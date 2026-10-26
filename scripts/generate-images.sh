@@ -1,0 +1,10 @@
+#!/bin/bash
+cd /home/z/my-project
+set -x
+z-ai image -p "Abstract premium technology background, deep midnight navy blue with flowing electric teal light ribbons, subtle geometric grid lines and soft bokeh particles, dark moody cinematic lighting, minimalist, elegant, wide banner composition, high quality, no text, no logos" -o "./public/images/hero-bg.png" -s 1440x720
+z-ai image -p "Modern software developer workspace at night, laptop screen showing colorful code editor glowing teal, dark navy blue room ambience, mechanical keyboard, notebook and coffee mug on wooden desk, moody cinematic lighting with electric teal accent glow, photorealistic, high quality, no people, no readable text" -o "./public/images/about-workspace.png" -s 1152x864
+z-ai image -p "Clean modern e-commerce website interface on a laptop screen, product grid with clothing items, dark navy UI theme with electric teal accent buttons and price tags, shopping cart icon, professional web design presentation on minimal desk, high quality, no readable text" -o "./public/images/project-nova-commerce.png" -s 1344x768
+z-ai image -p "CRM sales pipeline dashboard interface on a widescreen monitor, kanban board columns with deal cards, revenue charts and analytics sidebar, dark navy theme with electric teal highlights, professional SaaS web application design, modern office desk, high quality, no readable text" -o "./public/images/project-pulse-crm.png" -s 1344x768
+z-ai image -p "University event registration web portal on a laptop screen, clean list of event cards with calendar dates and register buttons, light modern interface with navy header and teal accents, students campus vibe, professional web design, high quality, no readable text" -o "./public/images/project-campushub.png" -s 1344x768
+z-ai image -p "AI chat assistant web application interface, conversation bubbles with glowing teal robot avatar, suggested reply chips, dark navy futuristic minimal interface on laptop screen, soft teal rim lighting, high quality, no readable text" -o "./public/images/project-support-copilot.png" -s 1344x768
+echo "ALL IMAGES DONE"

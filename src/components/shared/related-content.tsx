@@ -1,0 +1,125 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import type { ProjectRecord, ServiceRecord } from "@/data/types";
+import { getIconElement } from "@/lib/icons";
+import { cn } from "@/lib/utils";
+
+export interface RelatedItem {
+  title: string;
+  description: string;
+  href: string;
+  badge?: string;
+  image?: { src: string; alt: string };
+  icon?: string;
+}
+
+export interface RelatedContentProps {
+  items: RelatedItem[];
+  columns?: 2 | 3;
+  className?: string;
+  emptyMessage?: string;
+}
+
+/** Generic related-content grid used for related projects and services. */
+export function RelatedContent({
+  items,
+  columns = 2,
+  className,
+  emptyMessage,
+}: RelatedContentProps) {
+  if (items.length === 0) {
+    return emptyMessage ? (
+      <p className="rounded-xl border border-dashed bg-card/50 p-8 text-center text-sm text-muted-foreground">
+        {emptyMessage}
+      </p>
+    ) : null;
+  }
+
+  return (
+    <div
+      className={cn(
+        "grid gap-6 sm:grid-cols-2",
+        columns === 3 && "lg:grid-cols-3",
+        className
+      )}
+    >
+      {items.map((item) => {
+        return (
+          <article
+            key={item.href}
+            className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+          >
+            {item.image ? (
+              <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+            ) : null}
+            <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+              {item.badge ? (
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  {item.badge}
+                </span>
+              ) : null}
+              <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">
+                {item.icon
+                  ? getIconElement(item.icon, {
+                      className:
+                        "flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground [&-svg]:size-4.5",
+                    })
+                  : null}
+                {item.title}
+              </h3>
+              <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-primary">
+                View
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform group-hover:translate-x-1"
+                />
+              </span>
+            </div>
+            <Link
+              href={item.href}
+              className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <span className="sr-only">Go to {item.title}</span>
+            </Link>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Mappers                                                             */
+/* ------------------------------------------------------------------ */
+
+export function projectToRelatedItem(project: ProjectRecord): RelatedItem {
+  return {
+    title: project.title,
+    description: project.description,
+    href: `/projects/${project.slug}`,
+    badge: project.category,
+    image: project.images[0],
+  };
+}
+
+export function serviceToRelatedItem(service: ServiceRecord): RelatedItem {
+  return {
+    title: service.title,
+    description: service.summary,
+    href: `/services/${service.slug}`,
+    badge: "Service",
+    icon: service.icon,
+  };
+}

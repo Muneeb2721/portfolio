@@ -1,0 +1,10 @@
+#!/bin/bash
+cd /home/z/my-project
+gen() { timeout 240 z-ai image -p "$1" -o "$2" -s "$3"; echo "EXIT:$? -> $2"; }
+gen "Abstract premium technology background, deep midnight navy blue with flowing electric teal light ribbons, subtle geometric grid lines and soft bokeh particles, dark moody cinematic lighting, minimalist, elegant, wide banner composition, high quality, no text, no logos" "./public/images/hero-bg.png" "1408x768"
+gen "Modern software developer workspace at night, laptop screen showing colorful code editor glowing teal, dark navy blue room ambience, mechanical keyboard, notebook and coffee mug on wooden desk, moody cinematic lighting with electric teal accent glow, photorealistic, high quality, no people, no readable text" "./public/images/about-workspace.png" "1152x864"
+gen "Clean modern e-commerce website interface on a laptop screen, product grid with clothing items, dark navy UI theme with electric teal accent buttons and price tags, shopping cart icon, professional web design presentation on minimal desk, high quality, no readable text" "./public/images/project-nova-commerce.png" "1344x768"
+gen "CRM sales pipeline dashboard interface on a widescreen monitor, kanban board columns with deal cards, revenue charts and analytics sidebar, dark navy theme with electric teal highlights, professional SaaS web application design, modern office desk, high quality, no readable text" "./public/images/project-pulse-crm.png" "1344x768"
+gen "University event registration web portal on a laptop screen, clean list of event cards with calendar dates and register buttons, light modern interface with navy header and teal accents, professional web design, high quality, no readable text" "./public/images/project-campushub.png" "1344x768"
+gen "AI chat assistant web application interface, conversation bubbles with glowing teal robot avatar, suggested reply chips, dark navy futuristic minimal interface on laptop screen, soft teal rim lighting, high quality, no readable text" "./public/images/project-support-copilot.png" "1344x768"
+echo "ALL IMAGES DONE"

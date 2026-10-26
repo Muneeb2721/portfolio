@@ -1,0 +1,40 @@
+import type { ServiceRecord } from "@/data/types";
+import { ServiceCard } from "./service-card";
+import { cn } from "@/lib/utils";
+
+export interface ServiceGridProps {
+  services: ServiceRecord[];
+  columns?: 2 | 4;
+  className?: string;
+  emptyMessage?: string;
+}
+
+/** Responsive grid of service cards. */
+export function ServiceGrid({
+  services,
+  columns = 2,
+  className,
+  emptyMessage = "No services to show yet.",
+}: ServiceGridProps) {
+  if (services.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed bg-card/50 p-8 text-center text-sm text-muted-foreground">
+        {emptyMessage}
+      </p>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        "grid gap-6 sm:grid-cols-2",
+        columns === 4 && "lg:grid-cols-4",
+        className
+      )}
+    >
+      {services.map((service) => (
+        <ServiceCard key={service.slug} service={service} />
+      ))}
+    </div>
+  );
+}

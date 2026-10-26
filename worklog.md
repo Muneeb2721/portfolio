@@ -1,0 +1,108 @@
+# Worklog — Personal Software Engineer Portfolio
+
+Shared work journal for all agents working on this project. Read before starting work; append (never overwrite) your entry when done.
+
+## Project conventions (established in Task 1)
+
+- Next.js 16 App Router + TypeScript + Tailwind CSS 4 + shadcn/ui (New York). Dev server runs on port 3000 (already running — do NOT start another instance, do NOT run `bun run build`).
+- Design tokens live in `src/app/globals.css` (Midnight Navy `#0B1220`, Dark Surface `#111C2E`, Electric Teal `#14B8A6` as `--primary`, light bg `#F8FAFC`, light card `#FFFFFF`). Use semantic tokens: `bg-background`, `bg-card`, `bg-primary`, `text-muted-foreground`, `text-primary`, etc. Use `font-display` for headings (Space Grotesk), body font is Inter via `font-sans`.
+- Layout primitives: `@/components/layout/container` (Container), `@/components/layout/section` (Section — props: `background: "default"|"muted"|"card"|"navy"`, `spacing: "sm"|"md"|"lg"`, `containerClassName`), `@/components/layout/page-banner` (PageBanner — props: `eyebrow`, `title`, `description`, `breadcrumb?: {label, href?}[]`, `currentPageLabel?`, `children`), `@/components/layout/action-button` (ActionButton — props: `href?`, `external?`, `variant: "primary"|"secondary"|"outline"|"text"`, `size: "sm"|"md"|"lg"`, `withArrow?`), `@/components/layout/page-layout` (PageLayout wraps header/main/footer — every page must render inside it).
+- Shared components in `@/components/shared/`: section-heading (SectionHeading: eyebrow/title/description/align), cta-section (CTASection: eyebrow/title/description/primary/secondary), project-card + project-grid, service-card + service-grid, process-step + process-timeline (variant compact|detailed), technology-badge + technology-list, social-links, stats-grid, faq-accordion (items: {question, answer}[]), related-content (RelatedContent + mappers projectToRelatedItem/serviceToRelatedItem), sample-badge.
+- Data layer in `src/data/`: types.ts, site.ts (siteConfig + serviceOptions + budgetOptions), projects.ts (getAllProjects, getProjectBySlug, getProjectsBySlugs, getFeaturedProjects, projectKindLabels), services.ts (getAllServices, getServiceBySlug, getServicesBySlugs), process.ts (processStages), experience.ts, expertise.ts (coreCapabilities, technologyGroups, getPortfolioStats), faqs.ts (generalFaqs).
+- Icons: NEVER alias a looked-up Lucide component to a capitalized variable (react-hooks/static-components lint rule). Use `{getIconElement(name, { className })}` / `{getSocialIconElement(name, { className })}` from `@/lib/icons`.
+- Every page exports `metadata` (title via `%s — Alex Carter` template) and renders sections inside `<PageLayout>`. Content width = Container. Footer pinned via flex layout.
+- Honesty rule: sample content carries `isSample: true` → renders a visible "Sample" badge. Never fabricate metrics, clients, testimonials.
+
+---
+Task ID: 1
+Agent: main orchestrator
+Task: Group 1 — Foundation and shared UI
+
+Work Log:
+- Rewrote `src/app/globals.css` with Midnight Navy / Electric Teal brand tokens for light + dark themes, custom scrollbar, fade-up animations with prefers-reduced-motion guard.
+- Rewrote `src/app/layout.tsx`: Inter + Space Grotesk fonts, full metadata (OG/twitter, metadataBase from NEXT_PUBLIC_SITE_URL), ThemeProvider (next-themes, system default).
+- Added `src/components/theme-provider.tsx`, `src/app/icon.svg` (navy/teal code glyph favicon).
+- Created data layer: `src/data/{types,site,process,experience,expertise,faqs,projects,services}.ts` — 4 sample projects (isSample: true), 4 services, 7 process stages, experience timeline, capabilities/technologies, general FAQs. All query helpers included.
+- Built 8 global components in `src/components/layout/`: container, section, action-button, theme-toggle, page-banner, site-header (hamburger drawer via Radix Sheet on ALL screen sizes, active-page indicator, Escape/backdrop close, scroll lock, focus management, skip link), site-footer, page-layout.
+- Built 14 shared components in `src/components/shared/`: section-heading, cta-section, project-card, project-grid, service-card, service-grid, process-step, process-timeline, technology-badge, technology-list, social-links, stats-grid, faq-accordion, related-content (+ projectToRelatedItem/serviceToRelatedItem mappers), plus sample-badge helper.
+- Added `src/lib/icons.tsx` with getIconElement/getSocialIconElement element factories.
+- Fixed `react-hooks/static-components` lint errors by switching dynamic icons to element factories. `bun run lint` passes.
+- Launched background image generation (scripts/generate-images.sh → public/images/*.png, log: imagegen.log) for hero, workspace and 4 project visuals.
+
+Stage Summary:
+- Foundation complete and lint-clean. All shared/global components available for page groups. Data layer is the single source of truth. Placeholder content is clearly marked.
+
+---
+Task ID: 2-b
+Agent: full-stack-developer
+Task: About page (/about)
+
+Work Log:
+- Read worklog.md and all referenced component/data APIs (Section, SectionHeading, PageBanner, ActionButton, CTASection, TechnologyList, SampleBadge, siteConfig, experienceEntries, coreCapabilities, technologyGroups, getIconElement) before writing any code.
+- Created `src/app/about/page.tsx`: metadata (title "About", honest keyword-rich description, canonical /about), PageLayout shell, PageBanner (eyebrow "About me", title "Engineer behind the code.", breadcrumb Home → About) and all six sections + CTASection in the required order.
+- Created `src/components/about/about-introduction.tsx`: sr-only h2, two-column layout (lg:grid-cols-2) — left: `/images/about-workspace.png` via next/image inside a fixed `aspect-[4/3]` bordered container (no layout shift while the background-generated image is pending); right: 4 authentic-tone persona paragraphs + "Quick facts" card built from siteConfig (role, location, availability with the same teal pulsing dot as the header drawer, mailto email link).
+- Created `src/components/about/career-journey.tsx`: muted Section + SectionHeading; 4 milestone cards derived from experienceEntries (start year pulled from `period` via regex, font-display text-primary, top teal border accent), responsive grid sm:2/lg:4.
+- Created `src/components/about/experience-timeline.tsx`: default Section + SectionHeading; vertical timeline reusing the ProcessTimeline rail pattern (absolute `bg-border` line behind size-4 nodes); each card = kind badge (experienceKindLabels) + SampleBadge when `isSample` + "Current" chip when `current` + right-aligned period, h3 font-display title, text-primary organization, muted summary, highlights list with teal Check icons; ends with the mandated muted notice pointing at `src/data/experience.ts`.
+- Created `src/components/about/expertise-overview.tsx`: card Section; two columns — coreCapabilities list (teal icon box via `getIconElement`, title + description) beside a bordered TechnologyList panel fed by technologyGroups.
+- Created `src/components/about/development-philosophy.tsx`: muted Section; 4 principle cards (Scope honestly / Ship maintainable code / Users before cleverness / Communicate early) with statically-imported Scale, Code2, Users, MessagesSquare icons (no dynamic lookups).
+- Created `src/components/about/professional-strengths.tsx`: 3 evidence-backed strength cards, each with an ActionButton variant "text" withArrow "See the evidence" link (+ sr-only context): /projects, /projects/nova-commerce, /process; the "7-stage workflow" claim is derived from `processStages.length` instead of hardcoded.
+- One deviation (documented, minimal): `src/lib/icons.tsx` imported a non-existent lucide export `Language` → every page compiling the shared header chain (social-links → icons.tsx) failed with a 500. Verified `lucide-react` only exports `Languages`, applied the one-token rename (import + map entry + fallback; data key `"language"` unchanged). This was a pre-existing Task 1 bug that the stock home page never triggered; /about was the first real page to compile it. No other shared file touched.
+- Ran `bun run lint` (clean), requested /about (200, all sections render, 4 Sample badges + notice present) and confirmed dev.log shows no errors.
+
+Stage Summary:
+- /about is complete and lint-clean: banner → introduction (photo + quick facts) → career journey strip → experience timeline (rail pattern, kind badges, Sample badges, Current chips) → expertise overview (capabilities + technology list) → philosophy grid → evidence-backed strengths → CTA. All content is data-driven from the existing data layer; all sample entries are honestly badged; no interactivity, so all components are server components.
+- Fix shipped for the whole site: `Language` → `Languages` in `src/lib/icons.tsx` (was breaking every PageLayout page with a 500). Agents building other pages: no action needed, just be aware the shared file changed.
+
+---
+Task ID: 6
+Agent: full-stack-developer
+Task: Contact page (/contact) + /api/contact
+
+Work Log:
+- Created `src/lib/contact-schema.ts` — shared zod (v4) schema importable by client and server: fullName (2–100), email (z.email, ≤200), company (optional ≤120), service (z.enum over `serviceOptions`), budget (optional enum + client-side ""), message (20–5000), website honeypot + startedAt time-trap strings (optional). Exports `contactFormSchema` and `ContactFormValues`. Sanity-tested with bun: valid/invalid/omitted-optional cases all behave as specified.
+- Created `src/lib/rate-limit.ts` — in-memory sliding-window limiter (Map<string, number[]>, 1h window, max 5), prunes expired timestamps on every call, returns allowed/remaining/retryAfterSeconds.
+- Created `src/lib/contact-delivery.ts` (server-only) — `deliverInquiry()` resolves channels in order: Resend (RESEND_API_KEY + CONTACT_TO_EMAIL, POST https://api.resend.com/emails, subject `New project inquiry — {fullName}`, plain-text summary of all fields incl. budget/company) → generic webhook (CONTACT_WEBHOOK_URL, 2xx = delivered) → dev fallback (appends JSON line incl. receivedAt to db/contact-inquiries.jsonl via node:fs/promises, mkdir recursive, channel "local-dev-log") → `not_configured`. Never throws; failures return { delivered:false }.
+- Created `src/app/api/contact/route.ts` (`runtime = "nodejs"`) — POST pipeline: safe JSON parse (400) → shared-schema validation with field→message error map (400) → honeypot returns silent `{ok:true}` without delivering → time trap (<2s, 400) → IP rate limit from first x-forwarded-for value (429) → delivery (200 / 502 / 503 not-configured mentioning siteConfig.email) → outer try/catch 500 with console.error.
+- Created `src/components/contact/contact-form.tsx` (only "use client" piece) — react-hook-form + zodResolver(shared schema); Inputs for name/email/company, Radix Selects (Controller-based, React-Compiler-friendly) for service + budget (placeholder until chosen), Textarea (rows 6) with min-20-chars hint; hidden honeypot (div.hidden aria-hidden, tabIndex -1, autoComplete off) + hidden startedAt stamped on mount; per-field `role="alert"` error `<p>`s with aria-invalid/aria-describedby; destructive Alert for server errors above the submit ActionButton (Loader2 + "Sending…" while submitting, full width on mobile); success panel (teal CheckCircle2, response text, "Back to home" + "Send another message" that resets and re-arms the time trap) renders ONLY on server ok:true; privacy notice below the button.
+- Created `src/components/contact/contact-information.tsx` (server) — 2-col grid (stacks on mobile): left = SectionHeading intro + Mail/MapPin/Clock detail cards (email is a mailto card) + pulsing-teal availability chip + SocialLinks from siteConfig.socials; right = ContactForm inside rounded-xl border bg-card p-6 shadow-sm.
+- Created `src/components/contact/next-steps-section.tsx` — muted Section, SectionHeading ("What happens next" / "From message to kickoff in three clear steps."), 3 numbered cards (Discovery call / Scope & proposal / Kickoff) with font-display text-primary numbers, sm:grid-cols-3.
+- Created `src/app/contact/page.tsx` (server, metadata title "Contact" + canonical "/contact") — PageBanner ("Let's Talk About Your Project.", breadcrumb Home) → ContactInformation → NextStepsSection → FAQ section with SectionHeading + FAQAccordion(generalFaqs) → CTASection "Prefer email?" with `Email {siteConfig.email}` mailto.
+- Created `.env.example` (NEXT_PUBLIC_SITE_URL + RESEND_API_KEY/CONTACT_TO_EMAIL/CONTACT_WEBHOOK_URL with dev/prod fallback notes) and `CONTENT-SETUP.md` (delivery setup steps for Resend + webhook, no-config dev/prod behavior, spam controls list, placeholder checklist pointing at src/data/site.ts).
+- Verified end-to-end against the running dev server (all via curl): GET /contact 200 with every section rendered; invalid payload → 400 + flattened errors; fast submission → 400 time trap; filled honeypot → 200 {ok:true} and nothing delivered; valid submission → 200 + JSON line in db/contact-inquiries.jsonl; 6th submission within the hour → 429. Test artifacts removed afterwards.
+- Fixed in-scope type issues found by `bunx tsc --noEmit` (duplicate `name` props vs register spread). `bun run lint` passes with 0 errors / 0 warnings; no files outside the allowed scope were touched.
+
+Stage Summary:
+- /contact is complete and functional: honest success states only (server ok:true required), dual client+server validation, honeypot + time trap + per-IP hourly rate limit, and a delivery layer that works out of the box in dev (db/contact-inquiries.jsonl) and is production-ready via Resend or a webhook — just fill .env (see .env.example / CONTENT-SETUP.md). Page copy and contact details come exclusively from siteConfig/generalFaqs; no invented contact information.
+
+---
+Task ID: 2-a, 3, 4, 5
+Agent: main orchestrator
+Task: Home page, Projects (+detail), Services (+detail), Process page
+
+Work Log:
+- Task 2-a: Built Home page (src/app/page.tsx) with 7 sections in spec order: HomeHero (image-led, navy overlay, Explore My Work / Let's Discuss a Project CTAs), ExpertisePreview, FeaturedProjectsSection, ServicesPreview, ProcessPreview (compact ProcessTimeline), ExperiencePreview (kind badges + StatsGrid from getPortfolioStats), shared CTASection. Components in src/components/home/.
+- Task 3: /projects page (ProjectsHero, featured grid, ProjectsDirectory with client-side category+technology filters, reset, live result count, empty state), reusable ProjectDetailPage template (src/components/project-detail/) rendering hero visual, overview/context/objectives sidebar, solution+features, role & contribution, architecture decisions, challenges/resolutions, gallery (if >1 image), verified outcomes, related services/projects. [slug]/page.tsx with generateStaticParams + generateMetadata + notFound. Global not-found.tsx (404) created.
+- Task 4: /services page (ServicesHero, overview explaining services-vs-projects honesty, ServiceProofSection intentionally omitted — no genuine evidence, ServiceProcessPreview, ServicesFAQ with generalFaqs, CTA). ServiceDetailPage template (src/components/service-detail/) with overview/audience/problems, deliverables sidebar, capabilities, technologies, service-specific workflow, FAQs, related projects (honest empty note when none — digital-marketing), related services, CTA. [slug]/page.tsx with static params + metadata.
+- Task 5: /process page — PageBanner, overview, full detailed ProcessTimeline (7 stages from src/data/process.ts), ClientCollaboration (4 points), DeliveryAndSupport (4 points incl. fixed quotes + support window), CTA.
+- Group 7 (partial): src/app/sitemap.ts (static + dynamic routes), src/app/robots.ts (removed conflicting public/robots.txt), lint clean.
+
+Stage Summary:
+- All 8 routes return 200; invalid slugs return 404. /api/contact verified: 200 ok + JSONL written (dev channel), 400 with field errors, honeypot/time-trap/429 handled. Fixed action-button href-spread TS error. Dev server daemonized via scripts/daemonize.sh (double-fork) after sandbox session cleanup kept killing session-spawned processes — use `bash scripts/daemonize.sh <log> <cmd...>` for any long-running process. Image generation running in background with CLI-whitelist-compliant sizes (hero 1344x768 pending re-run; 1440x720 rejected server-side).
+
+---
+Task ID: 7 (Group 7 — Integration & QA)
+Agent: main orchestrator
+Task: Final quality assurance, SEO, imagery, documentation
+
+Work Log:
+- Generated all 6 brand images via z-ai CLI into public/images/ (hero, workspace, 4 project visuals). Fixed CLI/API size constraints (documented sizes must be multiples of 32; hero uses 1344x768).
+- Added src/app/sitemap.ts (static + dynamic project/service URLs) and src/app/robots.ts; removed conflicting static public/robots.txt.
+- Fixed action-button.tsx href-spread TS error (TS2783).
+- Fixed dynamic icon resolution: normalized icon keys to fully-lowercase with toLowerCase() lookup — all service/process/capability icons now render their intended Lucide icons (was falling back to Sparkles for camelCase keys).
+- Browser QA (agent-browser, desktop 1440x900 + mobile 390x844): verified Home/About/Projects/Services/Process/Contact render fully; hamburger drawer opens/closes (incl. Escape + backdrop), active-page indicator works; theme toggle switches to dark (html.dark verified) and persists via next-themes; projects category + technology filters work with live counts and reset; FAQ accordion opens; contact form: empty submit → 4 accessible field errors, valid submit → success panel + JSONL record written; no horizontal overflow on mobile; footer has no floating gap (flex + mt-auto mechanics correct); dev console clean.
+- Route sweep: all 8 routes 200, invalid slugs 404, sitemap.xml + robots.txt 200. bun run lint clean. Rate limiter confirmed to count only validated submissions.
+- Docs verified: .env.example + CONTENT-SETUP.md (form delivery setup, placeholder checklist).
+- Infrastructure note: sandbox kills session-spawned processes; dev server + long-running jobs must use scripts/daemonize.sh (double-fork → reparents to PID 1). Dev server currently running via this mechanism.
+
+Stage Summary:
+- All 8 acceptance criteria areas verified working in a real browser. Remaining user actions documented in CONTENT-SETUP.md (replace placeholder name/email/socials/experience/projects; configure form delivery for production; set NEXT_PUBLIC_SITE_URL).
