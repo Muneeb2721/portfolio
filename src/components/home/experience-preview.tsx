@@ -10,25 +10,30 @@ import { getPortfolioStats } from "@/data/expertise";
  * Verified career milestones with explicit attribution: employment,
  * internships, education and personal projects are always distinguishable.
  * Only countable facts appear in the stats (no invented metrics).
+ *
+ * Reveal behavior (RevealController): heading first, then the stat cards
+ * (digits count up once), the experience cards and the timeline link.
  */
 export function ExperiencePreview() {
   const stats = getPortfolioStats();
 
   return (
     <Section background="muted" spacing="lg">
-      <SectionHeading
-        eyebrow="Background"
-        title="Experience you can inspect."
-        description="Employment, internships, education and personal projects are always clearly distinguished — and every case study shows exactly what I contributed."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Background"
+          title="Experience you can inspect."
+          description="Employment, internships, education and personal projects are always clearly distinguished — and every case study shows exactly what I contributed."
+        />
+      </div>
 
-      <StatsGrid stats={stats} className="mt-10" />
+      <StatsGrid stats={stats} animate revealGroup className="mt-10" />
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+      <ul data-reveal-group className="mt-10 grid gap-4 sm:grid-cols-2">
         {experienceEntries.map((entry) => (
           <li
             key={entry.id}
-            className="rounded-xl border bg-card p-5 shadow-sm"
+            className="rounded-xl border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-primary/30 bg-accent/50 px-3 py-1 text-xs font-medium text-accent-foreground">
@@ -51,7 +56,7 @@ export function ExperiencePreview() {
         ))}
       </ul>
 
-      <div className="mt-8">
+      <div data-reveal className="mt-8 [--reveal-delay:200ms]">
         <ActionButton href="/about" variant="text" withArrow className="group/cta">
           See the full timeline
         </ActionButton>

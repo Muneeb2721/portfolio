@@ -10,7 +10,7 @@ export function ServicesPreview() {
 
   return (
     <Section spacing="lg">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div data-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow="Services"
           title="Four ways I can help."
@@ -26,7 +26,7 @@ export function ServicesPreview() {
         </ActionButton>
       </div>
 
-      <ServiceGrid services={services} columns={2} className="mt-10" />
+      <ServiceGrid services={services} columns={2} revealGroup className="mt-10" />
     </Section>
   );
 }

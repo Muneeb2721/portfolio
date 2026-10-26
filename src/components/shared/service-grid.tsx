@@ -7,6 +7,8 @@ export interface ServiceGridProps {
   columns?: 2 | 4;
   className?: string;
   emptyMessage?: string;
+  /** Opt-in (home page): reveal cards as a staggered group on viewport entry. */
+  revealGroup?: boolean;
 }
 
 /** Responsive grid of service cards. */
@@ -15,6 +17,7 @@ export function ServiceGrid({
   columns = 2,
   className,
   emptyMessage = "No services to show yet.",
+  revealGroup = false,
 }: ServiceGridProps) {
   if (services.length === 0) {
     return (
@@ -26,6 +29,7 @@ export function ServiceGrid({
 
   return (
     <div
+      data-reveal-group={revealGroup || undefined}
       className={cn(
         "grid gap-6 sm:grid-cols-2",
         columns === 4 && "lg:grid-cols-4",

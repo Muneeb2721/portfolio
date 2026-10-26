@@ -10,7 +10,7 @@ export function FeaturedProjectsSection() {
 
   return (
     <Section background="muted" spacing="lg">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div data-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           eyebrow="Featured work"
           title="Projects with the full story."
@@ -26,7 +26,7 @@ export function FeaturedProjectsSection() {
         </ActionButton>
       </div>
 
-      <ProjectGrid projects={featured} columns={3} className="mt-10" />
+      <ProjectGrid projects={featured} columns={3} revealGroup className="mt-10" />
     </Section>
   );
 }

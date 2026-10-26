@@ -7,27 +7,34 @@ import { coreCapabilities, technologyGroups } from "@/data/expertise";
 
 /**
  * Core capabilities + selected technologies, linking to About and Services.
+ * Heading, toolkit and capability cards reveal once as they enter the
+ * viewport (RevealController); toolkit badges stay intentionally static.
  */
 export function ExpertisePreview() {
   return (
     <Section spacing="lg">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start">
-          <SectionHeading
-            eyebrow="What I do"
-            title="From first idea to deployed product."
-            description="I cover the full journey of a web project: shaping the scope, building the application, connecting your tools, and supporting what ships. No hand-offs into the void — the person you talk to is the person who builds."
-          />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ActionButton href="/about" variant="outline">
-              More about me
-            </ActionButton>
-            <ActionButton href="/services" variant="text" withArrow className="group/cta">
-              Explore services
-            </ActionButton>
+          <div data-reveal className="w-full">
+            <SectionHeading
+              eyebrow="What I do"
+              title="From first idea to deployed product."
+              description="I cover the full journey of a web project: shaping the scope, building the application, connecting your tools, and supporting what ships. No hand-offs into the void — the person you talk to is the person who builds."
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ActionButton href="/about" variant="outline">
+                More about me
+              </ActionButton>
+              <ActionButton href="/services" variant="text" withArrow className="group/cta">
+                Explore services
+              </ActionButton>
+            </div>
           </div>
 
-          <div className="mt-10 w-full rounded-xl border bg-card p-5 sm:p-6">
+          <div
+            data-reveal
+            className="mt-10 w-full rounded-xl border bg-card p-5 [--reveal-delay:120ms] sm:p-6"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Everyday toolkit
             </p>
@@ -42,13 +49,13 @@ export function ExpertisePreview() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div data-reveal-group className="grid gap-4 sm:grid-cols-2">
           {coreCapabilities.map((capability) => (
             <div
               key={capability.title}
-              className="flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm transition-colors hover:border-primary/40"
+              className="group flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
             >
-              <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors duration-300 group-hover:text-primary">
                 {getIconElement(capability.icon, { className: "size-4.5" })}
               </span>
               <h3 className="mt-4 font-display text-base font-semibold tracking-tight">

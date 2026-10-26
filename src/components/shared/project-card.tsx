@@ -25,7 +25,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md",
+        "group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-within:-translate-y-0.5 focus-within:border-primary/40 focus-within:shadow-md",
         className
       )}
     >
@@ -37,7 +37,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
             fill
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
         ) : null}
         <div
@@ -58,7 +58,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
           <span aria-hidden="true">·</span>
           <span>{project.projectType}</span>
         </div>
-        <h3 className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">
+        <h3 className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary group-focus-within:text-primary">
           {project.title}
         </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -80,7 +80,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
           View case study
           <ArrowRight
             aria-hidden="true"
-            className="size-4 transition-transform group-hover:translate-x-1"
+            className="size-4 transition-transform group-hover:translate-x-1 group-focus-within:translate-x-1"
           />
         </div>
       </div>

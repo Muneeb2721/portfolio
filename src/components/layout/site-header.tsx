@@ -105,10 +105,16 @@ export function SiteHeader() {
                   <div className="flex flex-1 flex-col gap-6 px-6 py-6">
                     <nav aria-label="Main navigation">
                       <ul className="flex flex-col gap-1">
-                        {siteConfig.navLinks.map((link) => {
+                        {siteConfig.navLinks.map((link, index) => {
                           const active = isActive(pathname, link.href);
                           return (
-                            <li key={link.href}>
+                            <li
+                              key={link.href}
+                              className="drawer-item"
+                              style={{
+                                "--drawer-index": index,
+                              } as React.CSSProperties}
+                            >
                               <Link
                                 href={link.href}
                                 onClick={() => setOpen(false)}
@@ -134,7 +140,12 @@ export function SiteHeader() {
                       </ul>
                     </nav>
 
-                    <div className="mt-auto flex flex-col gap-5">
+                    <div
+                      className="drawer-item mt-auto flex flex-col gap-5"
+                      style={{
+                        "--drawer-index": siteConfig.navLinks.length,
+                      } as React.CSSProperties}
+                    >
                       <div className="flex items-center justify-between rounded-xl border px-4 py-3">
                         <span className="text-sm font-medium">Appearance</span>
                         <ThemeToggle />
@@ -142,10 +153,10 @@ export function SiteHeader() {
 
                       {siteConfig.availability ? (
                         <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-                          <span aria-hidden="true" className="relative flex size-2">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                            <span className="relative inline-flex size-2 rounded-full bg-primary" />
-                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="size-2 rounded-full bg-primary"
+                          />
                           {siteConfig.availability}
                         </div>
                       ) : null}

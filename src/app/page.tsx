@@ -7,6 +7,7 @@ import { ServicesPreview } from "@/components/home/services-preview";
 import { ProcessPreview } from "@/components/home/process-preview";
 import { ExperiencePreview } from "@/components/home/experience-preview";
 import { CTASection } from "@/components/shared/cta-section";
+import { RevealController } from "@/components/motion/reveal-controller";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -18,19 +19,23 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <PageLayout>
+      {/* One-shot scroll reveal driver for the homepage entrance system. */}
+      <RevealController />
       <HomeHero />
       <ExpertisePreview />
       <FeaturedProjectsSection />
       <ServicesPreview />
       <ProcessPreview />
       <ExperiencePreview />
-      <CTASection
-        eyebrow="Let's work together"
-        title="Have a project in mind?"
-        description="Tell me what you're trying to achieve — I'll reply with an honest assessment of how I can help, what it would take and when it could start."
-        primary={{ label: "Start a Project", href: "/contact" }}
-        secondary={{ label: "Browse services", href: "/services" }}
-      />
+      <div data-reveal>
+        <CTASection
+          eyebrow="Let's work together"
+          title="Have a project in mind?"
+          description="Tell me what you're trying to achieve — I'll reply with an honest assessment of how I can help, what it would take and when it could start."
+          primary={{ label: "Start a Project", href: "/contact" }}
+          secondary={{ label: "Browse services", href: "/services" }}
+        />
+      </div>
     </PageLayout>
   );
 }

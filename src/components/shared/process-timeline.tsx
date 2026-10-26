@@ -6,6 +6,8 @@ export interface ProcessTimelineProps {
   stages: ProcessStage[];
   variant?: "compact" | "detailed";
   className?: string;
+  /** Opt-in (home page, compact grid): reveal steps as a staggered group. */
+  revealGroup?: boolean;
 }
 
 /**
@@ -16,10 +18,12 @@ export function ProcessTimeline({
   stages,
   variant = "detailed",
   className,
+  revealGroup = false,
 }: ProcessTimelineProps) {
   if (variant === "compact") {
     return (
       <div
+        data-reveal-group={revealGroup || undefined}
         className={cn(
           "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
           className

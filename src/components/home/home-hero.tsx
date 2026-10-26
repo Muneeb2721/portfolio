@@ -7,6 +7,10 @@ import { technologyGroups } from "@/data/expertise";
 /**
  * Image-led hero with a Midnight Navy overlay for guaranteed contrast.
  * Presents the professional identity and the two primary CTAs.
+ *
+ * Entrance: a restrained load sequence (fade + slight upward move) driven
+ * by pure CSS (`.hero-enter` + --reveal-delay), so it plays immediately
+ * without waiting for hydration and stays fully visible without JS.
  */
 export function HomeHero() {
   const coreTech = technologyGroups[0].items.slice(0, 5);
@@ -28,37 +32,37 @@ export function HomeHero() {
       </div>
 
       <Container className="relative flex min-h-[72vh] flex-col justify-center py-20 sm:py-24 lg:py-28">
-        <div className="max-w-3xl animate-fade-up">
+        <div className="max-w-3xl">
           {siteConfig.availability ? (
-            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-sm font-medium text-teal-300 backdrop-blur">
-              <span aria-hidden="true" className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-teal-400" />
-              </span>
+            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-sm font-medium text-teal-300 backdrop-blur [--reveal-delay:0ms]">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-teal-400"
+              />
               {siteConfig.availability}
             </p>
           ) : null}
 
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-teal-400">
+          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-teal-400 [--reveal-delay:80ms]">
             {siteConfig.name} · {siteConfig.role}
           </p>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="hero-enter font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance [--reveal-delay:160ms] sm:text-5xl lg:text-6xl">
             Building modern web applications that move businesses forward.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+          <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 [--reveal-delay:240ms]">
             I&apos;m a software developer focused on modern web applications and
             practical digital solutions — from fast, responsive websites to CRM
             setups and grounded AI automation that removes real, repetitive work.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="hero-enter mt-9 flex flex-col gap-3 [--reveal-delay:320ms] sm:flex-row">
             <ActionButton
               href="/projects"
               size="lg"
               withArrow
-              className="group/cta w-full sm:w-auto"
+              className="group/cta w-full hover:shadow-lg hover:shadow-primary/25 sm:w-auto"
             >
               Explore My Work
             </ActionButton>
@@ -71,7 +75,7 @@ export function HomeHero() {
             </ActionButton>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
+          <div className="hero-enter mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400 [--reveal-delay:400ms]">
             <span className="font-medium uppercase tracking-wider text-slate-500">
               Core toolkit
             </span>

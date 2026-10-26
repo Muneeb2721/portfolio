@@ -7,6 +7,8 @@ export interface ProjectGridProps {
   columns?: 2 | 3;
   className?: string;
   emptyMessage?: string;
+  /** Opt-in (home page): reveal cards as a staggered group on viewport entry. */
+  revealGroup?: boolean;
 }
 
 /** Responsive grid of project cards with a graceful empty state. */
@@ -15,6 +17,7 @@ export function ProjectGrid({
   columns = 3,
   className,
   emptyMessage = "No projects to show yet.",
+  revealGroup = false,
 }: ProjectGridProps) {
   if (projects.length === 0) {
     return (
@@ -26,6 +29,7 @@ export function ProjectGrid({
 
   return (
     <div
+      data-reveal-group={revealGroup || undefined}
       className={cn(
         "grid gap-6 sm:grid-cols-2",
         columns === 3 && "lg:grid-cols-3",
