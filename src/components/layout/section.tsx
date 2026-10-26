@@ -20,15 +20,22 @@ const backgroundClasses: Record<SectionBackground, string> = {
   navy: "bg-navy text-slate-100",
 };
 
+/**
+ * Vertical rhythm applied INSIDE each section (top & bottom padding).
+ * Between two adjacent sections the combined paddings form the visual gap,
+ * so the spacing never depends on markup order or wrapping elements.
+ */
 const spacingClasses: Record<SectionSpacing, string> = {
-  sm: "py-10 sm:py-12",
-  md: "py-14 sm:py-18 lg:py-20",
-  lg: "py-16 sm:py-22 lg:py-26",
+  sm: "py-8 sm:py-10",
+  md: "py-12 sm:py-14 lg:py-20",
+  lg: "py-14 sm:py-20 lg:py-24",
 };
 
 /**
  * Consistent section spacing with an optional full-width background.
  * Content always sits inside a shared Container width.
+ *
+ * `scroll-mt` keeps anchored sections (e.g. #faq) clear of the sticky header.
  */
 export function Section({
   background = "default",
@@ -40,7 +47,12 @@ export function Section({
 }: SectionProps) {
   return (
     <section
-      className={cn("relative", backgroundClasses[background], className)}
+      className={cn(
+        "relative scroll-mt-20 sm:scroll-mt-24",
+        spacingClasses[spacing],
+        backgroundClasses[background],
+        className
+      )}
       {...props}
     >
       <Container className={cn("relative", containerClassName)}>
