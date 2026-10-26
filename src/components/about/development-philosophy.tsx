@@ -43,13 +43,19 @@ const principles: Principle[] = [
 export function DevelopmentPhilosophy() {
   return (
     <Section background="muted">
-      <SectionHeading
-        eyebrow="Philosophy"
-        title="How I approach building software."
-        description="Four principles that shape every estimate, commit and conversation — they matter more than any single technology choice."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Philosophy"
+          title="How I approach building software."
+          description="Four principles that shape every estimate, commit and conversation — they matter more than any single technology choice."
+        />
+      </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      {/* Principle cards enter as one small group. */}
+      <div
+        data-reveal-group
+        className="mt-10 grid gap-4 sm:grid-cols-2"
+      >
         {principles.map((principle) => (
           <article key={principle.title} className="rounded-xl border bg-card p-6">
             <span

@@ -42,17 +42,23 @@ const strengths: Strength[] = [
 export function ProfessionalStrengths() {
   return (
     <Section>
-      <SectionHeading
-        eyebrow="Strengths"
-        title="Strengths with evidence."
-        description="No unverifiable claims here — each strength links to something in this portfolio where you can check it yourself."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Strengths"
+          title="Strengths with evidence."
+          description="No unverifiable claims here — each strength links to something in this portfolio where you can check it yourself."
+        />
+      </div>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      {/* Strength cards enter as one small group. */}
+      <div
+        data-reveal-group
+        className="mt-10 grid gap-4 md:grid-cols-3"
+      >
         {strengths.map((strength) => (
           <article
             key={strength.title}
-            className="flex flex-col rounded-xl border bg-card p-6"
+            className="flex flex-col rounded-xl border bg-card p-6 transition-colors duration-300 focus-within:border-primary/40"
           >
             <h3 className="font-display text-lg font-semibold text-foreground">
               {strength.title}
@@ -65,7 +71,7 @@ export function ProfessionalStrengths() {
               variant="text"
               size="sm"
               withArrow
-              className="mt-4 self-start"
+              className="group/cta mt-4 self-start"
             >
               See the evidence
               <span className="sr-only"> — {strength.linkContext}</span>

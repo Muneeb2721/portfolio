@@ -19,13 +19,19 @@ function toIconKey(name: string): string {
 export function ExpertiseOverview() {
   return (
     <Section background="card">
-      <SectionHeading
-        eyebrow="Expertise"
-        title="What I work with."
-        description="The capabilities I offer, and the toolkit they are built on — both rendered straight from the same data that powers the services pages."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Expertise"
+          title="What I work with."
+          description="The capabilities I offer, and the toolkit they are built on — both rendered straight from the same data that powers the services pages."
+        />
+      </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+      {/* Capability column and technology panel enter together as a pair. */}
+      <div
+        data-reveal-group
+        className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12"
+      >
         <ul className="flex flex-col gap-4">
           {coreCapabilities.map((capability) => (
             <li

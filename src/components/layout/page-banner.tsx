@@ -18,6 +18,13 @@ export interface PageBannerProps {
   /** Optional CTA row or visual slot below the copy. */
   children?: React.ReactNode;
   className?: string;
+  /**
+   * "default" (all pages): plain translucent card surface, no motion.
+   * "tinted" (About page): a restrained cool-teal brand wash in light
+   * theme (Midnight Navy palette in dark), a subtle Electric Teal glow
+   * and a brief fade-and-rise load entrance for the banner copy.
+   */
+  variant?: "default" | "tinted";
 }
 
 /**
@@ -32,7 +39,9 @@ export function PageBanner({
   currentPageLabel,
   children,
   className,
+  variant = "default",
 }: PageBannerProps) {
+  const isTinted = variant === "tinted";
   const crumbs: Crumb[] = [
     ...(breadcrumb ?? [{ label: "Home", href: "/" }]),
     { label: currentPageLabel ?? title },
@@ -41,7 +50,12 @@ export function PageBanner({
   return (
     <section
       className={cn(
-        "relative overflow-hidden border-b bg-card/60",
+        "relative overflow-hidden border-b",
+        // Tinted: light theme gets a restrained gradient from the page
+        // background into a cool teal tint; dark theme keeps the navy card.
+        isTinted
+          ? "bg-[linear-gradient(180deg,#F8FAFC_0%,#EAF7F6_100%)] dark:bg-none dark:bg-card/60"
+          : "bg-card/60",
         className
       )}
       aria-labelledby="page-banner-title"
@@ -55,9 +69,21 @@ export function PageBanner({
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-32 size-96 rounded-full bg-primary/10 blur-3xl"
       />
+      {isTinted ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-44 -left-28 size-96 rounded-full bg-primary/10 blur-3xl"
+        />
+      ) : null}
       <Container className="relative py-14 sm:py-20">
         {breadcrumb ? (
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className={cn(
+              "mb-6",
+              isTinted && "hero-enter [--reveal-delay:0ms]"
+            )}
+          >
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
               {crumbs.map((crumb, index) => {
                 const isLast = index === crumbs.length - 1;
@@ -92,18 +118,31 @@ export function PageBanner({
         ) : null}
 
         {eyebrow ? (
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
+          <p
+            className={cn(
+              "mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400",
+              isTinted && "hero-enter [--reveal-delay:80ms]"
+            )}
+          >
             {eyebrow}
           </p>
         ) : null}
         <h1
           id="page-banner-title"
-          className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl"
+          className={cn(
+            "font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl",
+            isTinted && "hero-enter [--reveal-delay:160ms]"
+          )}
         >
           {title}
         </h1>
         {description ? (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p
+            className={cn(
+              "mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground",
+              isTinted && "hero-enter [--reveal-delay:240ms]"
+            )}
+          >
             {description}
           </p>
         ) : null}

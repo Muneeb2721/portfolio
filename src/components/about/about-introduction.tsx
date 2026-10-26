@@ -12,10 +12,14 @@ export function AboutIntroduction() {
     <Section spacing="lg">
       <h2 className="sr-only">Introduction</h2>
 
+      {/* Coordinated pair entrance: the workstation image appears slightly
+          before the biography column. The pair sits above the fold on every
+          viewport, so this is a pure-CSS load sequence (same mechanism as the
+          hero), continuing the banner's cascade rather than a scroll reveal. */}
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Workspace photo — fixed aspect ratio keeps layout stable even
             before the generated image lands in /public. */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
+        <div className="hero-enter relative aspect-[4/3] overflow-hidden rounded-xl border bg-muted [--reveal-delay:320ms]">
           <Image
             src="/images/about-workspace.png"
             alt="Developer workspace at night with code editor glowing teal"
@@ -25,7 +29,7 @@ export function AboutIntroduction() {
           />
         </div>
 
-        <div>
+        <div className="hero-enter [--reveal-delay:420ms]">
           <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
             <p>
               I&apos;m {siteConfig.name}, a {siteConfig.role.toLowerCase()}. Most

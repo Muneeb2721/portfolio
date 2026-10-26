@@ -16,11 +16,13 @@ import { cn } from "@/lib/utils";
 export function ExperienceTimeline() {
   return (
     <Section>
-      <SectionHeading
-        eyebrow="Experience"
-        title="Where I've worked and studied."
-        description="Entries clearly distinguish employment, internships, education and personal projects — so nothing reads as more than it is."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Experience"
+          title="Where I've worked and studied."
+          description="Entries clearly distinguish employment, internships, education and personal projects — so nothing reads as more than it is."
+        />
+      </div>
 
       <ol className="relative mt-10 flex flex-col gap-8">
         {/* Connecting rail */}
@@ -29,8 +31,14 @@ export function ExperienceTimeline() {
           className="absolute bottom-4 left-[7px] top-8 w-px bg-border"
         />
 
+        {/* Each entry reveals individually on viewport entry, so scrolling
+            produces small natural groups instead of one long sequence. */}
         {experienceEntries.map((entry) => (
-          <li key={entry.id} className="relative flex gap-4 sm:gap-6">
+          <li
+            key={entry.id}
+            data-reveal
+            className="relative flex gap-4 sm:gap-6"
+          >
             <span
               aria-hidden="true"
               className="z-10 mt-7 flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-primary/60 bg-card"
