@@ -26,6 +26,7 @@ export default function ServicesPage() {
     <PageLayout>
       {/* ServicesHero */}
       <PageBanner
+        accent="emerald"
         eyebrow="Services"
         title="What I can do for you."
         description="Four focused service areas. Each one is described the same way: who it's for, what you actually receive, and what I don't claim. Projects show what I've done; this page shows what I offer."
@@ -66,7 +67,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <ServiceGrid services={services} columns={2} className="mt-14" revealGroup />
+        <ServiceGrid services={services} columns={3} className="mt-14" revealGroup />
       </Section>
 
       {/* ServiceProofSection: intentionally omitted — no genuine client

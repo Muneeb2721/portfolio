@@ -25,7 +25,7 @@ export default function AboutPage() {
         description="A software engineer and web developer building modern web applications — with a working style built on honest scoping, maintainable code and clear communication."
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="About"
-        variant="tinted"
+        accent="teal"
       />
 
       <AboutIntroduction />

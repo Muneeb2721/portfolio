@@ -164,3 +164,18 @@ Work Log:
 
 Stage Summary:
 - Every page now shares one motion language: banner fade-and-rise cascade on load, once-only scroll reveals with small capped staggers, honest hover/focus feedback limited to genuinely interactive elements (cards with links, filter chips, accordion triggers, form), animated feedback on filter changes and accordion open/close, and no looping decoration anywhere (last animate-ping removed). Reduced-motion and no-JS paths keep 100% of content visible on every route. Shared-component changes are opt-in props only (RelatedContent revealGroup; ProcessTimeline detailed li data-reveal). No content, route, layout or theme changes.
+
+---
+Task ID: 11 (Page Banner Identity System + 3-Column Directory Grids)
+Agent: main (Z.ai Code)
+Task: User request — (1) Projects "Directory — All projects" cards 3 in a row; (2) Services cards 3 in a row (cards looked oversized); (3) the five page banners (About/Projects/Services/Process/Contact) were identical and looked the same in light & dark — give each page a distinct, more aesthetic treatment.
+
+Work Log:
+- PageBanner: replaced the binary variant prop ("default"/"tinted") with a per-page accent system: accent?: "neutral" | "teal" | "amber" | "emerald" | "violet" | "rose" driving the section background, top hairline colour, eyebrow colour, top-right glow, optional bottom-left glow and an optional faint CSS-only texture (aria-hidden, masked, no motion). Light theme = page-bg→tint gradient; dark theme = shared navy card surface differentiated by glow hue + texture, so light and dark are now clearly distinct.
+- Accents applied: About=teal (rendering byte-identical to the previous tinted variant), Projects=amber (+dot grid fading from top-right), Services=emerald (+fine diagonal hatch masked from left), Process=violet (+vertical stage columns fading downward), Contact=rose (calm, no texture). Project detail inherits amber; service detail inherits emerald for parent-section coherence.
+- Grids: ProjectsDirectory ProjectGrid columns 2→3 (desktop 3-up, sm 2-up, mobile 1-up); ServiceGrid type extended to 2|3|4 with lg:grid-cols-3; services page ServiceGrid columns 2→3. Home page untouched (services preview stays 4-up, featured projects 3-up — verified computed styles).
+- Bug fix found during banner work: service detail "See related work" outline button forced dark-only colours (text-slate-100/border-slate-600) and was unreadable in light theme; now uses the theme-aware outline variant.
+- Verification: bun run lint clean; tsc (src) clean; computed checks — directory + services grids report 3 columns at 1440px and 1 column at 390px with no horizontal overflow; screenshots qa/task11-*-{light,dark}.png cover all 5 banners, both detail banners, mobile and the directory grid; browser console clean (HMR info only) and 0 page errors; dev.log all 200s; About banner light/dark confirmed unchanged.
+
+Stage Summary:
+- Each of the five pages now has its own restrained banner identity (hue wash + matching eyebrow/hairline + glow + optional texture) while the rest of each page stays on the Midnight Navy/Electric Teal system; light and dark banners are clearly distinct (tinted gradient vs navy + coloured glow + texture). Projects directory and services render 3 cards per row on desktop (2 on small tablets, 1 on mobile). Detail pages inherit their parent accent. One genuine light-theme contrast bug fixed. No content, route or data changes; the accent system is opt-in per page via the accent prop with a safe "neutral" default.

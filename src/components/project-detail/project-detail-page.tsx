@@ -41,6 +41,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
   return (
     <>
       <PageBanner
+        accent="amber"
         eyebrow={projectKindLabels[project.kind]}
         title={project.title}
         description={project.description}

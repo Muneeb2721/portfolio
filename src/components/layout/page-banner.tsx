@@ -8,6 +8,98 @@ export interface Crumb {
   href?: string;
 }
 
+/**
+ * Per-page banner identity. "neutral" keeps the plain translucent card
+ * surface. The named accents give each landing page its own restrained
+ * colour wash in light theme plus a matching glow and (for some) a faint
+ * CSS-only texture, so every page reads distinctly while the rest of the
+ * site stays on the single Midnight Navy / Electric Teal system. In dark
+ * theme all banners share the navy card surface and are differentiated by
+ * their glow hue and texture alone.
+ */
+export type BannerAccent =
+  | "neutral"
+  | "teal"
+  | "amber"
+  | "emerald"
+  | "violet"
+  | "rose";
+
+interface AccentTheme {
+  /** Section background (light gradient + dark surface). */
+  section: string;
+  /** Colour stop of the top hairline. */
+  hairline: string;
+  /** Eyebrow text colour (light/dark). */
+  eyebrow: string;
+  /** Top-right glow wash. */
+  glowTop: string;
+  /** Optional bottom-left glow wash. */
+  glowBottom?: string;
+  /** Optional decorative texture layer (faint, masked, aria-hidden). */
+  pattern?: string;
+}
+
+const ACCENTS: Record<BannerAccent, AccentTheme> = {
+  neutral: {
+    section: "bg-card/60",
+    hairline: "via-primary/50",
+    eyebrow: "text-teal-700 dark:text-teal-400",
+    glowTop: "bg-primary/10",
+  },
+  /* About — the original cool-teal brand wash. */
+  teal: {
+    section:
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#EAF7F6_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-primary/50",
+    eyebrow: "text-teal-700 dark:text-teal-400",
+    glowTop: "bg-primary/10",
+    glowBottom: "bg-primary/10",
+  },
+  /* Projects — warm sand wash, amber glow, fading dot grid. */
+  amber: {
+    section:
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#FAF1E0_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-amber-500/60",
+    eyebrow: "text-amber-700 dark:text-amber-400",
+    glowTop: "bg-amber-400/20 dark:bg-amber-400/10",
+    glowBottom: "bg-teal-500/10",
+    pattern:
+      "bg-[radial-gradient(rgba(180,124,22,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(251,191,36,0.09)_1px,transparent_1px)]",
+  },
+  /* Services — soft green wash, emerald glow, fine diagonal hatch. */
+  emerald: {
+    section:
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E7F5EC_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-emerald-500/60",
+    eyebrow: "text-emerald-700 dark:text-emerald-400",
+    glowTop: "bg-emerald-400/15 dark:bg-emerald-400/10",
+    glowBottom: "bg-teal-500/10",
+    pattern:
+      "bg-[linear-gradient(135deg,rgba(4,108,78,0.07)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(52,211,153,0.06)_1px,transparent_1px)]",
+  },
+  /* Process — cool lilac wash, violet glow, vertical stage columns. */
+  violet: {
+    section:
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#EFEDFB_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-violet-500/60",
+    eyebrow: "text-violet-700 dark:text-violet-400",
+    glowTop: "bg-violet-400/15 dark:bg-violet-400/10",
+    glowBottom: "bg-violet-400/10",
+    pattern:
+      "bg-[linear-gradient(90deg,rgba(91,33,182,0.07)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(167,139,250,0.06)_1px,transparent_1px)]",
+  },
+  /* Contact — warm blush wash, rose glows, no texture (calm form page). */
+  rose: {
+    section:
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#FBECF0_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-rose-500/60",
+    eyebrow: "text-rose-700 dark:text-rose-400",
+    glowTop: "bg-rose-400/15 dark:bg-rose-400/10",
+    glowBottom: "bg-rose-300/15",
+  },
+};
+
 export interface PageBannerProps {
   eyebrow?: string;
   title: string;
@@ -19,13 +111,11 @@ export interface PageBannerProps {
   children?: React.ReactNode;
   className?: string;
   /**
-   * "default" (all pages): plain translucent card surface.
-   * "tinted" (About page): additionally applies a restrained cool-teal
-   * brand wash in light theme (Midnight Navy palette in dark) and a
-   * subtle Electric Teal glow. The fade-and-rise load entrance applies
-   * to every banner regardless of variant.
+   * Per-page accent identity (default "neutral": plain translucent card
+   * surface). Detail pages inherit the accent of their parent section.
+   * The fade-and-rise load entrance applies to every banner regardless.
    */
-  variant?: "default" | "tinted";
+  accent?: BannerAccent;
 }
 
 /**
@@ -40,9 +130,9 @@ export function PageBanner({
   currentPageLabel,
   children,
   className,
-  variant = "default",
+  accent = "neutral",
 }: PageBannerProps) {
-  const isTinted = variant === "tinted";
+  const theme = ACCENTS[accent];
   const crumbs: Crumb[] = [
     ...(breadcrumb ?? [{ label: "Home", href: "/" }]),
     { label: currentPageLabel ?? title },
@@ -52,28 +142,39 @@ export function PageBanner({
     <section
       className={cn(
         "relative overflow-hidden border-b",
-        // Tinted: light theme gets a restrained gradient from the page
-        // background into a cool teal tint; dark theme keeps the navy card.
-        isTinted
-          ? "bg-[linear-gradient(180deg,#F8FAFC_0%,#EAF7F6_100%)] dark:bg-none dark:bg-card/60"
-          : "bg-card/60",
+        theme.section,
         className
       )}
       aria-labelledby="page-banner-title"
     >
-      {/* Decorative, low-contrast brand accents */}
+      {/* Decorative, low-contrast per-page accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent",
+          theme.hairline
+        )}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-32 size-96 rounded-full bg-primary/10 blur-3xl"
-      />
-      {isTinted ? (
+      {theme.pattern ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-44 -left-28 size-96 rounded-full bg-primary/10 blur-3xl"
+          className={cn("pointer-events-none absolute inset-0", theme.pattern)}
+        />
+      ) : null}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute -right-24 -top-32 size-96 rounded-full blur-3xl",
+          theme.glowTop
+        )}
+      />
+      {theme.glowBottom ? (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute -bottom-44 -left-28 size-96 rounded-full blur-3xl",
+            theme.glowBottom
+          )}
         />
       ) : null}
       <Container className="relative py-14 sm:py-20">
@@ -117,7 +218,10 @@ export function PageBanner({
 
         {eyebrow ? (
           <p
-            className="hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400 [--reveal-delay:80ms]"
+            className={cn(
+              "hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] [--reveal-delay:80ms]",
+              theme.eyebrow
+            )}
           >
             {eyebrow}
           </p>

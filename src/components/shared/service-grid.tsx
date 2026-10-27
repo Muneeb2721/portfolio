@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export interface ServiceGridProps {
   services: ServiceRecord[];
-  columns?: 2 | 4;
+  columns?: 2 | 3 | 4;
   className?: string;
   emptyMessage?: string;
   /** Opt-in (home page): reveal cards as a staggered group on viewport entry. */
@@ -32,6 +32,7 @@ export function ServiceGrid({
       data-reveal-group={revealGroup || undefined}
       className={cn(
         "grid gap-6 sm:grid-cols-2",
+        columns === 3 && "lg:grid-cols-3",
         columns === 4 && "lg:grid-cols-4",
         className
       )}

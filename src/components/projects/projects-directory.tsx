@@ -73,7 +73,7 @@ export function ProjectsDirectory({
             </button>
           </div>
         ) : (
-          <ProjectGrid projects={filtered} columns={2} />
+          <ProjectGrid projects={filtered} columns={3} />
         )}
       </div>
     </div>

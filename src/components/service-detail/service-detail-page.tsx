@@ -35,6 +35,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
     <>
       {/* ServiceDetailHero */}
       <PageBanner
+        accent="emerald"
         eyebrow="Service"
         title={service.title}
         description={service.summary}
@@ -48,11 +49,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           <ActionButton href="/contact" withArrow className="group/cta">
             Enquire about this service
           </ActionButton>
-          <ActionButton
-            href="/projects"
-            variant="outline"
-            className="border-slate-600 bg-transparent text-slate-100 hover:border-teal-500/60 hover:bg-white/5 hover:text-white"
-          >
+          <ActionButton href="/projects" variant="outline">
             See related work
           </ActionButton>
         </div>

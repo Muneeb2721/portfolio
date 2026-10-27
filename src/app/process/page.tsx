@@ -83,6 +83,7 @@ export default function ProcessPage() {
     <PageLayout>
       {/* ProcessHero */}
       <PageBanner
+        accent="violet"
         eyebrow="Process"
         title="A process you can hold me to."
         description="Seven stages from first conversation to ongoing support. It's deliberately boring in the best way: nothing depends on heroics, and you always know what happens next."

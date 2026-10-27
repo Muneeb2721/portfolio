@@ -22,6 +22,7 @@ export default function ContactPage() {
     <PageLayout>
       {/* 1. Page banner */}
       <PageBanner
+        accent="rose"
         eyebrow="Contact"
         title="Let's Talk About Your Project."
         description="Tell me a little about what you need and I'll come back with a straight answer about fit, scope and timing — no guarantees, no sales pitch."
