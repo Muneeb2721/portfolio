@@ -31,21 +31,25 @@ export default function ProjectsPage() {
       <ProjectsHero />
 
       <Section spacing="lg">
-        <SectionHeading
-          eyebrow="Highlighted"
-          title="Featured case studies."
-          description="The three builds that best show how I work end-to-end."
-        />
-        <ProjectGrid projects={featured} columns={3} className="mt-10" />
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Highlighted"
+            title="Featured case studies."
+            description="The three builds that best show how I work end-to-end."
+          />
+        </div>
+        <ProjectGrid projects={featured} columns={3} className="mt-10" revealGroup />
       </Section>
 
       <Section background="muted" spacing="lg">
-        <SectionHeading
-          eyebrow="Directory"
-          title="All projects."
-          description="Filter by category or technology. Every listing links to a complete case study."
-        />
-        <div className="mt-10">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Directory"
+            title="All projects."
+            description="Filter by category or technology. Every listing links to a complete case study."
+          />
+        </div>
+        <div className="mt-10" data-reveal>
           <ProjectsDirectory
             projects={projects}
             categories={categories}
@@ -54,12 +58,14 @@ export default function ProjectsPage() {
         </div>
       </Section>
 
-      <CTASection
-        title="Something here look relevant?"
-        description="If any of these projects resembles what you need, I'd be happy to talk about how the same thinking applies to your situation."
-        primary={{ label: "Discuss your project", href: "/contact" }}
-        secondary={{ label: "Explore services", href: "/services" }}
-      />
+      <div data-reveal>
+        <CTASection
+          title="Something here look relevant?"
+          description="If any of these projects resembles what you need, I'd be happy to talk about how the same thinking applies to your situation."
+          primary={{ label: "Discuss your project", href: "/contact" }}
+          secondary={{ label: "Explore services", href: "/services" }}
+        />
+      </div>
     </PageLayout>
   );
 }

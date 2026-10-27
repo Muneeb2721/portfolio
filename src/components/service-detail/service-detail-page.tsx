@@ -44,7 +44,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
         ]}
         currentPageLabel={service.title}
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="hero-enter flex flex-wrap gap-3 [--reveal-delay:320ms]">
           <ActionButton href="/contact" withArrow className="group/cta">
             Enquire about this service
           </ActionButton>
@@ -60,7 +60,10 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
 
       {/* ServiceOverview: description + audience + problems */}
       <Section spacing="lg">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div
+          data-reveal-group
+          className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16"
+        >
           <div>
             <SectionHeading eyebrow="Overview" title="Who this is for." />
             <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-muted-foreground">
@@ -124,12 +127,17 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
 
       {/* ServiceCapabilities */}
       <Section background="muted" spacing="lg">
-        <SectionHeading
-          eyebrow="Capabilities"
-          title="What's included."
-          description={`Concrete activities covered by the ${service.title.toLowerCase()} service.`}
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Capabilities"
+            title="What's included."
+            description={`Concrete activities covered by the ${service.title.toLowerCase()} service.`}
+          />
+        </div>
+        <div
+          data-reveal-group
+          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {service.capabilities.map((capability) => (
             <div
               key={capability.title}
@@ -148,7 +156,10 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
 
       {/* ServiceTechnologies */}
       <Section spacing="lg">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
+        >
           <SectionHeading
             eyebrow="Toolbox"
             title="Technologies & tools."
@@ -160,12 +171,17 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
 
       {/* ServiceWorkflow */}
       <Section background="card" spacing="lg">
-        <SectionHeading
-          eyebrow="Workflow"
-          title="How this service runs."
-          description="A service-specific view of the same process used across every engagement."
-        />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Workflow"
+            title="How this service runs."
+            description="A service-specific view of the same process used across every engagement."
+          />
+        </div>
+        <ol
+          data-reveal-group
+          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {service.workflow.map((step, index) => (
             <li
               key={step.title}
@@ -191,27 +207,39 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
       {/* ServiceFAQs */}
       {service.faqs.length > 0 ? (
         <Section background="muted" spacing="lg">
-          <SectionHeading
-            eyebrow="FAQ"
-            title={`${service.title} questions.`}
-          />
-          <FAQAccordion items={service.faqs} className="mt-10 max-w-3xl" />
+          <div data-reveal>
+            <SectionHeading
+              eyebrow="FAQ"
+              title={`${service.title} questions.`}
+            />
+          </div>
+          <div data-reveal className="mt-10 max-w-3xl">
+            <FAQAccordion items={service.faqs} />
+          </div>
         </Section>
       ) : null}
 
       {/* RelatedProjects — rendered honestly: services without genuine
           project evidence show an explicit note instead of invented work. */}
       <Section spacing="lg">
-        <SectionHeading
-          eyebrow="Evidence"
-          title="Related projects."
-          description="Case studies connected to this service, with honest attribution of my contribution."
-        />
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Evidence"
+            title="Related projects."
+            description="Case studies connected to this service, with honest attribution of my contribution."
+          />
+        </div>
         <div className="mt-8">
           {relatedProjects.length > 0 ? (
-            <RelatedContent items={relatedProjects.map(projectToRelatedItem)} />
+            <RelatedContent
+              items={relatedProjects.map(projectToRelatedItem)}
+              revealGroup
+            />
           ) : (
-            <p className="rounded-xl border border-dashed bg-card/50 p-8 text-center text-sm text-muted-foreground">
+            <p
+              data-reveal
+              className="rounded-xl border border-dashed bg-card/50 p-8 text-center text-sm text-muted-foreground"
+            >
               No case study is attached to this service yet — I only link work
               that has genuinely been done. The service description above
               reflects what I offer, not claims of past engagements.
@@ -223,20 +251,25 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
       {/* RelatedServices */}
       {relatedServices.length > 0 ? (
         <Section background="muted" spacing="md">
-          <SectionHeading eyebrow="Related services" title="Pairs well with." />
+          <div data-reveal>
+            <SectionHeading eyebrow="Related services" title="Pairs well with." />
+          </div>
           <RelatedContent
             items={relatedServices.map(serviceToRelatedItem)}
             className="mt-8"
+            revealGroup
           />
         </Section>
       ) : null}
 
-      <CTASection
-        title={`Interested in ${service.title.toLowerCase()}?`}
-        description="Send a short description of your situation. You'll get an honest reply about fit, scope and timing — not a sales script."
-        primary={{ label: "Start a conversation", href: "/contact" }}
-        secondary={{ label: "View all services", href: "/services" }}
-      />
+      <div data-reveal>
+        <CTASection
+          title={`Interested in ${service.title.toLowerCase()}?`}
+          description="Send a short description of your situation. You'll get an honest reply about fit, scope and timing — not a sales script."
+          primary={{ label: "Start a conversation", href: "/contact" }}
+          secondary={{ label: "View all services", href: "/services" }}
+        />
+      </div>
     </>
   );
 }

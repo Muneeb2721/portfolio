@@ -37,23 +37,29 @@ export default function ContactPage() {
 
       {/* 5. FAQ */}
       <Section spacing="lg" id="faq">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Common questions."
-          description="Quick answers about working together. If your question isn't covered here, just send me a message."
-        />
-        <FAQAccordion items={generalFaqs} className="mt-8" />
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Common questions."
+            description="Quick answers about working together. If your question isn't covered here, just send me a message."
+          />
+        </div>
+        <div data-reveal className="mt-8">
+          <FAQAccordion items={generalFaqs} />
+        </div>
       </Section>
 
       {/* 6. Direct email CTA */}
-      <CTASection
-        title="Prefer email?"
-        description="Skip the form and write to me directly — I read every message myself."
-        primary={{
-          label: `Email ${siteConfig.email}`,
-          href: `mailto:${siteConfig.email}`,
-        }}
-      />
+      <div data-reveal>
+        <CTASection
+          title="Prefer email?"
+          description="Skip the form and write to me directly — I read every message myself."
+          primary={{
+            label: `Email ${siteConfig.email}`,
+            href: `mailto:${siteConfig.email}`,
+          }}
+        />
+      </div>
     </PageLayout>
   );
 }

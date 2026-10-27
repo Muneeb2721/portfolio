@@ -50,7 +50,9 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         ]}
         currentPageLabel={project.title}
       >
-        <div className="flex flex-wrap items-center gap-2 text-sm">
+        <div
+          className="hero-enter flex flex-wrap items-center gap-2 text-sm [--reveal-delay:320ms]"
+        >
           <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-muted-foreground">
             <Calendar aria-hidden="true" className="size-3.5 text-primary" />
             {project.period}
@@ -67,10 +69,10 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         </div>
       </PageBanner>
 
-      {/* Hero visual */}
+      {/* Hero visual — brief load entrance continuing the banner cascade. */}
       {heroImage ? (
         <Section spacing="sm">
-          <figure className="overflow-hidden rounded-xl border shadow-sm">
+          <figure className="hero-enter overflow-hidden rounded-xl border shadow-sm [--reveal-delay:320ms]">
             <div className="relative aspect-[21/9] bg-muted">
               <Image
                 src={heroImage.src}
@@ -93,7 +95,10 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
 
       {/* Overview + context + objectives */}
       <Section spacing="md">
-        <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[1.5fr_1fr]"
+        >
           <div>
             <SectionHeading
               eyebrow="Overview"
@@ -137,12 +142,17 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
 
       {/* Solution + features */}
       <Section background="muted" spacing="md">
-        <SectionHeading
-          eyebrow="The solution"
-          title="How it was built."
-          description={project.solution}
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="The solution"
+            title="How it was built."
+            description={project.solution}
+          />
+        </div>
+        <div
+          data-reveal-group
+          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {project.features.map((feature) => (
             <div
               key={feature.title}
@@ -162,7 +172,10 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
 
       {/* Contribution */}
       <Section spacing="md">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[1fr_1.5fr]"
+        >
           <div>
             <SectionHeading
               eyebrow="Attribution"
@@ -201,12 +214,17 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
       {/* Technical architecture */}
       {project.architecture ? (
         <Section background="card" spacing="md">
-          <SectionHeading
-            eyebrow="Architecture"
-            title="Technical decisions."
-            description={project.architecture.summary}
-          />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div data-reveal>
+            <SectionHeading
+              eyebrow="Architecture"
+              title="Technical decisions."
+              description={project.architecture.summary}
+            />
+          </div>
+          <div
+            data-reveal-group
+            className="mt-10 grid gap-4 md:grid-cols-3"
+          >
             {project.architecture.decisions.map((decision) => (
               <div
                 key={decision.title}
@@ -228,14 +246,17 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
       {/* Challenges & solutions */}
       {project.challenges && project.challenges.length > 0 ? (
         <Section background="muted" spacing="md">
-          <SectionHeading
-            eyebrow="The hard parts"
-            title="Challenges & how they were solved."
-          />
+          <div data-reveal>
+            <SectionHeading
+              eyebrow="The hard parts"
+              title="Challenges & how they were solved."
+            />
+          </div>
           <div className="mt-10 flex flex-col gap-4">
             {project.challenges.map((entry) => (
               <div
                 key={entry.challenge}
+                data-reveal
                 className="grid gap-4 rounded-xl border bg-card p-6 shadow-sm md:grid-cols-2"
               >
                 <div>
@@ -265,8 +286,13 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
       {/* Gallery (additional images beyond the hero) */}
       {galleryImages.length > 0 ? (
         <Section spacing="md">
-          <SectionHeading eyebrow="Gallery" title="Project gallery." />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <div data-reveal>
+            <SectionHeading eyebrow="Gallery" title="Project gallery." />
+          </div>
+          <div
+            data-reveal-group
+            className="mt-10 grid gap-6 sm:grid-cols-2"
+          >
             {galleryImages.map((image) => (
               <figure
                 key={image.src}
@@ -292,12 +318,17 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
 
       {/* Outcomes */}
       <Section spacing="md">
-        <SectionHeading
-          eyebrow="Results"
-          title="Verified outcomes."
-          description="Only outcomes that can be verified within the scope of this project are listed — no invented business metrics."
-        />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-1 md:grid-cols-3">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Results"
+            title="Verified outcomes."
+            description="Only outcomes that can be verified within the scope of this project are listed — no invented business metrics."
+          />
+        </div>
+        <ul
+          data-reveal-group
+          className="mt-8 grid gap-3 sm:grid-cols-1 md:grid-cols-3"
+        >
           {project.outcomes.map((outcome) => (
             <li
               key={outcome}
@@ -313,30 +344,38 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
       {/* Related services + projects */}
       {relatedServices.length > 0 ? (
         <Section background="muted" spacing="md">
-          <SectionHeading eyebrow="Related services" title="Services that cover this kind of work." />
+          <div data-reveal>
+            <SectionHeading eyebrow="Related services" title="Services that cover this kind of work." />
+          </div>
           <RelatedContent
             items={relatedServices.map(serviceToRelatedItem)}
             className="mt-8"
+            revealGroup
           />
         </Section>
       ) : null}
 
       {relatedProjects.length > 0 ? (
         <Section spacing="md">
-          <SectionHeading eyebrow="Related projects" title="Other case studies." />
+          <div data-reveal>
+            <SectionHeading eyebrow="Related projects" title="Other case studies." />
+          </div>
           <RelatedContent
             items={relatedProjects.map(projectToRelatedItem)}
             className="mt-8"
+            revealGroup
           />
         </Section>
       ) : null}
 
-      <CTASection
-        title="Need something similar?"
-        description="If this project resembles what you have in mind, let's talk about how the same approach would apply to your requirements."
-        primary={{ label: "Discuss your project", href: "/contact" }}
-        secondary={{ label: "Explore services", href: "/services" }}
-      />
+      <div data-reveal>
+        <CTASection
+          title="Need something similar?"
+          description="If this project resembles what you have in mind, let's talk about how the same approach would apply to your requirements."
+          primary={{ label: "Discuss your project", href: "/contact" }}
+          secondary={{ label: "Explore services", href: "/services" }}
+        />
+      </div>
     </>
   );
 }

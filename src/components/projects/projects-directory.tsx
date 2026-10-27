@@ -48,26 +48,34 @@ export function ProjectsDirectory({
         totalCount={projects.length}
       />
 
-      {filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed bg-card/50 p-12 text-center">
-          <SearchX aria-hidden="true" className="size-8 text-muted-foreground/60" />
-          <div>
-            <p className="font-medium text-foreground">No projects match those filters.</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Try a different combination, or reset to see everything.
-            </p>
+      {/* Re-mounting on every filter change replays a brief entrance, so the
+          list visibly responds to filtering (results themselves swap
+          instantly — no re-animation of individual cards). */}
+      <div
+        key={`${filters.category}|${filters.technology}`}
+        className="animate-in fade-in slide-in-from-bottom-2 duration-300"
+      >
+        {filtered.length === 0 ? (
+          <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed bg-card/50 p-12 text-center">
+            <SearchX aria-hidden="true" className="size-8 text-muted-foreground/60" />
+            <div>
+              <p className="font-medium text-foreground">No projects match those filters.</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Try a different combination, or reset to see everything.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFilters({ category: "all", technology: "all" })}
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-teal-600 dark:hover:bg-teal-500"
+            >
+              Show all projects
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setFilters({ category: "all", technology: "all" })}
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-teal-600 dark:hover:bg-teal-500"
-          >
-            Show all projects
-          </button>
-        </div>
-      ) : (
-        <ProjectGrid projects={filtered} columns={2} />
-      )}
+        ) : (
+          <ProjectGrid projects={filtered} columns={2} />
+        )}
+      </div>
     </div>
   );
 }

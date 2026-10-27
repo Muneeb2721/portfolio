@@ -44,7 +44,11 @@ export function ProcessTimeline({
         className="absolute bottom-4 left-5 top-4 w-px bg-border sm:left-6"
       />
       {stages.map((stage) => (
-        <li key={stage.id} className="relative flex gap-4 sm:gap-6">
+        <li
+          key={stage.id}
+          data-reveal
+          className="relative flex gap-4 sm:gap-6"
+        >
           <span
             aria-hidden="true"
             className="z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-primary/50 bg-card font-display text-sm font-bold text-primary sm:size-12"

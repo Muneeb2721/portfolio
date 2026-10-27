@@ -19,10 +19,11 @@ export interface PageBannerProps {
   children?: React.ReactNode;
   className?: string;
   /**
-   * "default" (all pages): plain translucent card surface, no motion.
-   * "tinted" (About page): a restrained cool-teal brand wash in light
-   * theme (Midnight Navy palette in dark), a subtle Electric Teal glow
-   * and a brief fade-and-rise load entrance for the banner copy.
+   * "default" (all pages): plain translucent card surface.
+   * "tinted" (About page): additionally applies a restrained cool-teal
+   * brand wash in light theme (Midnight Navy palette in dark) and a
+   * subtle Electric Teal glow. The fade-and-rise load entrance applies
+   * to every banner regardless of variant.
    */
   variant?: "default" | "tinted";
 }
@@ -79,10 +80,7 @@ export function PageBanner({
         {breadcrumb ? (
           <nav
             aria-label="Breadcrumb"
-            className={cn(
-              "mb-6",
-              isTinted && "hero-enter [--reveal-delay:0ms]"
-            )}
+            className="hero-enter mb-6 [--reveal-delay:0ms]"
           >
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
               {crumbs.map((crumb, index) => {
@@ -119,29 +117,20 @@ export function PageBanner({
 
         {eyebrow ? (
           <p
-            className={cn(
-              "mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400",
-              isTinted && "hero-enter [--reveal-delay:80ms]"
-            )}
+            className="hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400 [--reveal-delay:80ms]"
           >
             {eyebrow}
           </p>
         ) : null}
         <h1
           id="page-banner-title"
-          className={cn(
-            "font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl",
-            isTinted && "hero-enter [--reveal-delay:160ms]"
-          )}
+          className="hero-enter font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl [--reveal-delay:160ms]"
         >
           {title}
         </h1>
         {description ? (
           <p
-            className={cn(
-              "mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground",
-              isTinted && "hero-enter [--reveal-delay:240ms]"
-            )}
+            className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground [--reveal-delay:240ms]"
           >
             {description}
           </p>

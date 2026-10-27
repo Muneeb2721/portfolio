@@ -26,13 +26,18 @@ const nextSteps = [
 export function NextStepsSection() {
   return (
     <Section background="muted" spacing="lg">
-      <SectionHeading
-        eyebrow="What happens next"
-        title="From message to kickoff in three clear steps."
-        description="No long onboarding funnels — just a simple, predictable path from your first message to an agreed plan of work."
-      />
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="What happens next"
+          title="From message to kickoff in three clear steps."
+          description="No long onboarding funnels — just a simple, predictable path from your first message to an agreed plan of work."
+        />
+      </div>
 
-      <ol className="mt-10 grid gap-6 sm:grid-cols-3">
+      <ol
+        data-reveal-group
+        className="mt-10 grid gap-6 sm:grid-cols-3"
+      >
         {nextSteps.map((step, index) => (
           <li
             key={step.title}

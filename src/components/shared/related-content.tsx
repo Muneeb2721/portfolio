@@ -19,6 +19,8 @@ export interface RelatedContentProps {
   columns?: 2 | 3;
   className?: string;
   emptyMessage?: string;
+  /** Opt-in: reveal cards as a staggered group on viewport entry. */
+  revealGroup?: boolean;
 }
 
 /** Generic related-content grid used for related projects and services. */
@@ -27,6 +29,7 @@ export function RelatedContent({
   columns = 2,
   className,
   emptyMessage,
+  revealGroup = false,
 }: RelatedContentProps) {
   if (items.length === 0) {
     return emptyMessage ? (
@@ -38,6 +41,7 @@ export function RelatedContent({
 
   return (
     <div
+      data-reveal-group={revealGroup || undefined}
       className={cn(
         "grid gap-6 sm:grid-cols-2",
         columns === 3 && "lg:grid-cols-3",

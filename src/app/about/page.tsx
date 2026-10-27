@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageBanner } from "@/components/layout/page-banner";
 import { PageLayout } from "@/components/layout/page-layout";
 import { CTASection } from "@/components/shared/cta-section";
-import { RevealController } from "@/components/motion/reveal-controller";
 import { AboutIntroduction } from "@/components/about/about-introduction";
 import { CareerJourney } from "@/components/about/career-journey";
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
@@ -20,8 +19,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageLayout>
-      {/* One-shot scroll reveal driver for the About page entrance system. */}
-      <RevealController />
       <PageBanner
         eyebrow="About me"
         title="Engineer behind the code."

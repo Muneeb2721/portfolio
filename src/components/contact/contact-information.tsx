@@ -58,7 +58,11 @@ function ContactDetail({
 export function ContactInformation() {
   return (
     <Section spacing="lg">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+      {/* Coordinated pair reveal: contact details first, then the form. */}
+      <div
+        data-reveal-group
+        className="grid gap-10 lg:grid-cols-2 lg:gap-14"
+      >
         {/* Left column: intro + details */}
         <div>
           <SectionHeading
@@ -95,7 +99,6 @@ export function ContactInformation() {
           {siteConfig.availability ? (
             <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
               <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-500 opacity-60" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-teal-500" />
               </span>
               {siteConfig.availability}

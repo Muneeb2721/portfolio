@@ -92,7 +92,10 @@ export default function ProcessPage() {
 
       {/* ProcessOverview */}
       <Section spacing="lg">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
+        >
           <SectionHeading
             eyebrow="Overview"
             title="Predictable beats heroic."
@@ -118,12 +121,14 @@ export default function ProcessPage() {
 
       {/* ProcessDetails — full seven-stage timeline */}
       <Section background="muted" spacing="lg">
-        <SectionHeading
-          align="center"
-          eyebrow="The seven stages"
-          title="From first call to ongoing support."
-          description="Each stage lists what happens and what you receive from it."
-        />
+        <div data-reveal>
+          <SectionHeading
+            align="center"
+            eyebrow="The seven stages"
+            title="From first call to ongoing support."
+            description="Each stage lists what happens and what you receive from it."
+          />
+        </div>
         <div className="mx-auto mt-12 max-w-4xl">
           <ProcessTimeline stages={processStages} variant="detailed" />
         </div>
@@ -131,12 +136,17 @@ export default function ProcessPage() {
 
       {/* ClientCollaboration */}
       <Section spacing="lg">
-        <SectionHeading
-          eyebrow="Collaboration"
-          title="What working together looks like."
-          description="The practical habits that keep projects smooth — agreed up front, not discovered halfway."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Collaboration"
+            title="What working together looks like."
+            description="The practical habits that keep projects smooth — agreed up front, not discovered halfway."
+          />
+        </div>
+        <div
+          data-reveal-group
+          className="mt-10 grid gap-4 sm:grid-cols-2"
+        >
           {collaborationPoints.map((point) => (
             <div
               key={point.title}
@@ -158,12 +168,17 @@ export default function ProcessPage() {
 
       {/* DeliveryAndSupport */}
       <Section background="card" spacing="lg">
-        <SectionHeading
-          eyebrow="Delivery & support"
-          title="How projects end well."
-          description="Launch day should be a formality. Here's what the final stage and the support afterwards include."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="Delivery & support"
+            title="How projects end well."
+            description="Launch day should be a formality. Here's what the final stage and the support afterwards include."
+          />
+        </div>
+        <div
+          data-reveal-group
+          className="mt-10 grid gap-4 sm:grid-cols-2"
+        >
           {deliveryPoints.map((point) => (
             <div
               key={point.title}
@@ -182,7 +197,7 @@ export default function ProcessPage() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-xl border border-primary/30 bg-accent/40 p-6 sm:p-8">
+        <div data-reveal className="mt-10 rounded-xl border border-primary/30 bg-accent/40 p-6 sm:p-8">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-lg font-semibold tracking-tight">
@@ -200,12 +215,14 @@ export default function ProcessPage() {
         </div>
       </Section>
 
-      <CTASection
-        title="Questions about the process?"
-        description="If you want to know how this process would apply to your specific project, ask — I'll map it out for your situation before any commitment."
-        primary={{ label: "Get in touch", href: "/contact" }}
-        secondary={{ label: "See the services", href: "/services" }}
-      />
+      <div data-reveal>
+        <CTASection
+          title="Questions about the process?"
+          description="If you want to know how this process would apply to your specific project, ask — I'll map it out for your situation before any commitment."
+          primary={{ label: "Get in touch", href: "/contact" }}
+          secondary={{ label: "See the services", href: "/services" }}
+        />
+      </div>
     </PageLayout>
   );
 }

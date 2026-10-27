@@ -90,10 +90,7 @@ export function AboutIntroduction() {
                     aria-hidden="true"
                     className="flex size-4 shrink-0 items-center justify-center"
                   >
-                    <span className="relative flex size-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                      <span className="relative inline-flex size-2 rounded-full bg-primary" />
-                    </span>
+                    <span className="relative inline-flex size-2 rounded-full bg-primary" />
                   </span>
                   <span className="text-foreground">
                     {siteConfig.availability}

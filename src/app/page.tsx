@@ -7,7 +7,6 @@ import { ServicesPreview } from "@/components/home/services-preview";
 import { ProcessPreview } from "@/components/home/process-preview";
 import { ExperiencePreview } from "@/components/home/experience-preview";
 import { CTASection } from "@/components/shared/cta-section";
-import { RevealController } from "@/components/motion/reveal-controller";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -19,8 +18,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <PageLayout>
-      {/* One-shot scroll reveal driver for the homepage entrance system. */}
-      <RevealController />
       <HomeHero />
       <ExpertisePreview />
       <FeaturedProjectsSection />

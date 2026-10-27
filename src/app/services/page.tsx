@@ -35,7 +35,10 @@ export default function ServicesPage() {
 
       {/* ServicesOverview */}
       <Section spacing="lg">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
+        >
           <SectionHeading
             eyebrow="Overview"
             title="Four areas, one standard."
@@ -63,7 +66,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <ServiceGrid services={services} columns={2} className="mt-14" />
+        <ServiceGrid services={services} columns={2} className="mt-14" revealGroup />
       </Section>
 
       {/* ServiceProofSection: intentionally omitted — no genuine client
@@ -71,7 +74,10 @@ export default function ServicesPage() {
 
       {/* ServiceProcessPreview — same process data as /process */}
       <Section background="card" spacing="lg">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          data-reveal
+          className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+        >
           <SectionHeading
             eyebrow="Process"
             title="How every service is delivered."
@@ -90,25 +96,32 @@ export default function ServicesPage() {
           stages={processStages}
           variant="compact"
           className="mt-10"
+          revealGroup
         />
       </Section>
 
       {/* ServicesFAQ */}
       <Section background="muted" spacing="lg">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Common questions about working together."
-          description="The questions most people ask before the first call."
-        />
-        <FAQAccordion items={generalFaqs} className="mt-10 max-w-3xl" />
+        <div data-reveal>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Common questions about working together."
+            description="The questions most people ask before the first call."
+          />
+        </div>
+        <div data-reveal className="mt-10 max-w-3xl">
+          <FAQAccordion items={generalFaqs} />
+        </div>
       </Section>
 
-      <CTASection
-        title="Not sure which service fits?"
-        description="Describe your situation in plain language — I'll tell you honestly which area (if any) matches, and what I'd suggest as a first step."
-        primary={{ label: "Ask a question", href: "/contact" }}
-        secondary={{ label: "See my projects", href: "/projects" }}
-      />
+      <div data-reveal>
+        <CTASection
+          title="Not sure which service fits?"
+          description="Describe your situation in plain language — I'll tell you honestly which area (if any) matches, and what I'd suggest as a first step."
+          primary={{ label: "Ask a question", href: "/contact" }}
+          secondary={{ label: "See my projects", href: "/projects" }}
+        />
+      </div>
     </PageLayout>
   );
 }
