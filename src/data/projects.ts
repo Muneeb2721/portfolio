@@ -141,77 +141,80 @@ export const projects: ProjectRecord[] = [
   },
   {
     slug: "vantage",
-    title: "Vantage — Real-Estate Research Platform (Private)",
+    title: "Vantage — Internal Real-Estate Acquisitions Platform",
     description:
-      "Private research and evaluation platform used by a New York real-estate investment company, combining listings, city records, neighborhood data and AI-assisted research.",
+      "Internal real-estate acquisitions platform for Ridgehill Holdings — one workspace for finding, researching and evaluating New York City properties, combining listings, public records, investment numbers and AI research reports.",
     overview:
-      "Vantage is an internal tool used by a real-estate investment company to research and evaluate properties in New York City. It brings together property listings, city records, neighborhood information, court cases and AI-assisted research to support investment decisions. My work took place inside this larger, existing product: simplifying how property notes work, cleaning up the property page, rebuilding the Neighborhood tab and fixing a security issue in the deployment pipeline. Vantage is private and confidential — this case study stays deliberately high-level, and the interface screenshots it includes are shown with synthetic demonstration data rather than real records.",
+      "Vantage is an internal real-estate acquisitions platform for Ridgehill Holdings: the company's single workspace for finding, researching and evaluating New York City properties to buy. It collects listings and public records — tax, ownership, building permits, violations and neighborhood trends — runs the investment numbers, and uses AI to produce research reports, so the team can decide faster and with better information. My work took place inside this larger, existing product: reworking the neighborhood research section, restoring access to the listing-review screen, reshaping data safely, unblocking releases and carrying client requests from ticket to release. Vantage is private and confidential — this case study stays deliberately high-level, and the interface screenshots it includes are shown with synthetic demonstration data rather than real records.",
     kind: "professional",
     status: "Professional work · Private product (confidential — no public demo)",
     category: "Web Development",
     serviceSlugs: ["web-development"],
     projectType: "Full-Stack Web Application (Private)",
     period: "Professional engagement",
-    role: "Software Engineer — feature development within the existing product",
+    role: "Software Engineer — feature work, fixes and delivery within the existing platform",
     contribution: [
-      "Simplified property notes so each property has a single editable and removable note",
-      "Removed unused actions from the property page to improve the interface",
-      "Rebuilt the Neighborhood tab to load independently and present clearly sourced information",
-      "Fixed a security issue that prevented updates from reaching the test environment",
+      "Neighborhood analysis — reworked the neighborhood research section so it loads by itself and gives clear, sourced trends on crime, development and household income, including city building-permit data",
+      "Access and reliability — fixed a permissions problem that was blocking the team's listing-review screen",
+      "Data changes — wrote database updates that safely reshape existing data without losing any records",
+      "Security and releases — fixed security warnings that were blocking every release, and managed getting work onto the test site through automated checks",
+      "End-to-end delivery — took client requests from ticket through planning, building, testing, review and release",
     ],
     technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
       "Python",
       "FastAPI",
-      "Next.js",
-      "React",
-      "TypeScript",
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "OpenAI",
-      "Codex",
-      "parallel.ai",
     ],
     context:
-      "Real-estate investment decisions depend on pulling together scattered information: listings, city records, neighborhood context and court cases. Vantage centralises that research in one place, with AI-assisted research layered on top. It is a mature product built and maintained by a larger team — my contribution was targeted feature work and fixes within it, not a rebuild.",
+      "Buying the right property in New York City means pulling together scattered information — listings, tax and ownership records, building permits, violations and neighborhood trends — and then running the numbers on each candidate. Vantage centralises all of it in one acquisitions workspace, with AI-produced research reports layered on top. It is a mature product built and maintained by a larger team — my contribution was targeted feature work and fixes within it, not a rebuild.",
     objectives: [
-      "Each property carries one clear, editable and removable note instead of unstructured clutter",
-      "The property page shows only the actions that are actually used",
-      "Neighborhood information loads independently and states where it comes from",
-      "Updates reach the test environment reliably and securely",
+      "Neighborhood research loads by itself and states where its figures come from",
+      "The team's listing-review screen is accessible to everyone who needs it",
+      "Existing data can be reshaped without losing a single record",
+      "Releases are no longer blocked by security warnings, and changes reach the test site through automated checks",
     ],
     solution:
-      "Working across the Next.js/React frontend and the Python/FastAPI backend, I simplified the property-notes model to a single editable and removable note per property, making the record easier to read and maintain. The property page was trimmed of unused actions so it presents only meaningful options. The Neighborhood tab was rebuilt to load independently — so neighborhood research renders on its own schedule with clearly sourced information rather than blocking the page. Finally, I troubleshot and fixed a security issue that was preventing updates from reaching the test environment, restoring a dependable path for reviewing changes before release.",
+      "Working across the React/Next.js frontend and the Python/FastAPI backend over PostgreSQL, I reworked the neighborhood research section to load independently — so it renders on its own schedule with clearly sourced trends on crime, development and household income, adding city building-permit data to the picture. I fixed a permissions problem that was blocking the team's listing-review screen, and wrote database updates that reshape existing data without losing any records. On the release side, I fixed the security warnings that were blocking every release and managed getting work onto the test site through automated checks. Day to day, I took client requests from ticket through planning, building, testing and review to release.",
     features: [
       {
-        title: "Single-note property records",
+        title: "Self-loading neighborhood research",
         description:
-          "Each property has one editable, removable note — simpler to read, easier to maintain.",
+          "The neighborhood section loads on its own and presents sourced trends on crime, development and household income — including city building-permit data.",
       },
       {
-        title: "Streamlined property page",
+        title: "Reliable listing-review access",
         description:
-          "Unused actions were removed so the interface presents only what teams actually use.",
+          "A permissions problem blocking the team's listing-review screen was found and fixed.",
       },
       {
-        title: "Independent Neighborhood tab",
+        title: "Lossless data reshaping",
         description:
-          "Neighborhood information loads on its own and presents clearly sourced data.",
+          "Database updates reshape existing records safely — no data lost in the process.",
       },
       {
-        title: "Deployment pipeline fix",
+        title: "Unblocked release pipeline",
         description:
-          "A security issue blocking test-environment updates was identified and fixed, restoring reliable review flows.",
+          "Security warnings that stopped every release were fixed, and work reaches the test site through automated checks.",
       },
       {
-        title: "AI-assisted research context",
+        title: "Ticket-to-release delivery",
         description:
-          "The platform pairs listings, city records and court cases with AI-assisted research — a capability of the product I worked within, not a system I built.",
+          "Client requests move from ticket through planning, building, testing and review to release.",
+      },
+      {
+        title: "Acquisitions workspace context",
+        description:
+          "Vantage itself collects listings and public records, runs the investment numbers and produces AI research reports — a capability of the product I worked within, not a system I built.",
       },
     ],
     architecture: {
       summary:
-        "A private full-stack product: a Next.js/React frontend over a Python/FastAPI backend with PostgreSQL, deployed with Docker and GitHub Actions, with AI-assisted research features. Architecture is described at a high level only — the platform and its data belong to the client.",
+        "A private full-stack product: a React/Next.js frontend with TypeScript over a Python/FastAPI backend with PostgreSQL, deployed with Docker and GitHub Actions, with AI-produced research reports among its capabilities. Architecture is described at a high level only — the platform and its data belong to Ridgehill Holdings.",
       decisions: [
         {
           title: "Improvements inside the existing product",
@@ -228,15 +231,21 @@ export const projects: ProjectRecord[] = [
     challenges: [
       {
         challenge:
-          "Updates were not reaching the test environment, which hid changes from review.",
+          "Security warnings were blocking every release, leaving work with no dependable path to the test site.",
         resolution:
-          "I troubleshot the deployment pipeline and fixed the underlying security issue, so updates reach the test environment reliably again.",
+          "I fixed the warnings and managed getting work onto the test site through automated checks, so releases move again.",
       },
       {
         challenge:
-          "Property pages carried unused actions that made the interface harder to read.",
+          "A permissions problem was blocking the team's listing-review screen.",
         resolution:
-          "I removed the unused actions so the page presents only the options teams actually use.",
+          "I traced and fixed the permissions issue, restoring reliable access to the review workflow.",
+      },
+      {
+        challenge:
+          "Existing data had to be reshaped for new features without risking any records.",
+        resolution:
+          "I wrote database updates that safely reshape the existing data — no records lost.",
       },
     ],
     images: [
@@ -285,9 +294,10 @@ export const projects: ProjectRecord[] = [
     screenshotNote:
       "Screenshots show the production interface populated with synthetic demonstration data — the properties, records and figures visible are illustrative examples, not real listings.",
     outcomes: [
-      "Property notes are simpler and more maintainable: one editable, removable note per property",
-      "The Neighborhood tab loads independently and presents clearly sourced information",
-      "Test-environment updates flow reliably again after the pipeline security fix",
+      "Neighborhood research loads by itself with sourced trends on crime, development and household income, including city building-permit data",
+      "The team's listing-review screen is accessible again after the permissions fix",
+      "Existing data has been reshaped safely, without losing records",
+      "Releases are unblocked, and changes reach the test site through automated checks",
       "Case-study detail is intentionally kept high-level to protect confidential information",
     ],
     relatedProjects: ["hl-central", "ssgmindforge"],

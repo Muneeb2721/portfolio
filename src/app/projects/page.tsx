@@ -16,7 +16,7 @@ import { CTASection } from "@/components/shared/cta-section";
 export const metadata: Metadata = {
   title: "Projects & Case Studies",
   description:
-    "Software engineering case studies: HL Central (internal task-management platform), Vantage (private real-estate research platform) and SSGMindForge (agency website) — each with an accurate summary of my contribution.",
+    "Software engineering case studies: HL Central (internal task-management platform), Vantage (internal real-estate acquisitions platform for Ridgehill Holdings) and SSGMindForge (agency website) — each with an accurate summary of my contribution.",
   alternates: { canonical: "/projects" },
 };
 
