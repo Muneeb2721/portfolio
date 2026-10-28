@@ -10,7 +10,7 @@ export interface RelatedItem {
   description: string;
   href: string;
   badge?: string;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; objectPosition?: string };
   icon?: string;
 }
 
@@ -61,6 +61,11 @@ export function RelatedContent({
                   alt={item.image.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
+                  style={
+                    item.image.objectPosition
+                      ? { objectPosition: item.image.objectPosition }
+                      : undefined
+                  }
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>

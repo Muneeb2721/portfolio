@@ -47,6 +47,20 @@ export type ProjectKind = "professional" | "internship" | "personal" | "prototyp
 export interface ProjectImage {
   src: string;
   alt: string;
+  /** Short factual caption shown under the image where the UI supports captions. */
+  caption?: string;
+  /**
+   * Object-position hint for cropped frames (e.g. "top"), so tall application
+   * screenshots keep their header in view instead of a centre crop.
+   */
+  objectPosition?: string;
+  /** Hero frame shape — "wide" (21/9) is the default; "standard" uses 16/10. */
+  frame?: "wide" | "standard";
+  /** "screenshot" marks real application imagery and opts into the screenshot showcase UI. */
+  variant?: "illustration" | "screenshot";
+  /** Intrinsic pixel dimensions (used by the lightbox for crisp, ratio-correct rendering). */
+  width?: number;
+  height?: number;
 }
 
 export interface ProjectFeature {
@@ -93,6 +107,8 @@ export interface ProjectRecord {
   };
   challenges?: ChallengeSolution[];
   images: ProjectImage[];
+  /** Disclosure shown with real interface screenshots, e.g. synthetic-data notice. */
+  screenshotNote?: string;
   /** Verified outcomes only — no invented business metrics. */
   outcomes: string[];
   relatedProjects: string[];

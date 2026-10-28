@@ -37,6 +37,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
             fill
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           />
         ) : null}

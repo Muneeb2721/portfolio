@@ -145,7 +145,7 @@ export const projects: ProjectRecord[] = [
     description:
       "Private research and evaluation platform used by a New York real-estate investment company, combining listings, city records, neighborhood data and AI-assisted research.",
     overview:
-      "Vantage is an internal tool used by a real-estate investment company to research and evaluate properties in New York City. It brings together property listings, city records, neighborhood information, court cases and AI-assisted research to support investment decisions. My work took place inside this larger, existing product: simplifying how property notes work, cleaning up the property page, rebuilding the Neighborhood tab and fixing a security issue in the deployment pipeline. Vantage is private and confidential — this case study stays deliberately high-level and exposes no property records, internal information or implementation detail.",
+      "Vantage is an internal tool used by a real-estate investment company to research and evaluate properties in New York City. It brings together property listings, city records, neighborhood information, court cases and AI-assisted research to support investment decisions. My work took place inside this larger, existing product: simplifying how property notes work, cleaning up the property page, rebuilding the Neighborhood tab and fixing a security issue in the deployment pipeline. Vantage is private and confidential — this case study stays deliberately high-level, and the interface screenshots it includes are shown with synthetic demonstration data rather than real records.",
     kind: "professional",
     status: "Professional work · Private product (confidential — no public demo)",
     category: "Web Development",
@@ -221,7 +221,7 @@ export const projects: ProjectRecord[] = [
         {
           title: "Confidentiality by design",
           detail:
-            "No property records, internal company information, private screenshots or sensitive implementation details are shown anywhere in this case study.",
+            "The interface screenshots in this case study are shown with synthetic demonstration data — no client records, internal company information or sensitive implementation details are exposed.",
         },
       ],
     },
@@ -241,10 +241,49 @@ export const projects: ProjectRecord[] = [
     ],
     images: [
       {
-        src: "/images/project-vantage.png",
-        alt: "Abstract illustration representing property research — city building blocks, records and a magnifying lens in teal on dark navy",
+        src: "/images/vantage-dashboard.png",
+        alt: "Vantage dashboard showing triage counts, pipeline stages, ranked property arrivals and deals in motion",
+        caption:
+          "Main application dashboard — triage queue, pipeline stages and ranked property arrivals.",
+        variant: "screenshot",
+        frame: "standard",
+        objectPosition: "top",
+        width: 1920,
+        height: 1828,
+      },
+      {
+        src: "/images/vantage-property-ai-research.png",
+        alt: "AI Research tab of a property record, with explicit on-demand research controls and a read-only run history",
+        caption:
+          "AI Research tab — explicit, on-demand property and owner research with a read-only run history.",
+        variant: "screenshot",
+        objectPosition: "top",
+        width: 1920,
+        height: 1728,
+      },
+      {
+        src: "/images/vantage-property-neighborhood.png",
+        alt: "Neighborhood tab showing sourced income, rent, reported-complaints and development-pipeline indicators",
+        caption:
+          "Neighborhood tab — sourced income, complaints and development indicators for the surrounding area.",
+        variant: "screenshot",
+        objectPosition: "top",
+        width: 1920,
+        height: 2958,
+      },
+      {
+        src: "/images/vantage-property-ownership.png",
+        alt: "Ownership tab showing owner of record, sales history and landlord portfolio sections",
+        caption:
+          "Ownership tab — owner of record, sales history and portfolio associations.",
+        variant: "screenshot",
+        objectPosition: "top",
+        width: 1977,
+        height: 2370,
       },
     ],
+    screenshotNote:
+      "Screenshots show the production interface populated with synthetic demonstration data — the properties, records and figures visible are illustrative examples, not real listings.",
     outcomes: [
       "Property notes are simpler and more maintainable: one editable, removable note per property",
       "The Neighborhood tab loads independently and presents clearly sourced information",

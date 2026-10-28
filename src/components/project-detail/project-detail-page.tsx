@@ -11,6 +11,10 @@ import {
 } from "lucide-react";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Section } from "@/components/layout/section";
+import {
+  ScreenshotGallery,
+  ScreenshotHero,
+} from "@/components/project-detail/screenshot-showcase";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SampleBadge } from "@/components/shared/sample-badge";
 import { TechnologyBadge } from "@/components/shared/technology-badge";
@@ -37,6 +41,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
   const relatedServices = getServicesBySlugs(project.serviceSlugs);
   const heroImage = project.images[0];
   const galleryImages = project.images.slice(1);
+  const isScreenshotShowcase = heroImage?.variant === "screenshot";
 
   return (
     <>
@@ -70,8 +75,11 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         </div>
       </PageBanner>
 
-      {/* Hero visual — brief load entrance continuing the banner cascade. */}
-      {heroImage ? (
+      {/* Hero visual — brief load entrance continuing the banner cascade.
+          Screenshot projects get a clickable, lightbox-backed hero frame. */}
+      {isScreenshotShowcase ? (
+        <ScreenshotHero images={project.images} note={project.screenshotNote} />
+      ) : heroImage ? (
         <Section spacing="sm">
           <figure className="hero-enter overflow-hidden rounded-xl border shadow-sm [--reveal-delay:320ms]">
             <div className="relative aspect-[21/9] bg-muted">
@@ -284,8 +292,14 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         </Section>
       ) : null}
 
-      {/* Gallery (additional images beyond the hero) */}
-      {galleryImages.length > 0 ? (
+      {/* Gallery (additional images beyond the hero) — screenshot projects
+          use the dedicated screenshot gallery with full-size inspection. */}
+      {isScreenshotShowcase ? (
+        <ScreenshotGallery
+          images={project.images}
+          note={project.screenshotNote}
+        />
+      ) : galleryImages.length > 0 ? (
         <Section spacing="md">
           <div data-reveal>
             <SectionHeading eyebrow="Gallery" title="Project gallery." />

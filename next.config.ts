@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  /* Application screenshots render at quality 90 to keep fine UI text legible. */
+  images: {
+    qualities: [75, 90],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
