@@ -1,468 +1,336 @@
 import type { ProjectRecord } from "./types";
 
 /* ================================================================== */
-/* ⚠️  SAMPLE PROJECTS — REPLACE WITH YOUR GENUINE WORK                */
+/* Projects — Muneeb Nadeem (genuine work only)                        */
 /*                                                                     */
-/* The four records below are fully-structured SAMPLE case studies     */
-/* (marked `isSample: true`, which renders a visible "Sample project"  */
-/* badge on the site). They exist so the directory, filters, detail    */
-/* template, related content and metadata are all demonstrably         */
-/* working. Replace them with your real projects — keep the honest     */
-/* `kind` attribution and only claim outcomes you can verify.          */
+/* Three verified projects. HL Central and Vantage are internal        */
+/* professional products: they are presented as case studies with      */
+/* intentionally high-level, non-confidential detail and are NOT       */
+/* public demos. SSGMindForge is an independently delivered agency     */
+/* website. No invented metrics, testimonials or demo links.           */
 /* ================================================================== */
 
 export const projects: ProjectRecord[] = [
   {
-    slug: "nova-commerce",
-    title: "NovaCommerce — Storefront & Admin",
+    slug: "hl-central",
+    title: "HL Central — Internal Task-Management Platform",
     description:
-      "A full-stack e-commerce prototype with a customer storefront, cart and checkout flow, and an admin dashboard for managing products and orders.",
+      "Internal full-stack task-management platform that monitors Amazon product-listing changes and converts relevant alerts into automatically assigned tasks.",
     overview:
-      "NovaCommerce is a complete e-commerce prototype I built to exercise every layer of a modern web application: catalog browsing, cart and checkout with Stripe in test mode, order state handling and an admin dashboard. The goal was not a demo page — it was a working system where every click leads somewhere real, data is validated on both sides, and the codebase would survive being handed to another developer.",
-    kind: "personal",
-    status: "Personal project · Prototype (Stripe test mode)",
+      "HL Central is a full-stack task-management platform used by internal teams. The platform watches Amazon product listings and price changes, and turns relevant alerts into tasks that are automatically assigned — so the team responds to marketplace changes instead of manually watching for them. I work on HL Central as an Associate Web Developer, contributing features end to end: from planning and requirements clarification with the client through staging, testing and production releases on Render. It is an internal, authentication-protected product — this case study describes the work without exposing private data.",
+    kind: "professional",
+    status: "Professional work · Internal product (authentication required)",
     category: "Web Development",
-    serviceSlugs: ["web-development"],
-    projectType: "Full-Stack Web Application",
-    period: "2024 · approx. 3 months, part-time",
-    role: "Solo developer — architecture, implementation and documentation",
+    serviceSlugs: ["web-development", "ai-automation"],
+    projectType: "Full-Stack Web Application (Internal)",
+    period: "August 2026 — Present · Ongoing",
+    role: "Associate Web Developer — contributing features end to end within the platform",
     contribution: [
-      "Designed the data model (products, variants, carts, orders) and all API routes",
-      "Built the storefront, cart and checkout flow end-to-end",
-      "Implemented the admin dashboard for products, inventory and order fulfilment",
-      "Wrote the setup documentation and seeded a realistic demo dataset",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prisma",
-      "SQLite",
-      "Stripe (test mode)",
-      "NextAuth.js",
-      "Zod",
-      "React Hook Form",
-    ],
-    context:
-      "I wanted a project that would force me to solve the unglamorous problems real stores face: stock accuracy, payment edge cases, guest-to-user cart migration and order lifecycles. Rather than following a tutorial store, I scoped it like client work — with a written feature list and acceptance criteria before writing code.",
-    objectives: [
-      "A catalog with categories, search and filtering that stays fast on mobile",
-      "A cart and checkout flow with Stripe test payments and clear error states",
-      "An admin dashboard for products, stock and order fulfilment — no code deploys needed",
-      "Fully typed codebase with shared client/server validation schemas",
-      "Responsive, keyboard-accessible interfaces throughout",
-    ],
-    solution:
-      "I built the storefront on Next.js server components for fast catalog pages, with small client components only where interaction demands it. Carts live server-side and are referenced by a signed cookie, which lets guests shop freely and merges their cart on sign-in. Checkout runs through Stripe in test mode, and order state only advances when a verified webhook event arrives — never from the client. The admin dashboard reuses the same validation schemas, so what the admin can save is exactly what the storefront can render.",
-    features: [
-      {
-        title: "Catalog with search & filters",
-        description:
-          "Category, price and availability filtering with URL-synced state so filtered views are shareable.",
-      },
-      {
-        title: "Cart that survives sessions",
-        description:
-          "Server-side carts tied to a signed cookie; guest carts merge cleanly into the user cart on login.",
-      },
-      {
-        title: "Checkout with Stripe (test mode)",
-        description:
-          "Payment intents with full error handling; orders confirm only via verified webhook events.",
-      },
-      {
-        title: "Order lifecycle tracking",
-        description:
-          "Orders move through pending → paid → fulfilled with an event log of every state change.",
-      },
-      {
-        title: "Admin dashboard",
-        description:
-          "Product CRUD, stock levels, order fulfilment and a store overview — protected by role-based access.",
-      },
-      {
-        title: "Shared validation",
-        description:
-          "One set of Zod schemas validates forms in the browser and payloads on the server.",
-      },
-    ],
-    architecture: {
-      summary:
-        "A classic Next.js full-stack shape: server components for read-heavy catalog pages, route handlers for the cart/checkout API, and Prisma over SQLite for storage — chosen deliberately so the prototype is portable.",
-      decisions: [
-        {
-          title: "Prisma + SQLite first",
-          detail:
-            "SQLite keeps the prototype zero-ops and portable. The schema avoids SQLite-specific tricks, so migrating to PostgreSQL is a config change, not a rewrite.",
-        },
-        {
-          title: "Webhook-driven order state",
-          detail:
-            "Order status never advances on client say-so. Only verified Stripe webhook events trigger transitions, with an append-only event log for auditability.",
-        },
-        {
-          title: "Server components by default",
-          detail:
-            "Catalog and product pages render on the server with streaming; interactivity (cart controls, filters) is isolated in small client components.",
-        },
-      ],
-    },
-    challenges: [
-      {
-        challenge:
-          "Guest carts and user carts could diverge after sign-in, losing items or duplicating them.",
-        resolution:
-          "I modelled the cart as a single server-side entity keyed by a signed cookie and wrote an explicit merge routine with idempotent quantity handling, covered by integration tests.",
-      },
-      {
-        challenge:
-          "Stripe webhooks can arrive late, out of order, or twice.",
-        resolution:
-          "Every webhook handler is idempotent: events are keyed and stored before processing, and state transitions only move forward along a strict lifecycle.",
-      },
-      {
-        challenge:
-          "Product imagery caused layout shift and slow loads on the catalog grid.",
-        resolution:
-          "Fixed-ratio image containers with next/image, responsive sizes and priority hints only for above-the-fold cards eliminated the shift entirely.",
-      },
-    ],
-    images: [
-      {
-        src: "/images/project-nova-commerce.png",
-        alt: "NovaCommerce storefront interface showing a product grid with teal accent buttons on a dark navy theme",
-      },
-    ],
-    outcomes: [
-      "The full purchase flow — browse, cart, checkout, order confirmation — works end-to-end in Stripe test mode",
-      "The store can be administered (products, stock, orders) without touching code",
-      "TypeScript strict mode and ESLint pass across the codebase with no errors",
-    ],
-    relatedProjects: ["pulse-crm", "support-copilot"],
-    featured: true,
-    isSample: true,
-  },
-  {
-    slug: "pulse-crm",
-    title: "PulseCRM — Sales Pipeline Dashboard",
-    description:
-      "A CRM web application prototype for tracking contacts, companies and deals through a drag-and-drop sales pipeline, with dashboard analytics.",
-    overview:
-      "PulseCRM is a CRM prototype built around one question: what would a small sales team actually need on a Monday morning? The answer shaped everything — a drag-and-drop pipeline you can read at a glance, contact and company records that connect to deals, and a dashboard that summarises where every opportunity stands. It remains a prototype running on sample data, built to explore the data-modelling and interaction problems CRMs genuinely have.",
-    kind: "personal",
-    status: "Personal project · Prototype",
-    category: "CRM Solutions",
-    serviceSlugs: ["crm-solutions", "web-development"],
-    projectType: "Web Application (CRM)",
-    period: "2024 · approx. 4 months, part-time",
-    role: "Solo developer — data modelling, UI and dashboard",
-    contribution: [
-      "Modelled the schema for contacts, companies, pipelines, stages and deals",
-      "Built the drag-and-drop pipeline with optimistic updates and rollback",
-      "Implemented the dashboard charts and CSV import/export",
-      "Seeded and documented a realistic demo dataset",
-    ],
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "dnd-kit",
-      "Recharts",
-      "Zod",
-      "React Hook Form",
-    ],
-    context:
-      "Most small businesses I spoke with were managing sales in spreadsheets — powerful but silent: nothing reminds you to follow up, and nothing stops two people editing the same row. I built PulseCRM to understand those problems from the inside before offering CRM setup as a service.",
-    objectives: [
-      "A pipeline view where deals move between stages with drag-and-drop and nothing is ever silently lost",
-      "Contact and company records that link cleanly to deals and activity history",
-      "A dashboard answering 'what changed and what needs attention' in five seconds",
-      "Import/export so real spreadsheet data could move in and out safely",
-    ],
-    solution:
-      "The core of the app is a normalised pipeline model — pipelines contain stages, stages contain deals, and deals reference contacts and companies rather than duplicating them. The board uses optimistic drag-and-drop: the UI updates instantly, the request is persisted in the background, and a failed request rolls the card back with a visible error. Analytics are computed on the server from the same validated data the board shows, so the dashboard can never disagree with the pipeline.",
-    features: [
-      {
-        title: "Drag-and-drop pipeline",
-        description:
-          "Kanban-style board with optimistic updates, rollback on failure and keyboard-accessible stage moves as an alternative.",
-      },
-      {
-        title: "Contacts & companies",
-        description:
-          "Linked records with deal history, notes and owner assignment — no duplicated data.",
-      },
-      {
-        title: "Deal activity timeline",
-        description:
-          "Every note, stage change and edit is timestamped, so deal history is auditable.",
-      },
-      {
-        title: "Dashboard analytics",
-        description:
-          "Pipeline value by stage, win/loss breakdown and recently-updated deals, computed server-side.",
-      },
-      {
-        title: "CSV import & export",
-        description:
-          "Import contacts and deals with validation reports; export back to CSV any time.",
-      },
-    ],
-    architecture: {
-      summary:
-        "Next.js app with a PostgreSQL database accessed through Prisma, server-computed analytics, and a small client-side interaction layer for the board.",
-      decisions: [
-        {
-          title: "Normalised pipeline schema",
-          detail:
-            "Stages belong to pipelines and deals belong to stages, which makes custom pipelines straightforward without per-client schema hacks.",
-        },
-        {
-          title: "Optimistic UI with rollback",
-          detail:
-            "The board feels instant, but every move is persisted and reversible — trust matters more than speed in a CRM.",
-        },
-        {
-          title: "Server-computed analytics",
-          detail:
-            "Chart data derives from the same queries that power list views, preventing dashboard/pipeline drift.",
-        },
-      ],
-    },
-    challenges: [
-      {
-        challenge:
-          "Rapid dragging produced overlapping stage-change requests with unpredictable ordering.",
-        resolution:
-          "I serialised moves per deal with request sequencing and last-write-wins on the client, while the server validates stage membership before persisting.",
-      },
-      {
-        challenge:
-          "Imported spreadsheets contained duplicates and inconsistent company names.",
-        resolution:
-          "The importer normalises names, reports suspected duplicates for review, and never silently merges records.",
-      },
-    ],
-    images: [
-      {
-        src: "/images/project-pulse-crm.png",
-        alt: "PulseCRM dashboard showing a kanban sales pipeline with deal cards and teal analytics highlights",
-      },
-    ],
-    outcomes: [
-      "The prototype runs smoothly against a seeded dataset of ~200 contacts and deals",
-      "CSV import/export round-trips cleanly with validation reports at every step",
-      "The board, records and dashboard stay consistent because they share one validated data model",
-    ],
-    relatedProjects: ["nova-commerce", "campushub"],
-    featured: true,
-    isSample: true,
-  },
-  {
-    slug: "campushub",
-    title: "CampusHub — Event Registration Portal",
-    description:
-      "An internal event registration portal built during a web development internship: event listings, capacity-aware sign-ups and an admin approval view.",
-    overview:
-      "CampusHub was built during my web development internship for a student organisation that was coordinating events through spreadsheets and group chats. As the intern responsible for the registration module, I built the event listing and sign-up flow, worked with my mentor on the capacity-checking endpoints, and wrote the handover documentation. Auth and deployment were handled by other team members.",
-    kind: "internship",
-    status: "Internship project · Delivered to internal team",
-    category: "Web Development",
-    serviceSlugs: ["web-development"],
-    projectType: "Web Application",
-    period: "Internship · 2021 — 2022",
-    role: "Frontend & registration module developer — mentored, within a 4-person team",
-    contribution: [
-      "Built the event listing and registration UI in React against the team's API design",
-      "Implemented the capacity-check and confirmation endpoints with mentor review",
-      "Added client- and server-side validation with clear error messaging",
-      "Wrote the setup and handover documentation used by the organisation",
+      "Deliver features from planning and requirements clarification through release",
+      "Integrated Amazon Selling Partner API functionality to monitor product listings and price changes",
+      "Implemented workflows that turn listing alerts into automatically assigned tasks",
+      "Built secure admin access and responsive interfaces",
+      "Built a queued email system for reliable notifications",
+      "Collaborate directly with the client to clarify requirements, business rules and edge cases",
+      "Test functionality before release",
     ],
     technologies: [
       "React",
+      "TypeScript",
       "Node.js",
       "Express",
-      "MySQL",
-      "JWT auth (team-built)",
-      "Nodemailer (dev notifications)",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "Render",
+      "Amazon Selling Partner API",
     ],
     context:
-      "Event sign-ups lived in shared spreadsheets: overbooking happened when two organisers edited simultaneously, and attendance tracking meant copy-pasting names. The organisation needed a simple portal where capacity was enforced automatically.",
+      "Teams that sell on Amazon need to react quickly when listings or prices change — but watching the marketplace manually doesn't scale, and raw notifications still leave someone to decide who acts. HL Central closes that gap: relevant listing changes become tasks with owners. The platform is developed for and with the client, so requirements, business rules and edge cases are clarified in direct collaboration rather than guessed.",
     objectives: [
-      "Students could register in under a minute, on mobile",
-      "Capacity limits enforced automatically — no overbooking, ever",
-      "Organisers could approve, reject and export attendee lists",
-      "The handover had to be possible without me in the room",
+      "Relevant Amazon listing and price changes become tasks automatically — with the right owner",
+      "Administrative access is secure and clearly separated from team access",
+      "Email notifications are delivered reliably through a queue instead of ad-hoc sends",
+      "Interfaces remain responsive on the screen sizes the team actually uses",
     ],
     solution:
-      "Registration requests are validated in the browser for immediate feedback and again on the server as the source of truth. Capacity is enforced with atomic conditional updates at the database level, so two simultaneous submissions can never both claim the last seat. Confirmation emails are sent through a development-friendly notifier, and organisers get a straightforward approval view with CSV export.",
+      "The frontend is built with React and TypeScript, while Node.js and Express serve the API layer over PostgreSQL, modelled with Prisma. Amazon Selling Partner API functionality monitors product listings and price changes; when something relevant happens, Redis-backed BullMQ queues process the alert and create an automatically assigned task, and the same queueing infrastructure powers the email system so notifications go out reliably even under load. Admin access is protected separately, and interfaces are built responsive from the start. I contribute features across this whole surface, from requirements through testing to production releases on Render.",
     features: [
       {
-        title: "Event listings",
+        title: "Amazon Selling Partner API integration",
         description:
-          "Filterable event cards with dates, locations and live remaining-capacity indicators.",
+          "Monitors product listings and price changes so the team reacts to real marketplace events.",
       },
       {
-        title: "Capacity-aware registration",
+        title: "Alert-to-task automation",
         description:
-          "Atomic seat claiming that makes overbooking structurally impossible.",
+          "Relevant alerts are converted into automatically assigned tasks — no manual triage step.",
       },
       {
-        title: "Admin approval view",
+        title: "Secure admin access",
         description:
-          "Approve or reject registrations in bulk, with attendee CSV export.",
+          "Administrative functionality is protected with dedicated access control.",
       },
       {
-        title: "Email confirmations",
+        title: "Queued email system",
         description:
-          "Registration and decision notifications with a clean dev-mode fallback.",
-      },
-    ],
-    challenges: [
-      {
-        challenge:
-          "Two registrations submitted simultaneously could both pass a naive 'seats remaining' check.",
-        resolution:
-          "My mentor and I moved the check into a single atomic conditional UPDATE — the database grants the last seat exactly once.",
+          "Emails are sent through a queue with retries, keeping delivery reliable and out of the request path.",
       },
       {
-        challenge:
-          "Event dates stored without timezones shifted by a day for some users.",
-        resolution:
-          "We standardised on storing UTC instants and rendering in the viewer's locale, which I then covered with tests around midnight boundaries.",
-      },
-    ],
-    images: [
-      {
-        src: "/images/project-campushub.png",
-        alt: "CampusHub event portal with a clean list of event cards and teal register buttons",
-      },
-    ],
-    outcomes: [
-      "The portal was used for two internal trial events with no overbooking incidents",
-      "Registration errors reported by organisers dropped compared to the spreadsheet flow",
-      "Handover documentation allowed the organisation to run events without developer support",
-    ],
-    relatedProjects: ["nova-commerce"],
-    featured: false,
-    isSample: true,
-  },
-  {
-    slug: "support-copilot",
-    title: "SupportFlow — AI Support Assistant",
-    description:
-      "An AI chat assistant prototype that answers customer questions strictly from a curated knowledge base, streams responses in real time, and escalates anything it can't verify.",
-    overview:
-      "SupportFlow is a prototype AI support assistant built around a strict design rule: it may only answer from the curated knowledge base it is given — never from general world knowledge. Answers cite their source, conversations stream in real time, and questions it cannot answer confidently are logged for human review and offered a handoff instead of a guess. It's the embodiment of how I think small businesses should adopt AI: narrow, grounded and honest.",
-    kind: "personal",
-    status: "Personal project · Prototype",
-    category: "AI Automation",
-    serviceSlugs: ["ai-automation", "web-development"],
-    projectType: "AI Chat & Automation",
-    period: "2025 · approx. 6 weeks, part-time",
-    role: "Solo developer — retrieval design, prompt engineering, interface",
-    contribution: [
-      "Designed the retrieval-grounded answering pipeline and escalation policy",
-      "Built the streaming chat interface with source citations",
-      "Implemented the admin log of unanswered questions for knowledge-base improvement",
-      "Created a small evaluation set to measure answer quality before changes",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "OpenAI-compatible LLM API",
-      "Embedding-based retrieval",
-      "Streaming responses",
-      "Tailwind CSS",
-    ],
-    context:
-      "Small support teams answer the same handful of questions daily. Generic chatbots promise to fix this but often hallucinate confidently — which is worse than no bot at all. I wanted to see how far a strictly-grounded assistant could go while remaining trustworthy.",
-    objectives: [
-      "Answers grounded exclusively in the curated knowledge base, with sources shown",
-      "Low perceived latency via streaming responses",
-      "A clear escalation path when the assistant doesn't know",
-      "An admin loop: every unanswered question becomes a knowledge-base to-do",
-    ],
-    solution:
-      "Each user question is embedded and matched against the knowledge base; only chunks above a similarity threshold are given to the model as context, with instructions to answer only from that context and to say it doesn't know otherwise. Responses stream token-by-token for perceived speed. Anything flagged as uncertain is logged in the admin view with the failed retrieval context, so the knowledge base improves where reality demands it.",
-    features: [
-      {
-        title: "Grounded answering",
+        title: "Responsive interfaces",
         description:
-          "The model only receives retrieved knowledge-base passages and must cite what it uses.",
+          "Task management works properly across the devices the team uses.",
       },
       {
-        title: "Honest escalation",
+        title: "End-to-end feature delivery",
         description:
-          "When retrieval confidence is low, the assistant says so and offers a human handoff instead of guessing.",
-      },
-      {
-        title: "Streaming chat widget",
-        description:
-          "Token-by-token responses with typing indicators and conversation memory.",
-      },
-      {
-        title: "Unanswered-question log",
-        description:
-          "Admins see exactly what the assistant couldn't answer, with retrieval context, to grow the knowledge base.",
-      },
-      {
-        title: "Lead capture",
-        description:
-          "Escalated conversations can collect an email address for follow-up.",
+          "Features move from planning and requirements clarification through staging, testing and production releases on Render.",
       },
     ],
     architecture: {
       summary:
-        "A retrieval-first pipeline: embed → retrieve → constrain → stream. The LLM is treated as a language layer over verified content, not as a source of truth.",
+        "A React/TypeScript frontend over a Node.js/Express API with PostgreSQL via Prisma; Redis and BullMQ handle alert processing and email delivery as background work; Docker keeps environments consistent and the platform is deployed on Render. Described at this level deliberately — it is a private internal product.",
       decisions: [
         {
-          title: "Retrieval-grounded prompting",
+          title: "Queues for alert processing",
           detail:
-            "System prompts hard-restrict the model to provided passages. This traded some answer breadth for something more important: trustworthiness.",
+            "Turning alerts into tasks and sending email happen through BullMQ workers backed by Redis, so slow or failing external calls can retry without blocking the app or losing events.",
         },
         {
-          title: "Streaming by default",
+          title: "PostgreSQL modelled with Prisma",
           detail:
-            "First-token latency matters more than total time for chat UX; streaming plus optimistic UI keeps the assistant feeling responsive.",
+            "A relational database with typed access keeps tasks, users and assignments consistent — the data here is operational, not throwaway.",
         },
         {
-          title: "Evaluation before iteration",
+          title: "Docker + Render deployments",
           detail:
-            "A small eval set of questions with known-good answers gates prompt and retrieval changes, so 'improvements' are measurable.",
+            "Features pass through staging and testing before production releases, keeping the release path predictable.",
         },
       ],
     },
     challenges: [
       {
         challenge:
-          "The model occasionally blended retrieved facts with plausible general knowledge.",
+          "Turning a raw listing alert into the right task for the right person depends on business rules that aren't obvious from the outside.",
         resolution:
-          "I tightened retrieval thresholds, restructured prompts to require citations, and added an eval step — the escalation path catches what remains.",
+          "I collaborate directly with the client to clarify requirements, business rules and edge cases before building, so the automation assigns work the way the team actually operates.",
       },
       {
         challenge:
-          "Cold-start responses felt slow on long knowledge-base lookups.",
+          "Emails sent inline with requests can fail silently when external providers are slow or unavailable.",
         resolution:
-          "Streaming responses, a lighter embedding model for retrieval, and short-term caching of frequent questions cut perceived latency substantially.",
+          "A queued email system (Redis + BullMQ) moves sending into background workers with retries — delivery becomes observable and dependable.",
       },
     ],
     images: [
       {
-        src: "/images/project-support-copilot.png",
-        alt: "SupportFlow AI chat interface with conversation bubbles and a glowing teal assistant avatar",
+        src: "/images/project-hl-central.png",
+        alt: "Abstract illustration representing a task-management platform with board columns, task cards and a check mark in teal on dark navy",
       },
     ],
     outcomes: [
-      "The prototype correctly answered every knowledge-base question in the internal eval set, and escalated the rest by design",
-      "Zero ungrounded answers in the final eval run — the strict retrieval policy held",
-      "The admin log surfaced real knowledge-base gaps after the first informal user tests",
+      "Listing and price changes flow into automatically assigned tasks instead of manual monitoring",
+      "Features are released end to end through staging, testing and production on Render",
+      "The platform remains in active development, with new features delivered and tested before release",
     ],
-    relatedProjects: ["nova-commerce", "pulse-crm"],
+    relatedProjects: ["vantage", "ssgmindforge"],
     featured: true,
-    isSample: true,
+    isSample: false,
+  },
+  {
+    slug: "vantage",
+    title: "Vantage — Real-Estate Research Platform (Private)",
+    description:
+      "Private research and evaluation platform used by a New York real-estate investment company, combining listings, city records, neighborhood data and AI-assisted research.",
+    overview:
+      "Vantage is an internal tool used by a real-estate investment company to research and evaluate properties in New York City. It brings together property listings, city records, neighborhood information, court cases and AI-assisted research to support investment decisions. My work took place inside this larger, existing product: simplifying how property notes work, cleaning up the property page, rebuilding the Neighborhood tab and fixing a security issue in the deployment pipeline. Vantage is private and confidential — this case study stays deliberately high-level and exposes no property records, internal information or implementation detail.",
+    kind: "professional",
+    status: "Professional work · Private product (confidential — no public demo)",
+    category: "Web Development",
+    serviceSlugs: ["web-development"],
+    projectType: "Full-Stack Web Application (Private)",
+    period: "Professional engagement",
+    role: "Software Engineer — feature development within the existing product",
+    contribution: [
+      "Simplified property notes so each property has a single editable and removable note",
+      "Removed unused actions from the property page to improve the interface",
+      "Rebuilt the Neighborhood tab to load independently and present clearly sourced information",
+      "Fixed a security issue that prevented updates from reaching the test environment",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "OpenAI",
+      "Codex",
+      "parallel.ai",
+    ],
+    context:
+      "Real-estate investment decisions depend on pulling together scattered information: listings, city records, neighborhood context and court cases. Vantage centralises that research in one place, with AI-assisted research layered on top. It is a mature product built and maintained by a larger team — my contribution was targeted feature work and fixes within it, not a rebuild.",
+    objectives: [
+      "Each property carries one clear, editable and removable note instead of unstructured clutter",
+      "The property page shows only the actions that are actually used",
+      "Neighborhood information loads independently and states where it comes from",
+      "Updates reach the test environment reliably and securely",
+    ],
+    solution:
+      "Working across the Next.js/React frontend and the Python/FastAPI backend, I simplified the property-notes model to a single editable and removable note per property, making the record easier to read and maintain. The property page was trimmed of unused actions so it presents only meaningful options. The Neighborhood tab was rebuilt to load independently — so neighborhood research renders on its own schedule with clearly sourced information rather than blocking the page. Finally, I troubleshot and fixed a security issue that was preventing updates from reaching the test environment, restoring a dependable path for reviewing changes before release.",
+    features: [
+      {
+        title: "Single-note property records",
+        description:
+          "Each property has one editable, removable note — simpler to read, easier to maintain.",
+      },
+      {
+        title: "Streamlined property page",
+        description:
+          "Unused actions were removed so the interface presents only what teams actually use.",
+      },
+      {
+        title: "Independent Neighborhood tab",
+        description:
+          "Neighborhood information loads on its own and presents clearly sourced data.",
+      },
+      {
+        title: "Deployment pipeline fix",
+        description:
+          "A security issue blocking test-environment updates was identified and fixed, restoring reliable review flows.",
+      },
+      {
+        title: "AI-assisted research context",
+        description:
+          "The platform pairs listings, city records and court cases with AI-assisted research — a capability of the product I worked within, not a system I built.",
+      },
+    ],
+    architecture: {
+      summary:
+        "A private full-stack product: a Next.js/React frontend over a Python/FastAPI backend with PostgreSQL, deployed with Docker and GitHub Actions, with AI-assisted research features. Architecture is described at a high level only — the platform and its data belong to the client.",
+      decisions: [
+        {
+          title: "Improvements inside the existing product",
+          detail:
+            "The value of this work came from making a larger product simpler and more dependable — not from replacing it. Changes were scoped to fit the existing architecture.",
+        },
+        {
+          title: "Confidentiality by design",
+          detail:
+            "No property records, internal company information, private screenshots or sensitive implementation details are shown anywhere in this case study.",
+        },
+      ],
+    },
+    challenges: [
+      {
+        challenge:
+          "Updates were not reaching the test environment, which hid changes from review.",
+        resolution:
+          "I troubleshot the deployment pipeline and fixed the underlying security issue, so updates reach the test environment reliably again.",
+      },
+      {
+        challenge:
+          "Property pages carried unused actions that made the interface harder to read.",
+        resolution:
+          "I removed the unused actions so the page presents only the options teams actually use.",
+      },
+    ],
+    images: [
+      {
+        src: "/images/project-vantage.png",
+        alt: "Abstract illustration representing property research — city building blocks, records and a magnifying lens in teal on dark navy",
+      },
+    ],
+    outcomes: [
+      "Property notes are simpler and more maintainable: one editable, removable note per property",
+      "The Neighborhood tab loads independently and presents clearly sourced information",
+      "Test-environment updates flow reliably again after the pipeline security fix",
+      "Case-study detail is intentionally kept high-level to protect confidential information",
+    ],
+    relatedProjects: ["hl-central", "ssgmindforge"],
+    featured: true,
+    isSample: false,
+  },
+  {
+    slug: "ssgmindforge",
+    title: "SSGMindForge — Agency Website",
+    description:
+      "Agency portfolio website delivered independently from design interpretation to finished code in 10 working days, built with Next.js and Tailwind CSS.",
+    overview:
+      "SSGMindForge is a professional agency website created to present the company's services, showcase its work and establish a credible digital presence. I was responsible for the entire implementation: interpreting the approved design, building the complete website with Next.js and Tailwind CSS, integrating the required APIs and delivering the finished product in 10 working days — without relying on automation. It is the clearest example in this portfolio of independent, design-to-code delivery under a tight timeline.",
+    kind: "professional",
+    status: "Professional work · Delivered independently",
+    category: "Web Development",
+    serviceSlugs: ["web-development"],
+    projectType: "Agency Website (Design to Code)",
+    period: "Delivered in 10 working days",
+    role: "Solo developer — design interpretation, frontend implementation, API integration and delivery",
+    contribution: [
+      "Independently handled the project from design through implementation and delivery",
+      "Translated the approved design into a complete website",
+      "Implemented the frontend with Next.js and Tailwind CSS",
+      "Integrated the required APIs",
+      "Delivered the project in 10 working days without relying on automation",
+    ],
+    technologies: ["Next.js", "Tailwind CSS", "Figma", "API integration"],
+    context:
+      "The agency needed a professional website that presents its services and work credibly. The design was approved in Figma; everything between that design and a live, working website was my responsibility — handled alone, on an agreed deadline.",
+    objectives: [
+      "A complete, professional website presenting the agency's services and work",
+      "Faithful design-to-code implementation of the approved design",
+      "Working API integrations where the site needs them",
+      "Delivery within the agreed timeline — 10 working days",
+    ],
+    solution:
+      "The site was built with Next.js and Tailwind CSS, translating the approved Figma design into responsive, reusable components section by section. The required API integrations were implemented and verified as part of the build. Working alone kept the feedback loop short: design interpretation questions were resolved directly, increments were completed daily, and the full website was delivered from design to code in 10 working days without relying on automation.",
+    features: [
+      {
+        title: "Design-to-code implementation",
+        description:
+          "The approved design was translated into a complete, responsive website.",
+      },
+      {
+        title: "Frontend implementation",
+        description:
+          "Built with Next.js and Tailwind CSS for fast pages and consistent styling.",
+      },
+      {
+        title: "API integrations",
+        description:
+          "The integrations the site relies on were implemented and verified during the build.",
+      },
+      {
+        title: "Independent delivery",
+        description:
+          "One developer carried the project from design interpretation to delivery — no automation shortcuts.",
+      },
+    ],
+    challenges: [
+      {
+        challenge:
+          "A 10-working-day timeline left no room for scope drift or rework.",
+        resolution:
+          "I locked the design interpretation early, built in tight daily increments and delivered the complete website on schedule — independently and without automation.",
+      },
+    ],
+    images: [
+      {
+        src: "/images/project-ssgmindforge.png",
+        alt: "Abstract illustration representing a modern agency website — browser window with hero sections and layout blocks in teal on dark navy",
+      },
+    ],
+    outcomes: [
+      "The complete agency website was delivered from design to code in 10 working days",
+      "The entire implementation — design interpretation, frontend, API integration and delivery — was handled independently",
+      "No business results, visitor statistics or testimonials are claimed: the delivery itself is the record",
+    ],
+    relatedProjects: ["hl-central", "vantage"],
+    featured: true,
+    isSample: false,
   },
 ];
 

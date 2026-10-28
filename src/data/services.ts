@@ -16,7 +16,7 @@ export const services: ServiceRecord[] = [
     summary:
       "Modern, responsive websites and web applications — from business sites and landing pages to full-stack apps with APIs, databases and integrations.",
     description: [
-      "I design and build web products with the same stack I use for my own projects: Next.js, TypeScript and Tailwind CSS. That means fast pages, clean code and interfaces that work properly on every device — not a theme pushed live and forgotten.",
+      "I build web products with the stack I use in professional product work every day: Next.js, TypeScript and Tailwind CSS on the frontend, Node.js on the backend. That means fast pages, clean code and interfaces that work properly on every device — not a theme pushed live and forgotten.",
       "Whether you need a first professional presence for your business, a landing page that converts, or a custom application with accounts, data and integrations, the approach is the same: agree the scope precisely, build in reviewable increments, and hand over something you fully own.",
     ],
     audience: [
@@ -60,12 +60,12 @@ export const services: ServiceRecord[] = [
       {
         title: "Third-party integrations",
         description:
-          "Payments (e.g. Stripe), email, forms, analytics and other tools connected cleanly into your product.",
+          "External services connected cleanly into your product — from marketplace APIs (e.g. Amazon Selling Partner) to email systems and file storage.",
       },
     ],
     deliverables: [
       "A responsive, accessible website or application built to the agreed scope",
-      "Deployed to your hosting (e.g. Vercel) — you own the account and the code",
+      "Deployed to your hosting (e.g. Vercel or Render) — you own the account and the code",
       "Source code in a Git repository with sensible commit history",
       "Environment and setup documentation",
       "A handover walkthrough so you can manage content confidently",
@@ -77,11 +77,11 @@ export const services: ServiceRecord[] = [
       },
       {
         group: "Backend & Data",
-        items: ["Node.js", "Express", "REST APIs", "Prisma", "PostgreSQL", "SQLite"],
+        items: ["Node.js", "Express", "REST APIs", "Prisma", "PostgreSQL", "MongoDB"],
       },
       {
         group: "Platform",
-        items: ["Git", "GitHub", "Vercel"],
+        items: ["Git", "GitHub", "Docker", "GitHub Actions", "Vercel", "Render"],
       },
     ],
     workflow: [
@@ -120,7 +120,7 @@ export const services: ServiceRecord[] = [
       {
         question: "Do you build WordPress sites?",
         answer:
-          "My specialty is the modern stack — Next.js and TypeScript. For content-heavy sites I can integrate a headless CMS so you still edit content easily without the maintenance burden of a traditional theme setup.",
+          "Yes — I have professional experience building websites with WordPress. When the project suits it, I recommend the modern stack (Next.js and TypeScript) for speed and maintainability, and I'll be upfront about which option fits your case better.",
       },
       {
         question: "Who owns and hosts the website afterwards?",
@@ -128,7 +128,7 @@ export const services: ServiceRecord[] = [
           "You do — fully. I deploy to hosting accounts in your name (typically Vercel), and the repository, domain and data are all yours. No lock-in.",
       },
     ],
-    relatedProjects: ["nova-commerce", "pulse-crm", "campushub"],
+    relatedProjects: ["hl-central", "ssgmindforge", "vantage"],
     relatedServices: ["crm-solutions", "ai-automation"],
   },
   {
@@ -365,7 +365,7 @@ export const services: ServiceRecord[] = [
           "Adoption is a design problem. I keep the configuration as simple as the process allows, train the team directly, and check in after a few weeks to adjust anything that isn't sticking.",
       },
     ],
-    relatedProjects: ["pulse-crm"],
+    relatedProjects: [],
     relatedServices: ["web-development", "ai-automation"],
   },
   {
@@ -426,15 +426,11 @@ export const services: ServiceRecord[] = [
     technologies: [
       {
         group: "AI",
-        items: ["OpenAI-compatible LLM APIs", "Embedding-based retrieval", "Prompt engineering"],
-      },
-      {
-        group: "Automation platforms",
-        items: ["Zapier", "Make", "n8n"],
+        items: ["OpenAI-compatible LLM APIs", "Claude-assisted implementation workflows", "Prompt engineering"],
       },
       {
         group: "Integration",
-        items: ["REST APIs", "Webhooks", "Node.js scripts", "Google Sheets / Airtable"],
+        items: ["REST APIs", "Webhooks", "Node.js scripts", "Queues (Redis / BullMQ)"],
       },
     ],
     workflow: [
@@ -468,7 +464,7 @@ export const services: ServiceRecord[] = [
       {
         question: "Will the chatbot make things up?",
         answer:
-          "Not by design. Assistants I build are retrieval-grounded: they answer only from your curated content, show sources, and explicitly say when they don't know, offering a human handoff instead. My prototype SupportFlow demonstrates this approach.",
+          "Not by design. Assistants I build are grounded in your own content: they answer only from your curated material, show sources, and explicitly say when they don't know — offering a human handoff instead of a guess.",
       },
       {
         question: "Which AI model do you use?",
@@ -481,7 +477,7 @@ export const services: ServiceRecord[] = [
           "We clarify exactly what content is sent to which provider before anything is built. Sensitive data stays out of prompts by design, and the data flow is documented in your handover.",
       },
     ],
-    relatedProjects: ["support-copilot"],
+    relatedProjects: [],
     relatedServices: ["web-development", "crm-solutions"],
   },
 ];

@@ -1,7 +1,6 @@
 import { ActionButton } from "@/components/layout/action-button";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { processStages } from "@/data/process";
 
 interface Strength {
   title: string;
@@ -14,24 +13,25 @@ interface Strength {
 
 const strengths: Strength[] = [
   {
-    title: "End-to-end ownership",
+    title: "End-to-end feature delivery",
     evidence:
-      "The case studies show full-stack delivery from data model to deployment — scoped, built, documented and shipped.",
-    href: "/projects",
-    linkContext: "browse all case studies",
+      "At CodeToKloud I take HL Central features from planning and requirements clarification through staging, testing and production releases on Render.",
+    href: "/projects/hl-central",
+    linkContext: "read the HL Central case study",
   },
   {
-    title: "Honest, documented work",
+    title: "Independent delivery",
     evidence:
-      "Every project records its challenges, decisions and limitations openly — including what would be done differently next time.",
-    href: "/projects/nova-commerce",
-    linkContext: "read the Nova Commerce case study",
+      "The SSGMindForge agency website was delivered from design interpretation to finished code in 10 working days — handled alone, without relying on automation.",
+    href: "/projects/ssgmindforge",
+    linkContext: "read the SSGMindForge case study",
   },
   {
-    title: "Structured process",
-    evidence: `A published ${processStages.length}-stage workflow is used across every engagement, from discovery through to handover.`,
-    href: "/process",
-    linkContext: "view the working process",
+    title: "Practical API integration",
+    evidence:
+      "HL Central integrates the Amazon Selling Partner API and converts listing and price-change alerts into automatically assigned tasks.",
+    href: "/projects/hl-central",
+    linkContext: "read the HL Central case study",
   },
 ];
 

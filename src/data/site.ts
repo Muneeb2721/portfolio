@@ -1,56 +1,55 @@
 import type { NavItem, SocialLink } from "./types";
 
 /* ================================================================== */
-/* ⚠️  PLACEHOLDER CONTENT — REPLACE BEFORE PRODUCTION                 */
+/* Site configuration — Muneeb Nadeem                                  */
 /*                                                                     */
-/* Every value marked with [PLACEHOLDER] below is sample content.      */
-/* Update name, email, location, availability, social URLs and the     */
-/* site URL before deploying. See CONTENT-SETUP.md for the full list.  */
+/* Single source of truth for identity, contact details, socials and   */
+/* availability. Rendered directly by the header, footer, contact      */
+/* page, metadata and several sections.                                */
 /* ================================================================== */
 
 export const siteConfig = {
-  /** [PLACEHOLDER] Your name or professional wordmark. */
-  name: "Alex Carter",
-  /** [PLACEHOLDER] Initials used for the wordmark/logo. */
-  initials: "AC",
-  role: "Software Engineer & Web Developer",
+  /** Professional name / wordmark. */
+  name: "Muneeb Nadeem",
+  /** Initials used for the wordmark/logo. */
+  initials: "MN",
+  role: "Software Engineer",
   tagline:
-    "I build modern web applications and practical digital solutions that help businesses work smarter.",
+    "Software engineer focused on full-stack web applications and product development — from frontend interfaces to backend functionality and API integrations.",
   /** Used as the default meta description across the site. */
   description:
-    "Portfolio of Alex Carter — software engineer and web developer building modern web applications, CRM solutions, digital marketing support and AI automation for growing businesses.",
-  /** [PLACEHOLDER] Set NEXT_PUBLIC_SITE_URL in production (e.g. https://yourdomain.com). */
+    "Portfolio of Muneeb Nadeem — software engineer focused on full-stack web applications and product development: frontend interfaces, backend functionality, API integrations and data-driven features.",
+  /** Set NEXT_PUBLIC_SITE_URL in production (e.g. https://yourdomain.com). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  /** [PLACEHOLDER] Your professional contact email. */
-  email: "hello@example.com",
-  /** [PLACEHOLDER] Where you are based / how you work. */
-  location: "Remote · Worldwide",
-  /** [PLACEHOLDER] Only keep this if it is accurate for you. Set to null to hide. */
-  availability: "Available for new projects",
-  /** [PLACEHOLDER] Keep only if accurate for you. */
-  responseTime: "I usually reply within 1–2 business days.",
+  /** Professional contact email. */
+  email: "muneebnadeem1870@gmail.com",
+  /** Where you are based / how you work. */
+  location: "Pakistan (GMT+5) · Remote-friendly",
+  /** Verified availability. Set to null to hide. */
+  availability: "Accepting freelance projects and new clients",
+  /** Honest, non-metric response expectation. */
+  responseTime: "I read every message myself and reply personally.",
   keywords: [
     "software engineer",
-    "web developer",
     "full-stack developer",
-    "Next.js developer",
-    "web development services",
-    "CRM solutions",
-    "AI automation",
+    "web application development",
+    "product development",
+    "React",
+    "Next.js",
+    "Node.js",
+    "API integration",
+    "PostgreSQL",
   ],
   socials: [
-    // [PLACEHOLDER] Replace href values with your real profiles, or remove entries.
     {
       label: "GitHub",
-      href: "#",
+      href: "https://github.com/Muneeb2721",
       icon: "github",
-      placeholder: true,
     },
     {
       label: "LinkedIn",
-      href: "#",
+      href: "https://www.linkedin.com/in/muneebnadeem",
       icon: "linkedin",
-      placeholder: true,
     },
   ] satisfies SocialLink[],
   navLinks: [
@@ -64,6 +63,13 @@ export const siteConfig = {
 };
 
 export type SiteConfig = typeof siteConfig;
+
+/** WhatsApp deep link used by the contact page (functional chat action). */
+export const whatsapp = {
+  label: "WhatsApp",
+  number: "+92 302 0450118",
+  href: "https://wa.me/923020450118",
+};
 
 export const serviceOptions = [
   "Web Development",

@@ -20,7 +20,7 @@ export function ExperienceTimeline() {
         <SectionHeading
           eyebrow="Experience"
           title="Where I've worked and studied."
-          description="Entries clearly distinguish employment, internships, education and personal projects — so nothing reads as more than it is."
+          description="Employment and education, clearly labelled and dated — so nothing reads as more than it is."
         />
       </div>
 
@@ -102,12 +102,6 @@ export function ExperienceTimeline() {
           </li>
         ))}
       </ol>
-
-      <p className="mt-10 text-sm text-muted-foreground">
-        This timeline currently shows clearly-marked sample entries — replace
-        them in <code className="font-mono">src/data/experience.ts</code> with
-        verified history before publishing.
-      </p>
     </Section>
   );
 }

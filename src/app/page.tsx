@@ -11,7 +11,7 @@ import { CTASection } from "@/components/shared/cta-section";
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Software engineer and web developer building modern web applications, CRM solutions and AI automation. Explore case studies, services and a transparent 7-stage process.",
+    "Muneeb Nadeem — software engineer focused on full-stack web applications and product development. Case studies for HL Central, Vantage and SSGMindForge, plus services and a transparent 7-stage process.",
   alternates: { canonical: "/" },
 };
 

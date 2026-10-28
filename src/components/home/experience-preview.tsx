@@ -23,7 +23,7 @@ export function ExperiencePreview() {
         <SectionHeading
           eyebrow="Background"
           title="Experience you can inspect."
-          description="Employment, internships, education and personal projects are always clearly distinguished — and every case study shows exactly what I contributed."
+          description="Verified roles and education — and every case study shows exactly what I contributed."
         />
       </div>
 

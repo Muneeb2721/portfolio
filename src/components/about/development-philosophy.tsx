@@ -1,4 +1,4 @@
-import { Code2, MessagesSquare, Scale, Users } from "lucide-react";
+import { Code2, MessagesSquare, SearchCheck, Users } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 
@@ -14,28 +14,28 @@ interface Principle {
  */
 const principles: Principle[] = [
   {
-    title: "Scope honestly",
+    title: "Requirements into features",
     description:
-      "Clear agreements beat optimistic promises. What is in and out of scope is written down before work starts, and if reality disagrees with the plan, that conversation happens early — with options, not excuses.",
-    icon: <Scale aria-hidden="true" className="size-5" />,
+      "A feature starts as a conversation, not a ticket. I clarify requirements, business rules and edge cases with the client first — then turn them into practical, maintainable implementation.",
+    icon: <MessagesSquare aria-hidden="true" className="size-5" />,
   },
   {
-    title: "Ship maintainable code",
+    title: "Work across the boundaries",
     description:
-      "Typed, tested where it matters and readable always. Code is read far more often than it is written, so every codebase is organised for the next developer as much as for the machine.",
+      "Real products don't split neatly into frontend and backend. I work across both — interfaces, API functionality, data models and the integrations between them.",
     icon: <Code2 aria-hidden="true" className="size-5" />,
   },
   {
-    title: "Users before cleverness",
+    title: "Test before release",
     description:
-      "Accessible, fast and obvious interfaces win. If a feature needs a manual to understand, the interface — not the user — needs another pass.",
-    icon: <Users aria-hidden="true" className="size-5" />,
+      "Functionality gets tested before it ships — through staging, not straight to production. A release you have to apologise for costs more than a day of testing.",
+    icon: <SearchCheck aria-hidden="true" className="size-5" />,
   },
   {
-    title: "Communicate early",
+    title: "Communicate and own",
     description:
-      "Risks get flagged as soon as they appear, and progress is shared continuously rather than saved up for a big reveal. No surprises is a feature in itself.",
-    icon: <MessagesSquare aria-hidden="true" className="size-5" />,
+      "Direct collaboration with clients and teams, risks flagged early, and full ownership when a project needs one person to carry it from design to delivery.",
+    icon: <Users aria-hidden="true" className="size-5" />,
   },
 ];
 
@@ -47,7 +47,7 @@ export function DevelopmentPhilosophy() {
         <SectionHeading
           eyebrow="Philosophy"
           title="How I approach building software."
-          description="Four principles that shape every estimate, commit and conversation — they matter more than any single technology choice."
+          description="Four principles drawn from real product work — they matter more than any single technology choice."
         />
       </div>
 

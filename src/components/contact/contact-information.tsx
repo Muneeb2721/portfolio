@@ -1,9 +1,9 @@
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SocialLinks } from "@/components/shared/social-links";
-import { siteConfig } from "@/data/site";
+import { siteConfig, whatsapp } from "@/data/site";
 
 /** A single contact detail row (icon tile + label + value). */
 function ContactDetail({
@@ -78,6 +78,14 @@ export function ContactInformation() {
                 label="Email"
                 value={siteConfig.email}
                 href={`mailto:${siteConfig.email}`}
+              />
+            </li>
+            <li>
+              <ContactDetail
+                icon={<MessageCircle aria-hidden="true" className="size-5" />}
+                label="WhatsApp"
+                value={whatsapp.number}
+                href={whatsapp.href}
               />
             </li>
             <li>

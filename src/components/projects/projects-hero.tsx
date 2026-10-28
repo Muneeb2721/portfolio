@@ -8,7 +8,7 @@ export function ProjectsHero() {
       image={{ src: "/images/banners/banner-projects.png" }}
       eyebrow="Projects"
       title="Work I can walk you through."
-      description="Genuine projects with full case studies: the context, the decisions, the challenges and the honest outcomes. Professional work, internship work, personal projects and prototypes are always clearly attributed."
+      description="Three genuine projects with accurate case studies: HL Central, Vantage and SSGMindForge — each one states exactly what I contributed. Professional work is clearly distinguished, and internal products are described without exposing confidential detail."
       breadcrumb={[{ label: "Home", href: "/" }]}
       currentPageLabel="Projects"
     />

@@ -3,83 +3,76 @@ import { getAllProjects } from "./projects";
 import { processStages } from "./process";
 
 /* ================================================================== */
-/* Expertise & capabilities                                            */
+/* Expertise & capabilities — Muneeb Nadeem                            */
 /*                                                                     */
-/* Adjust these lists to match your real toolkit — they are rendered   */
-/* verbatim on the Home, About and Service pages.                      */
+/* Rendered verbatim on the Home, About and Service pages. Only        */
+/* technologies with genuine hands-on experience appear here; no       */
+/* proficiency percentages or ratings.                                 */
 /* ================================================================== */
 
 export const coreCapabilities: Capability[] = [
   {
     title: "Full-Stack Web Development",
     description:
-      "End-to-end web applications — from data model and API to responsive, accessible interfaces, deployed and documented.",
+      "Feature delivery across the stack — React interfaces on the frontend, Node.js functionality on the backend, connected through clean APIs and database-driven features.",
     icon: "Code2",
   },
   {
     title: "Frontend Engineering",
     description:
-      "Component-driven user interfaces with React and Next.js, typed with TypeScript and styled with Tailwind CSS.",
+      "Responsive, component-driven interfaces built with React, Next.js and TypeScript — including translating approved designs into production code.",
     icon: "LayoutTemplate",
   },
   {
-    title: "Backend, APIs & Databases",
+    title: "Backend & API Integration",
     description:
-      "REST APIs, authentication, database modelling and third-party integrations built for clarity and reliability.",
+      "REST API integration, authentication and access control, external service integrations (e.g. Amazon Selling Partner API) and backend feature implementation.",
     icon: "Database",
   },
   {
-    title: "AI & Workflow Automation",
+    title: "Automation & AI-Assisted Delivery",
     description:
-      "Chatbots and automations that ground answers in your own content, connect your tools and remove repetitive work.",
+      "Workflow automation that turns alerts into assigned tasks with queues and reliable email delivery — plus practical AI-assisted development workflows.",
     icon: "Bot",
   },
 ];
 
 export const technologyGroups: TechnologyGroup[] = [
   {
-    group: "Frontend",
-    items: [
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "React Hook Form",
-      "Zustand",
-    ],
+    group: "Frontend Development",
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
-    group: "Backend & Data",
+    group: "Backend & APIs",
     items: [
       "Node.js",
       "Express",
-      "REST APIs",
-      "Prisma",
-      "PostgreSQL",
-      "SQLite",
+      "REST API integration",
+      "Backend feature implementation",
+      "Authentication & access control",
+      "External service integrations",
     ],
   },
   {
-    group: "Tooling & Platform",
-    items: ["Git", "GitHub", "Vercel", "ESLint", "Figma"],
+    group: "Databases & Data",
+    items: ["MongoDB", "PostgreSQL", "SQL", "Prisma"],
   },
   {
-    group: "AI & Automation",
+    group: "Queues & Infrastructure",
     items: [
-      "LLM APIs",
-      "Prompt engineering",
-      "Chatbot development",
-      "Workflow automation (n8n / Zapier)",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "Render deployment",
+      "Cloudflare file storage",
+      "GitHub Actions",
     ],
   },
   {
-    group: "CRM & Marketing",
+    group: "AI-Assisted Development",
     items: [
-      "HubSpot",
-      "Zoho CRM",
-      "Google Business Profile",
-      "Google Analytics",
-      "SEO fundamentals",
+      "Claude-assisted implementation & workflows",
+      "AI-related services within product development",
     ],
   },
 ];
@@ -98,7 +91,7 @@ export function getPortfolioStats(): StatItem[] {
     {
       value: String(projectCount),
       label: "Case studies published",
-      description: "Genuine projects with full technical breakdowns",
+      description: "Genuine projects with accurate contribution summaries",
     },
     {
       value: "4",

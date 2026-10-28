@@ -12,6 +12,7 @@ import {
   Linkedin,
   Map,
   Megaphone,
+  MessageCircle,
   MessagesSquare,
   Rocket,
   SearchCheck,
@@ -49,6 +50,7 @@ const iconMap: Record<string, typeof Sparkles> = {
 const socialIconMap: Record<string, typeof Sparkles> = {
   github: Github,
   linkedin: Linkedin,
+  whatsapp: MessageCircle,
   language: Languages,
 };
 

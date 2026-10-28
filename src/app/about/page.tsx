@@ -12,7 +12,7 @@ import { ProfessionalStrengths } from "@/components/about/professional-strengths
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Alex Carter — software engineer and full-stack web developer working with Next.js, TypeScript and modern web tooling. Read about the career journey, experience timeline, technical expertise and the working principles behind every project.",
+    "About Muneeb Nadeem — software engineer focused on full-stack web applications and product development. Experience at CodeToKloud and Techionik, BSCS from UET Lahore, technical expertise and the principles behind the work.",
   alternates: { canonical: "/about" },
 };
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
       <PageBanner
         eyebrow="About me"
         title="Engineer behind the code."
-        description="A software engineer and web developer building modern web applications — with a working style built on honest scoping, maintainable code and clear communication."
+        description="A software engineer focused on full-stack web applications and product development — frontend interfaces, backend functionality, API integrations and data-driven features, from planning through testing and release."
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="About"
         accent="teal"

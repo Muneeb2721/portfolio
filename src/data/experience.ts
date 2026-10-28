@@ -1,77 +1,55 @@
 import type { ExperienceEntry } from "./types";
 
 /* ================================================================== */
-/* ⚠️  PLACEHOLDER CONTENT — REPLACE BEFORE PRODUCTION                 */
-/*                                                                     */
-/* These career entries are clearly-marked SAMPLE entries so the       */
-/* timeline, layout and attribution logic can be reviewed. Replace     */
-/* them with your verified education and work history — keeping the    */
-/* `kind` values accurate (employment / internship / education /       */
-/* personal) — before going live. `isSample: false` hides the badge.   */
+/* Work experience & education — Muneeb Nadeem (verified history)      */
 /* ================================================================== */
 
 export const experienceEntries: ExperienceEntry[] = [
   {
-    id: "employment-brightpath",
+    id: "employment-codetokloud",
     kind: "employment",
-    title: "Software Developer",
-    organization: "Brightpath Digital",
-    period: "2022 — Present",
-    location: "Remote",
+    title: "Associate Web Developer",
+    organization: "CodeToKloud",
+    period: "August 2026 — Present",
     current: true,
     summary:
-      "Building and maintaining web applications for client projects, working across the stack from data models to deployed interfaces.",
+      "Developing and maintaining features for HL Central, a full-stack task-management platform used by internal teams to manage work and respond to Amazon product-listing changes.",
     highlights: [
-      "Implemented full-stack features for client web applications in a small development team",
-      "Built responsive, accessible interfaces and REST APIs with typed, tested code",
-      "Contributed to code reviews, release checklists and internal tooling",
+      "Work across React, TypeScript, Node.js and PostgreSQL",
+      "Contribute to features end to end — from planning and requirements clarification through staging, testing and production releases on Render",
+      "Integrated Amazon Selling Partner API functionality to monitor product listings and price changes",
+      "Implemented workflows that turn listing alerts into automatically assigned tasks",
+      "Built secure admin access, a queued email system and responsive interfaces",
+      "Collaborate directly with the client to clarify requirements, business rules and edge cases",
     ],
-    isSample: true,
+    isSample: false,
   },
   {
-    id: "internship-northgate",
-    kind: "internship",
-    title: "Web Development Intern",
-    organization: "Northgate Studio",
-    period: "2021 — 2022",
-    location: "Hybrid",
+    id: "employment-techionik",
+    kind: "employment",
+    title: "Frontend Developer",
+    organization: "Techionik Ltd",
+    period: "January 2026 — April 2026",
     summary:
-      "A twelve-month internship focused on production frontend work and structured mentorship within an experienced team.",
+      "Frontend implementation and API integration for custom web applications and client websites, from design interpretation through delivery.",
     highlights: [
-      "Built the event registration module for an internal portal (see the CampusHub case study)",
-      "Fixed frontend defects and improved form validation under code review",
-      "Learned professional Git workflows, task estimation and release processes",
+      "Developed custom web applications using Next.js and websites using WordPress",
+      "Worked on frontend implementation and API integration",
+      "Handled project work from design interpretation through implementation and delivery",
+      "Independently delivered the SSGMindForge agency website from design to code in 10 working days",
     ],
-    isSample: true,
+    isSample: false,
   },
   {
-    id: "education-bsc",
+    id: "education-bscs-uet",
     kind: "education",
-    title: "B.Sc. Computer Science",
-    organization: "State University",
-    period: "2018 — 2022",
+    title: "Bachelor of Science in Computer Science (BSCS)",
+    organization: "University of Engineering and Technology (UET), Lahore",
+    period: "Graduated 2025",
     summary:
-      "Foundations in algorithms, data structures, databases and software engineering, with coursework in web technologies and human–computer interaction.",
-    highlights: [
-      "Final-year project: a full-stack scheduling application for student groups",
-      "Coursework across databases, networks and software design",
-    ],
-    isSample: true,
-  },
-  {
-    id: "personal-projects",
-    kind: "personal",
-    title: "Independent Projects & Continuous Learning",
-    organization: "Self-directed",
-    period: "2022 — Present",
-    current: true,
-    summary:
-      "Ongoing personal projects used to explore new tools honestly and publicly — including the prototypes featured in the projects section.",
-    highlights: [
-      "Designed and built e-commerce, CRM and AI assistant prototypes end-to-end",
-      "Documented each build as a public case study with real technical decisions",
-    ],
-    isSample: true,
+      "Undergraduate degree in Computer Science from the University of Engineering and Technology (UET), Lahore.",
+    highlights: [],
+    isSample: false,
   },
 ];
 

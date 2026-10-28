@@ -13,7 +13,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Alex Carter about your web development, CRM, digital marketing or AI automation project. Send a short description of what you need and receive a straight answer about fit, scope and timing.",
+    "Contact Muneeb Nadeem about your web development project — by email, WhatsApp, LinkedIn or GitHub. Currently accepting freelance projects and new clients.",
   alternates: { canonical: "/contact" },
 };
 

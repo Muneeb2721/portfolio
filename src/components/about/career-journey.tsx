@@ -19,7 +19,7 @@ export function CareerJourney() {
         <SectionHeading
           eyebrow="Career journey"
           title="A path built project by project."
-          description="The short version of the story — recent roles, the degree behind them and the ongoing self-directed work. Full detail in the timeline below."
+          description="The short version — the current role, earlier experience and the degree behind them. Full detail in the timeline below."
         />
       </div>
 

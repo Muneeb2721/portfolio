@@ -48,13 +48,14 @@ export function HomeHero() {
           </p>
 
           <h1 className="hero-enter font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance [--reveal-delay:160ms] sm:text-5xl lg:text-6xl">
-            Building modern web applications that move businesses forward.
+            Building full-stack web applications, from interface to database.
           </h1>
 
           <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 [--reveal-delay:240ms]">
-            I&apos;m a software developer focused on modern web applications and
-            practical digital solutions — from fast, responsive websites to CRM
-            setups and grounded AI automation that removes real, repetitive work.
+            I&apos;m a software engineer focused on full-stack web applications
+            and product development — frontend interfaces, backend
+            functionality, API integrations and data-driven features, taken
+            from requirements through testing and release.
           </p>
 
           <div className="hero-enter mt-9 flex flex-col gap-3 [--reveal-delay:320ms] sm:flex-row">

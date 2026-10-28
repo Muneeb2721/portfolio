@@ -32,34 +32,33 @@ export function AboutIntroduction() {
         <div className="hero-enter [--reveal-delay:420ms]">
           <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
             <p>
-              I&apos;m {siteConfig.name}, a {siteConfig.role.toLowerCase()}. Most
-              of my days are spent building web applications end to end —
-              modelling the data, writing the APIs and shaping the interfaces
-              people actually use. That covers straightforward marketing sites,
-              client web apps and the occasional CRM integration or AI
-              automation.
+              I&apos;m {siteConfig.name}, a {siteConfig.role} focused on
+              building full-stack web applications and contributing to product
+              development. My experience spans frontend development, backend
+              functionality, API integrations, database-driven features and
+              deployment workflows.
             </p>
             <p>
-              The way I work is deliberately unexciting: agree clearly on what
-              will be built before any code is written, then keep the codebase
-              clean enough that the next developer — usually future me — can
-              pick it up without archaeology. I would rather quote an honest
-              scope and deliver it than promise the world and renegotiate
-              halfway through.
+              I enjoy turning requirements into practical, maintainable
+              features — and working through the whole process, from planning
+              and implementation to testing and release. Most of that work has
+              been end to end: clarifying requirements, business rules and edge
+              cases directly with clients, building the feature, and seeing it
+              through staging to production.
             </p>
             <p>
-              Day to day I work with a modern stack: TypeScript, React and
-              Next.js on the frontend; Node.js with typed APIs and relational
-              databases on the backend; Tailwind CSS for interfaces that hold
-              up on any screen. When a project calls for it, I extend that
-              with workflow automations and LLM-powered features grounded in
-              real content.
+              Day to day I work with React, Next.js and TypeScript on the
+              frontend; Node.js and Express with PostgreSQL and MongoDB on the
+              backend; Redis and BullMQ for queue-based workflows; and Docker,
+              Render and GitHub Actions for deployment. When a project calls
+              for it, I integrate external services — from the Amazon Selling
+              Partner API to email systems and file storage.
             </p>
             <p>
               This site is an honest record of that work. The projects section
-              contains full case studies — including the decisions I would
-              make differently next time — and anything here that is not
-              verified history is labelled as sample content.
+              contains case studies for HL Central, Vantage and SSGMindForge,
+              each with an accurate summary of what I contributed — described
+              at the level of detail that public presentation allows.
             </p>
           </div>
 
