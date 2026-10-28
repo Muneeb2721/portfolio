@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -100,6 +101,12 @@ const ACCENTS: Record<BannerAccent, AccentTheme> = {
   },
 };
 
+export interface BannerImage {
+  src: string;
+  /** Decorative artwork; defaults to "" so screen readers skip it. */
+  alt?: string;
+}
+
 export interface PageBannerProps {
   eyebrow?: string;
   title: string;
@@ -110,6 +117,12 @@ export interface PageBannerProps {
   /** Optional CTA row or visual slot below the copy. */
   children?: React.ReactNode;
   className?: string;
+  /**
+   * Optional minimal decorative artwork, rendered as a small framed panel on
+   * the right of the banner from `lg` up (hidden on smaller screens where the
+   * copy owns the banner). Part of the same load cascade as the text.
+   */
+  image?: BannerImage;
   /**
    * Per-page accent identity (default "neutral": plain translucent card
    * surface). Detail pages inherit the accent of their parent section.
@@ -131,6 +144,7 @@ export function PageBanner({
   children,
   className,
   accent = "neutral",
+  image,
 }: PageBannerProps) {
   const theme = ACCENTS[accent];
   const crumbs: Crumb[] = [
@@ -178,68 +192,94 @@ export function PageBanner({
         />
       ) : null}
       <Container className="relative py-14 sm:py-20">
-        {breadcrumb ? (
-          <nav
-            aria-label="Breadcrumb"
-            className="hero-enter mb-6 [--reveal-delay:0ms]"
-          >
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              {crumbs.map((crumb, index) => {
-                const isLast = index === crumbs.length - 1;
-                return (
-                  <li key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">
-                    {isLast || !crumb.href ? (
-                      <span
-                        aria-current={isLast ? "page" : undefined}
-                        className="font-medium text-foreground"
-                      >
-                        {crumb.label}
-                      </span>
-                    ) : (
-                      <Link
-                        href={crumb.href}
-                        className="transition-colors hover:text-foreground"
-                      >
-                        {crumb.label}
-                      </Link>
-                    )}
-                    {!isLast ? (
-                      <ChevronRight
-                        aria-hidden="true"
-                        className="size-3.5 text-muted-foreground/70"
-                      />
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        ) : null}
-
-        {eyebrow ? (
-          <p
-            className={cn(
-              "hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] [--reveal-delay:80ms]",
-              theme.eyebrow
-            )}
-          >
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1
-          id="page-banner-title"
-          className="hero-enter font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl [--reveal-delay:160ms]"
+        <div
+          className={cn(
+            "flex flex-col gap-10",
+            image &&
+              "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 xl:gap-16"
+          )}
         >
-          {title}
-        </h1>
-        {description ? (
-          <p
-            className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground [--reveal-delay:240ms]"
-          >
-            {description}
-          </p>
-        ) : null}
-        {children ? <div className="mt-8">{children}</div> : null}
+          <div className="min-w-0">
+            {breadcrumb ? (
+              <nav
+                aria-label="Breadcrumb"
+                className="hero-enter mb-6 [--reveal-delay:0ms]"
+              >
+                <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                  {crumbs.map((crumb, index) => {
+                    const isLast = index === crumbs.length - 1;
+                    return (
+                      <li
+                        key={`${crumb.label}-${index}`}
+                        className="flex items-center gap-1.5"
+                      >
+                        {isLast || !crumb.href ? (
+                          <span
+                            aria-current={isLast ? "page" : undefined}
+                            className="font-medium text-foreground"
+                          >
+                            {crumb.label}
+                          </span>
+                        ) : (
+                          <Link
+                            href={crumb.href}
+                            className="transition-colors hover:text-foreground"
+                          >
+                            {crumb.label}
+                          </Link>
+                        )}
+                        {!isLast ? (
+                          <ChevronRight
+                            aria-hidden="true"
+                            className="size-3.5 text-muted-foreground/70"
+                          />
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            ) : null}
+
+            {eyebrow ? (
+              <p
+                className={cn(
+                  "hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] [--reveal-delay:80ms]",
+                  theme.eyebrow
+                )}
+              >
+                {eyebrow}
+              </p>
+            ) : null}
+            <h1
+              id="page-banner-title"
+              className="hero-enter font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl [--reveal-delay:160ms]"
+            >
+              {title}
+            </h1>
+            {description ? (
+              <p className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground [--reveal-delay:240ms]">
+                {description}
+              </p>
+            ) : null}
+            {children ? <div className="mt-8">{children}</div> : null}
+          </div>
+
+          {image ? (
+            <div className="hero-enter relative hidden w-72 shrink-0 overflow-hidden rounded-xl border shadow-lg lg:block xl:w-80 [--reveal-delay:320ms]">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={image.src}
+                  alt={image.alt ?? ""}
+                  fill
+                  priority
+                  sizes="(min-width: 1280px) 320px, 288px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          ) : null}
+        </div>
       </Container>
     </section>
   );

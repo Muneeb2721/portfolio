@@ -27,6 +27,7 @@ export default function ServicesPage() {
       {/* ServicesHero */}
       <PageBanner
         accent="emerald"
+        image={{ src: "/images/banners/banner-services.png" }}
         eyebrow="Services"
         title="What I can do for you."
         description="Four focused service areas. Each one is described the same way: who it's for, what you actually receive, and what I don't claim. Projects show what I've done; this page shows what I offer."

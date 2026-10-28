@@ -179,3 +179,19 @@ Work Log:
 
 Stage Summary:
 - Each of the five pages now has its own restrained banner identity (hue wash + matching eyebrow/hairline + glow + optional texture) while the rest of each page stays on the Midnight Navy/Electric Teal system; light and dark banners are clearly distinct (tinted gradient vs navy + coloured glow + texture). Projects directory and services render 3 cards per row on desktop (2 on small tablets, 1 on mobile). Detail pages inherit their parent accent. One genuine light-theme contrast bug fixed. No content, route or data changes; the accent system is opt-in per page via the accent prop with a safe "neutral" default.
+
+---
+Task ID: 12 (Minimal Banner Artwork — hero-style visuals on the five page banners)
+Agent: main (Z.ai Code)
+Task: User request — "Just like we have very minimal and good image at hero section on home page, can we add something like that at the all below pages banner: About, Projects, Services, Process, Contact."
+
+Work Log:
+- Analysed the home hero reference (/images/hero-bg.png): dark Midnight Navy composition with luminous thin line-art. Matched that family for the banners.
+- Generated five consistent artworks via z-ai CLI (1152x864, 4:3) into public/images/banners/: banner-about.png (teal flowing waves + node dots), banner-projects.png (amber outlined floating frames), banner-services.png (emerald node constellation), banner-process.png (violet ascending steps), banner-contact.png (rose paper plane with luminous trail). All share the deep-navy background so they sit naturally on the dark banners and read as deliberate framed artwork on the light tinted ones.
+- PageBanner: new optional `image` prop (BannerImage { src, alt? }) rendered as a rounded framed panel (rounded-xl border shadow-lg, aspect-[4/3], w-72 → xl:w-80) on the right via lg:grid [minmax(0,1fr)_auto] items-center. Hidden below `lg` so mobile/tablet banners stay compact and text-only (verified wrapper display:none + 0x0 rect at 390px, no overflow-x). Decorative: alt="" (skipped by screen readers). Enters with the existing cascade at --reveal-delay:320ms; disabled under prefers-reduced-motion by the global rule.
+- Wired images into About, ProjectsHero, Services, Process, Contact. Detail pages intentionally unchanged (they have their own hero imagery/content).
+- Next.js dev console flagged the lazy banner images as LCP elements → added `priority` to the banner Image; warning gone.
+- Verification: bun run lint clean; tsc (src) clean; screenshots qa/task12-*.png (all five banners light, projects+contact dark, mobile); computed check confirms artwork hidden on mobile with no horizontal overflow; browser console clean (no warnings/errors), 0 page errors; dev.log all 200s.
+
+Stage Summary:
+- All five page banners now carry a minimal, per-page artwork in the same visual language as the home hero (Midnight Navy + luminous accent line-art), colour-matched to each page's banner accent. Desktop/tablet-large get the framed visual beside the copy; small screens keep the compact text-only banner. Entry animation continues the existing pure-CSS cascade; reduced-motion and no-JS paths unaffected. New prop is opt-in; existing banners and detail pages are untouched.

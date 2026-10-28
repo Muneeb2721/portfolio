@@ -23,6 +23,7 @@ export default function ContactPage() {
       {/* 1. Page banner */}
       <PageBanner
         accent="rose"
+        image={{ src: "/images/banners/banner-contact.png" }}
         eyebrow="Contact"
         title="Let's Talk About Your Project."
         description="Tell me a little about what you need and I'll come back with a straight answer about fit, scope and timing — no guarantees, no sales pitch."
