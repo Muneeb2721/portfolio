@@ -209,3 +209,15 @@ Work Log:
 
 Stage Summary:
 - About and Services banners now carry their artwork as a full-bleed background — teal waves / emerald constellation emerging from the top-right behind the copy — instead of the framed right-side panel, matching the home hero's image-led feel in both themes. The treatment is opt-in via image.variant="background" with per-theme artwork (lightSrc), degrades to the panel variant everywhere else, keeps the banner copy on the clean masked zone, adds no JS/motion and respects reduced-motion and no-JS paths.
+
+---
+Task ID: 14 (About banner artwork — replace hero-lookalike waves with About-specific journey illustration)
+Agent: main (Z.ai Code)
+Task: User request — the About banner background image looked the same as the home hero's wave artwork; wanted a different image relevant/respective to the About page.
+
+Work Log:
+- Root cause of the similarity: Task 12's banner-about.png (teal flowing line waves on navy) shared the exact visual family as /images/hero-bg.png (blue waves on navy) — same motif, so the banners read as duplicates.
+- Iterated on an About-specific motif. Rejected attempts: (1) "winding journey path" prompt → generator produced another wave-family swirl; (2) topographic contour rings → structurally different but, cropped to the short banner band by object-cover, the rings still read as sweeping waves; (3) first "map route" attempt baked literal "Travel Map" text into the artwork (would have shown on mobile's full-height crop) and its light variant put oversized green pins in the text zone. Final pick: dashed route line rising lower-left → upper-right with glowing teal location-pin markers and faint concentric rings — unmistakable even after the banner crop, on-metaphor for the career journey/timeline, teal = About accent.
+- Generated final pair via z-ai CLI (1344x768): dark (navy + cyan/teal pins, dashed path, rings behind the destination pin) and light (near-white mint tint + teal pins, dotted path, ripple rings).
+- Stale-cache pitfall found and fixed: after overwriting the PNGs, the agent-browser profile kept serving the OLD /_next/image response (long-lived cache headers; server-side curl returned the new bytes while the browser showed 304s for the same URL). Fix: renamed the artwork files (banner-about.png → banner-about-journey.png, banner-about-light.png → banner-about-light-journey.png) and updated src/app/about/page.tsx — new URLs guarantee every client fetches fresh bytes; renaming per artwork revision is also the production-safe pattern for Next's immutable image cache.
+- Verification: screenshots qa/task14-about-banner-{dark,light}-v3.png (1440px) — destination pin + dashed route emerging top-right, copy zone clean, both themes clearly distinct from the home hero and from each other; qa/task14-about-mobile-light.png (390px) — motif ghosted behind copy, scrollWidth<=clientWidth true; browser console 0 errors; bun run lint clean; tsc (src) clean; dev.log all 200s. Stale-cache screenshots from the intermediate attempts deleted. Services/Projects/Process/Contact artwork untouched.

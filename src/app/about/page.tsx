@@ -27,8 +27,8 @@ export default function AboutPage() {
         currentPageLabel="About"
         accent="teal"
         image={{
-          src: "/images/banners/banner-about.png",
-          lightSrc: "/images/banners/banner-about-light.png",
+          src: "/images/banners/banner-about-journey.png",
+          lightSrc: "/images/banners/banner-about-light-journey.png",
           variant: "background",
         }}
       />
