@@ -105,6 +105,17 @@ export interface BannerImage {
   src: string;
   /** Decorative artwork; defaults to "" so screen readers skip it. */
   alt?: string;
+  /**
+   * "panel" (default): small framed artwork beside the copy from `lg` up.
+   * "background": full-bleed banner backdrop behind the copy — the artwork
+   * covers the whole banner and is faded out towards the left/bottom with a
+   * CSS mask so the headline stays readable. Supply `lightSrc` so each
+   * theme gets artwork tuned for its surface (dark navy art over the light
+   * wash would read as a grey smudge).
+   */
+  variant?: "panel" | "background";
+  /** Light-theme artwork for the "background" variant. */
+  lightSrc?: string;
 }
 
 export interface PageBannerProps {
@@ -147,6 +158,7 @@ export function PageBanner({
   image,
 }: PageBannerProps) {
   const theme = ACCENTS[accent];
+  const isBackground = image?.variant === "background";
   const crumbs: Crumb[] = [
     ...(breadcrumb ?? [{ label: "Home", href: "/" }]),
     { label: currentPageLabel ?? title },
@@ -161,6 +173,30 @@ export function PageBanner({
       )}
       aria-labelledby="page-banner-title"
     >
+      {/* Full-bleed backdrop artwork ("background" variant only): sits
+          beneath every other decorative layer and fades out towards the
+          left/bottom so the copy zone stays clean in both themes. */}
+      {isBackground && image ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src={image.lightSrc ?? image.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-70 [mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)] dark:hidden"
+          />
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hidden object-cover opacity-60 [mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)] dark:block"
+          />
+        </div>
+      ) : null}
+
       {/* Decorative, low-contrast per-page accents */}
       <div
         aria-hidden="true"
@@ -196,6 +232,7 @@ export function PageBanner({
           className={cn(
             "flex flex-col gap-10",
             image &&
+              !isBackground &&
               "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12 xl:gap-16"
           )}
         >
@@ -265,7 +302,7 @@ export function PageBanner({
             {children ? <div className="mt-8">{children}</div> : null}
           </div>
 
-          {image ? (
+          {image && !isBackground ? (
             <div className="hero-enter relative hidden w-72 shrink-0 overflow-hidden rounded-xl border shadow-lg lg:block xl:w-80 [--reveal-delay:320ms]">
               <div className="relative aspect-[4/3]">
                 <Image

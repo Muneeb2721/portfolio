@@ -195,3 +195,17 @@ Work Log:
 
 Stage Summary:
 - All five page banners now carry a minimal, per-page artwork in the same visual language as the home hero (Midnight Navy + luminous accent line-art), colour-matched to each page's banner accent. Desktop/tablet-large get the framed visual beside the copy; small screens keep the compact text-only banner. Entry animation continues the existing pure-CSS cascade; reduced-motion and no-JS paths unaffected. New prop is opt-in; existing banners and detail pages are untouched.
+
+---
+Task ID: 13 (About & Services banner artwork moved to full-bleed background)
+Agent: main (Z.ai Code)
+Task: User request — "I want to see the images of banner in the about and services page in the background rather than on the right side. So add some visually appealing image in the background of About and Services banner."
+
+Work Log:
+- PageBanner: BannerImage gained `variant?: "panel" | "background"` (default "panel" so Projects/Process/Contact keep the framed right-side artwork) and `lightSrc?` for a light-theme-specific artwork. The "background" variant renders a full-bleed aria-hidden layer beneath every other decorative layer: two fill Images (light one `dark:hidden`, dark one `hidden dark:block`), object-cover, both faded out towards the left/bottom with a pure-CSS radial mask ([mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)]) so the copy zone stays clean and the artwork emerges from the top-right in both themes. No entrance animation on the backdrop (mirrors the home hero, where the stage is already there when the copy cascades in); the panel-only lg:grid split is skipped for this variant.
+- Generated light-theme siblings via z-ai CLI (1344x768 — 720px height is rejected by the API, needs 32px multiples): banner-about-light.png (near-white bg, teal/cyan flowing waves weighted right) and banner-services-light.png (near-white bg, emerald node constellation weighted right), matching the motif of their dark counterparts so each pair reads as one artwork in two skins.
+- Wired About and Services to variant:"background" + lightSrc. Projects, Process, Contact and both detail pages intentionally unchanged.
+- Verification: bun run lint clean; tsc (src) clean; agent-browser screenshots qa/task13-about-banner-{light,dark}.png, qa/task13-services-banner-{light,dark}.png (1440px) and qa/task13-{about,services}-mobile-light.png (390px) — artwork visible top-right, copy fully readable, themes clearly distinct; scrollWidth<=clientWidth true on both mobile pages; Projects banner re-shot (qa/task13-projects-banner-light.png) to confirm the panel variant is untouched; browser console: 0 page errors (only benign dev-mode "sizes 100vw" notices caused by the scrollbar-width heuristic + a pre-existing about-workspace LCP hint); dev.log all 200s.
+
+Stage Summary:
+- About and Services banners now carry their artwork as a full-bleed background — teal waves / emerald constellation emerging from the top-right behind the copy — instead of the framed right-side panel, matching the home hero's image-led feel in both themes. The treatment is opt-in via image.variant="background" with per-theme artwork (lightSrc), degrades to the panel variant everywhere else, keeps the banner copy on the clean masked zone, adds no JS/motion and respects reduced-motion and no-JS paths.
