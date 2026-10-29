@@ -1,10 +1,10 @@
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ServiceGrid } from "@/components/shared/service-grid";
+import { ServicesCarousel } from "@/components/home/services-carousel";
 import { ActionButton } from "@/components/layout/action-button";
 import { getAllServices } from "@/data/services";
 
-/** Introduces the four service categories using the shared service cards. */
+/** Introduces the four service categories via an auto-rotating carousel. */
 export function ServicesPreview() {
   const services = getAllServices();
 
@@ -26,7 +26,9 @@ export function ServicesPreview() {
         </ActionButton>
       </div>
 
-      <ServiceGrid services={services} columns={2} revealGroup className="mt-10" />
+      <div data-reveal className="mt-10">
+        <ServicesCarousel services={services} />
+      </div>
     </Section>
   );
 }
