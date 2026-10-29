@@ -60,7 +60,7 @@ export const services: ServiceRecord[] = [
       {
         title: "Third-party integrations",
         description:
-          "External services connected cleanly into your product — from marketplace APIs (e.g. Amazon Selling Partner) to email systems and file storage.",
+          "External services connected cleanly into your product — from marketplace and listing APIs to email systems and file storage.",
       },
     ],
     deliverables: [

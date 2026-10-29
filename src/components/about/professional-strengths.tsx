@@ -15,7 +15,7 @@ const strengths: Strength[] = [
   {
     title: "End-to-end feature delivery",
     evidence:
-      "At CodeToKloud I take HL Central features from planning and requirements clarification through staging, testing and production releases on Render.",
+      "At CodeToKloud I take HL Central client requests from planning and requirements clarification through building, testing and release.",
     href: "/projects/hl-central",
     linkContext: "read the HL Central case study",
   },
@@ -29,7 +29,7 @@ const strengths: Strength[] = [
   {
     title: "Practical API integration",
     evidence:
-      "HL Central integrates the Amazon Selling Partner API and converts listing and price-change alerts into automatically assigned tasks.",
+      "HL Central's Amazon Exclusives module monitors Amazon listings across 17 alert types and turns relevant changes into automatically assigned tasks.",
     href: "/projects/hl-central",
     linkContext: "read the HL Central case study",
   },

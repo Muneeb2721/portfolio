@@ -97,6 +97,12 @@ export interface ProjectRecord {
   role: string;
   contribution: string[];
   technologies: string[];
+  /**
+   * Optional grouped presentation of the tech stack (frontend / backend /
+   * database / infrastructure). `technologies` remains the flat union used
+   * for cards and directory filters.
+   */
+  techGroups?: TechnologyGroup[];
   context: string;
   objectives: string[];
   solution: string;

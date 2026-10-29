@@ -140,11 +140,28 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">
               Technologies used
             </h3>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <TechnologyBadge key={tech} label={tech} />
-              ))}
-            </div>
+            {project.techGroups ? (
+              <div className="mt-4 flex flex-col gap-4">
+                {project.techGroups.map((group) => (
+                  <div key={group.group}>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      {group.group}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {group.items.map((tech) => (
+                        <TechnologyBadge key={tech} label={tech} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <TechnologyBadge key={tech} label={tech} />
+                ))}
+              </div>
+            )}
           </aside>
         </div>
       </Section>

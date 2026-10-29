@@ -26,7 +26,7 @@ export const coreCapabilities: Capability[] = [
   {
     title: "Backend & API Integration",
     description:
-      "REST API integration, authentication and access control, external service integrations (e.g. Amazon Selling Partner API) and backend feature implementation.",
+      "REST API integration, authentication and access control, external service integrations (e.g. marketplace and email APIs) and backend feature implementation.",
     icon: "Database",
   },
   {
