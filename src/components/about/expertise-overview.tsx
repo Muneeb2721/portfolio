@@ -13,7 +13,7 @@ function toIconKey(name: string): string {
 }
 
 /**
- * Two-column expertise overview: core capabilities with teal icon accents on
+ * Two-column expertise overview: core capabilities with Electric Blue icon accents on
  * the left, the full grouped technology toolkit on the right.
  */
 export function ExpertiseOverview() {

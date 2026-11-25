@@ -10,12 +10,12 @@ const actionButtonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-teal-600 dark:hover:bg-teal-500",
+          "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover",
         secondary:
           "border border-border/70 bg-secondary text-secondary-foreground hover:bg-secondary/70",
         outline:
           "border border-input bg-transparent hover:border-primary/60 hover:bg-accent/50 hover:text-accent-foreground",
-        text: "gap-1.5 px-0 text-primary hover:gap-3 hover:text-teal-700 dark:hover:text-teal-300",
+        text: "gap-1.5 px-0 text-primary hover:gap-3 hover:text-accent-foreground",
       },
       size: {
         sm: "h-9 px-4 text-sm",

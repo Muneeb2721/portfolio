@@ -10,7 +10,7 @@ export function SampleBadge({ className }: { className?: string }) {
     <span
       title="Sample content — replace with real details before publishing"
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400",
+        "inline-flex items-center gap-1 rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-warning",
         className
       )}
     >

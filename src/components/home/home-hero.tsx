@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 import { technologyGroups } from "@/data/expertise";
 
 /**
- * Image-led hero with a Midnight Navy overlay for guaranteed contrast.
+ * Image-led hero with a Deep Space overlay for guaranteed contrast.
  * Presents the professional identity and the two primary CTAs.
  *
  * Entrance: a restrained load sequence (fade + slight upward move) driven
@@ -34,16 +34,16 @@ export function HomeHero() {
       <Container className="relative flex min-h-[72vh] flex-col justify-center py-20 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           {siteConfig.availability ? (
-            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-sm font-medium text-teal-300 backdrop-blur [--reveal-delay:0ms]">
+            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-sm font-medium text-sky-300 backdrop-blur [--reveal-delay:0ms]">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full bg-teal-400"
+                className="size-2 rounded-full bg-sky-400"
               />
               {siteConfig.availability}
             </p>
           ) : null}
 
-          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-teal-400 [--reveal-delay:80ms]">
+          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-sky-400 [--reveal-delay:80ms]">
             {siteConfig.name} · {siteConfig.role}
           </p>
 
@@ -70,7 +70,7 @@ export function HomeHero() {
             <ActionButton
               href="/contact"
               size="lg"
-              className="w-full border-slate-600 bg-transparent text-slate-100 hover:border-teal-500/60 hover:bg-white/5 hover:text-white sm:w-auto"
+              className="w-full border-slate-600 bg-transparent text-slate-100 hover:border-sky-500/60 hover:bg-white/5 hover:text-white sm:w-auto"
             >
               Let&apos;s Discuss a Project
             </ActionButton>
@@ -82,7 +82,7 @@ export function HomeHero() {
             </span>
             {coreTech.map((tech) => (
               <span key={tech} className="flex items-center gap-5">
-                <span aria-hidden="true" className="size-1 rounded-full bg-teal-500/70" />
+                <span aria-hidden="true" className="size-1 rounded-full bg-sky-500/70" />
                 {tech}
               </span>
             ))}

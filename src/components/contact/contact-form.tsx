@@ -158,8 +158,8 @@ export function ContactForm() {
         role="status"
         className="flex flex-col items-center justify-center gap-4 py-12 text-center"
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-primary/10">
-          <CheckCircle2 aria-hidden="true" className="size-8 text-teal-600 dark:text-teal-400" />
+        <span className="flex size-14 items-center justify-center rounded-full bg-success/10">
+          <CheckCircle2 aria-hidden="true" className="size-8 text-success" />
         </span>
         <h3 className="font-display text-2xl font-bold tracking-tight">Message received!</h3>
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground">

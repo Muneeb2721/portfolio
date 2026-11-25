@@ -40,7 +40,7 @@ export function ExperiencePreview() {
                 {experienceKindLabels[entry.kind]}
               </span>
               {entry.current ? (
-                <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
+                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                   Current
                 </span>
               ) : null}

@@ -47,7 +47,7 @@ export default function Error({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-teal-600 dark:hover:bg-teal-500"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
               Try again

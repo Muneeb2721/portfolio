@@ -60,7 +60,7 @@ export function ProcessStep({
           {getIconElement(stage.icon, { className: "size-4.5" })}
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-foreground">
             Stage {stage.number}
           </p>
           <h3 className="font-display text-lg font-semibold tracking-tight">

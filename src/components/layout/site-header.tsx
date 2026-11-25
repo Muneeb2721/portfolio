@@ -122,7 +122,7 @@ export function SiteHeader() {
                                 className={cn(
                                   "flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors",
                                   active
-                                    ? "bg-accent text-accent-foreground"
+                                    ? "bg-primary/10 text-primary"
                                     : "text-foreground/80 hover:bg-muted hover:text-foreground"
                                 )}
                               >

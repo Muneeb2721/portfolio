@@ -30,7 +30,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-accent-foreground">
           {eyebrow}
         </p>
       ) : null}

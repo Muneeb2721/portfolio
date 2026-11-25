@@ -34,15 +34,19 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Static brand tokens (Midnight Navy & Electric Teal) */
-  --color-navy: #0b1220;
-  --color-navy-surface: #111c2e;
-  --color-navy-border: #1f2c44;
-  --color-brand-teal: #14b8a6;
+  /* Static Deep Space surfaces for theme-independent dark panels
+     (home hero, CTA band, screenshot badges). Value of --color-navy
+     equals the dark-theme background token. */
+  --color-navy: #080d1a;
+  --color-navy-surface: #111a2e;
+  --color-navy-border: #27364d;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -50,78 +54,96 @@
 }
 
 /* ---------------------------------- */
-/* Light theme — Light Background #F8FAFC */
+/* Light theme — Bright Minimal (spec: Light Theme tokens)          */
+/* background #F8FAFC · primary #2563EB · accent #0284C7            */
+/* --accent holds the spec's accent-muted (subtle accent surface);  */
+/* --accent-foreground holds the spec's accent (Sky Blue).          */
+/* --input keeps a border-duty value: shadcn consumes it as the     */
+/* form-control border (and dark bg at /30), so the spec's white    */
+/* input background is achieved via bg-transparent on white cards.  */
 /* ---------------------------------- */
 :root {
   --radius: 0.75rem;
   --background: #f8fafc;
-  --foreground: #172033;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #172033;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #172033;
-  --primary: #14b8a6;
-  --primary-foreground: #0b1220;
-  --secondary: #e8edf4;
-  --secondary-foreground: #172033;
-  --muted: #edf1f7;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1d4ed8;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+  --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #d9f5f0;
-  --accent-foreground: #0f766e;
+  --accent: #e0f2fe;
+  --accent-foreground: #0284c7;
+  --success: #15803d;
+  --warning: #b45309;
   --destructive: #dc2626;
   --border: #e2e8f0;
   --input: #cbd5e1;
-  --ring: #14b8a6;
-  --chart-1: #14b8a6;
-  --chart-2: #0f766e;
-  --chart-3: #64748b;
-  --chart-4: #172033;
-  --chart-5: #5eead4;
+  --ring: #3b82f6;
+  --chart-1: #2563eb;
+  --chart-2: #38bdf8;
+  --chart-3: #60a5fa;
+  --chart-4: #1d4ed8;
+  --chart-5: #64748b;
   --sidebar: #ffffff;
-  --sidebar-foreground: #172033;
-  --sidebar-primary: #14b8a6;
-  --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: #edf1f7;
-  --sidebar-accent-foreground: #172033;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
   --sidebar-border: #e2e8f0;
-  --sidebar-ring: #14b8a6;
+  --sidebar-ring: #3b82f6;
 }
 
 /* ---------------------------------- */
-/* Dark theme — Midnight Navy #0B1220 */
+/* Dark theme — Deep Space (spec: Dark Theme tokens)                */
+/* background #080D1A · surface #111A2E · primary #2563EB           */
+/* accent #38BDF8 · ring #60A5FA                                    */
+/* --accent holds the spec's accent-muted (#12334A subtle surface); */
+/* --accent-foreground holds the spec's accent (#38BDF8 Sky Blue).  */
+/* --input: border-duty value; the spec's #172238 sits too close to */
+/* the card surface to survive shadcn's border-input usage.         */
 /* ---------------------------------- */
 .dark {
-  --background: #0b1220;
-  --foreground: #f1f5f9;
-  --card: #111c2e;
-  --card-foreground: #f1f5f9;
-  --popover: #111c2e;
-  --popover-foreground: #f1f5f9;
-  --primary: #14b8a6;
-  --primary-foreground: #0b1220;
-  --secondary: #17253c;
-  --secondary-foreground: #f1f5f9;
-  --muted: #17253c;
-  --muted-foreground: #a7b2c4;
-  --accent: #113b37;
-  --accent-foreground: #5eead4;
+  --background: #080d1a;
+  --foreground: #f8fafc;
+  --card: #111a2e;
+  --card-foreground: #f8fafc;
+  --popover: #1d2a42;
+  --popover-foreground: #f8fafc;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1d4ed8;
+  --secondary: #172238;
+  --secondary-foreground: #cbd5e1;
+  --muted: #1b2639;
+  --muted-foreground: #a7b4c8;
+  --accent: #12334a;
+  --accent-foreground: #38bdf8;
+  --success: #22c55e;
+  --warning: #fbbf24;
   --destructive: #f87171;
-  --border: #1f2c44;
-  --input: #24344f;
-  --ring: #14b8a6;
-  --chart-1: #14b8a6;
-  --chart-2: #5eead4;
-  --chart-3: #a7b2c4;
-  --chart-4: #f1f5f9;
-  --chart-5: #0f766e;
-  --sidebar: #111c2e;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #14b8a6;
-  --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: #17253c;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: #1f2c44;
-  --sidebar-ring: #14b8a6;
+  --border: #27364d;
+  --input: #2b3b54;
+  --ring: #60a5fa;
+  --chart-1: #2563eb;
+  --chart-2: #38bdf8;
+  --chart-3: #60a5fa;
+  --chart-4: #a7b4c8;
+  --chart-5: #1d4ed8;
+  --sidebar: #111a2e;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #172238;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #27364d;
+  --sidebar-ring: #60a5fa;
 }
 
 @layer base {

@@ -286,7 +286,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
                 className="grid gap-4 rounded-xl border bg-card p-6 shadow-sm md:grid-cols-2"
               >
                 <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-warning">
                     <AlertTriangle aria-hidden="true" className="size-3.5" />
                     Challenge
                   </p>
@@ -295,7 +295,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
                   </p>
                 </div>
                 <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
                     <Check aria-hidden="true" className="size-3.5" />
                     Resolution
                   </p>

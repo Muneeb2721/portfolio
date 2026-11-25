@@ -67,7 +67,7 @@ export function ProjectsDirectory({
             <button
               type="button"
               onClick={() => setFilters({ category: "all", technology: "all" })}
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-teal-600 dark:hover:bg-teal-500"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
             >
               Show all projects
             </button>

@@ -11,12 +11,12 @@ export interface Crumb {
 
 /**
  * Per-page banner identity. "neutral" keeps the plain translucent card
- * surface. The named accents give each landing page its own restrained
- * colour wash in light theme plus a matching glow and (for some) a faint
- * CSS-only texture, so every page reads distinctly while the rest of the
- * site stays on the single Midnight Navy / Electric Teal system. In dark
- * theme all banners share the navy card surface and are differentiated by
- * their glow hue and texture alone.
+ * surface. The named accents share the single Deep Space + Electric Blue
+ * identity: each gets the same sky-tinted light wash and blue glows, and
+ * is differentiated by its faint CSS-only texture (dot grid, diagonal
+ * hatch, vertical columns or none) so pages stay distinguishable without
+ * leaving the brand palette. In dark theme all banners share the Deep
+ * Space card surface and are differentiated by their glow and texture.
  */
 export type BannerAccent =
   | "neutral"
@@ -45,59 +45,59 @@ const ACCENTS: Record<BannerAccent, AccentTheme> = {
   neutral: {
     section: "bg-card/60",
     hairline: "via-primary/50",
-    eyebrow: "text-teal-700 dark:text-teal-400",
+    eyebrow: "text-accent-foreground",
     glowTop: "bg-primary/10",
   },
-  /* About — the original cool-teal brand wash. */
+  /* About — sky-tinted wash with the plain blue glows. */
   teal: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#EAF7F6_100%)] dark:bg-none dark:bg-card/60",
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
     hairline: "via-primary/50",
-    eyebrow: "text-teal-700 dark:text-teal-400",
+    eyebrow: "text-accent-foreground",
     glowTop: "bg-primary/10",
-    glowBottom: "bg-primary/10",
+    glowBottom: "bg-sky-400/10",
   },
-  /* Projects — warm sand wash, amber glow, fading dot grid. */
+  /* Projects — sky wash, blue glows, fading dot grid. */
   amber: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#FAF1E0_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-amber-500/60",
-    eyebrow: "text-amber-700 dark:text-amber-400",
-    glowTop: "bg-amber-400/20 dark:bg-amber-400/10",
-    glowBottom: "bg-teal-500/10",
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-primary/60",
+    eyebrow: "text-accent-foreground",
+    glowTop: "bg-sky-400/20 dark:bg-sky-400/10",
+    glowBottom: "bg-primary/10",
     pattern:
-      "bg-[radial-gradient(rgba(180,124,22,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(251,191,36,0.09)_1px,transparent_1px)]",
+      "bg-[radial-gradient(rgba(37,99,235,0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(56,189,248,0.08)_1px,transparent_1px)]",
   },
-  /* Services — soft green wash, emerald glow, fine diagonal hatch. */
+  /* Services — sky wash, diagonal hatch texture. */
   emerald: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E7F5EC_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-emerald-500/60",
-    eyebrow: "text-emerald-700 dark:text-emerald-400",
-    glowTop: "bg-emerald-400/15 dark:bg-emerald-400/10",
-    glowBottom: "bg-teal-500/10",
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-sky-500/60",
+    eyebrow: "text-accent-foreground",
+    glowTop: "bg-sky-400/15 dark:bg-sky-400/10",
+    glowBottom: "bg-primary/10",
     pattern:
-      "bg-[linear-gradient(135deg,rgba(4,108,78,0.07)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(52,211,153,0.06)_1px,transparent_1px)]",
+      "bg-[linear-gradient(135deg,rgba(29,78,216,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.06)_1px,transparent_1px)]",
   },
-  /* Process — cool lilac wash, violet glow, vertical stage columns. */
+  /* Process — sky wash, vertical stage columns texture. */
   violet: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#EFEDFB_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-violet-500/60",
-    eyebrow: "text-violet-700 dark:text-violet-400",
-    glowTop: "bg-violet-400/15 dark:bg-violet-400/10",
-    glowBottom: "bg-violet-400/10",
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-primary/60",
+    eyebrow: "text-accent-foreground",
+    glowTop: "bg-primary/10",
+    glowBottom: "bg-sky-400/10",
     pattern:
-      "bg-[linear-gradient(90deg,rgba(91,33,182,0.07)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(167,139,250,0.06)_1px,transparent_1px)]",
+      "bg-[linear-gradient(90deg,rgba(37,99,235,0.06)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(56,189,248,0.06)_1px,transparent_1px)]",
   },
-  /* Contact — warm blush wash, rose glows, no texture (calm form page). */
+  /* Contact — sky wash, calm glows, no texture (form page). */
   rose: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#FBECF0_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-rose-500/60",
-    eyebrow: "text-rose-700 dark:text-rose-400",
-    glowTop: "bg-rose-400/15 dark:bg-rose-400/10",
-    glowBottom: "bg-rose-300/15",
+      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+    hairline: "via-sky-500/60",
+    eyebrow: "text-accent-foreground",
+    glowTop: "bg-sky-400/15 dark:bg-sky-400/10",
+    glowBottom: "bg-primary/10",
   },
 };
 

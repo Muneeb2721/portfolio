@@ -11,7 +11,7 @@ export interface CTASectionProps {
 }
 
 /**
- * Full-width call-to-action band on the brand navy background, consistent
+ * Full-width call-to-action band on the Deep Space background, consistent
  * across every page. Explicit colors keep it readable in both themes.
  */
 export function CTASection({
@@ -29,19 +29,19 @@ export function CTASection({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-500/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-500/70 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 -top-40 size-[28rem] rounded-full bg-teal-500/10 blur-3xl"
+        className="pointer-events-none absolute -left-32 -top-40 size-[28rem] rounded-full bg-primary/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-48 -right-24 size-[26rem] rounded-full bg-teal-500/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-48 -right-24 size-[26rem] rounded-full bg-sky-500/10 blur-3xl"
       />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-teal-400">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-sky-400">
             {eyebrow}
           </p>
           <h2 id="cta-heading" className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
@@ -60,7 +60,7 @@ export function CTASection({
               <ActionButton
                 href={secondary.href}
                 size="lg"
-                className="w-full border-slate-600 bg-transparent text-slate-100 hover:border-teal-500/60 hover:bg-white/5 hover:text-white sm:w-auto"
+                className="w-full border-slate-600 bg-transparent text-slate-100 hover:border-sky-500/60 hover:bg-white/5 hover:text-white sm:w-auto"
               >
                 {secondary.label}
               </ActionButton>
