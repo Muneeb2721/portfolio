@@ -11,12 +11,12 @@ export interface Crumb {
 
 /**
  * Per-page banner identity. "neutral" keeps the plain translucent card
- * surface. The named accents share the single Deep Space + Electric Blue
- * identity: each gets the same sky-tinted light wash and blue glows, and
+ * surface. The named accents share the single Deep Teal + Warm Gold
+ * identity: each gets the same teal-tinted light wash and gold glows, and
  * is differentiated by its faint CSS-only texture (dot grid, diagonal
  * hatch, vertical columns or none) so pages stay distinguishable without
- * leaving the brand palette. In dark theme all banners share the Deep
- * Space card surface and are differentiated by their glow and texture.
+ * leaving the brand palette. In dark theme all banners share the deep
+ * card surface and are differentiated by their glow and texture.
  */
 export type BannerAccent =
   | "neutral"
@@ -48,55 +48,55 @@ const ACCENTS: Record<BannerAccent, AccentTheme> = {
     eyebrow: "text-accent-foreground",
     glowTop: "bg-primary/10",
   },
-  /* About — sky-tinted wash with the plain blue glows. */
+  /* About — teal-tinted wash with the plain brand glows. */
   teal: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
     hairline: "via-primary/50",
     eyebrow: "text-accent-foreground",
     glowTop: "bg-primary/10",
-    glowBottom: "bg-sky-400/10",
+    glowBottom: "bg-secondary/10",
   },
-  /* Projects — sky wash, blue glows, fading dot grid. */
+  /* Projects — teal wash, gold glows, fading dot grid. */
   amber: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
     hairline: "via-primary/60",
     eyebrow: "text-accent-foreground",
-    glowTop: "bg-sky-400/20 dark:bg-sky-400/10",
+    glowTop: "bg-secondary/20 dark:bg-secondary/10",
     glowBottom: "bg-primary/10",
     pattern:
-      "bg-[radial-gradient(rgba(37,99,235,0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(56,189,248,0.08)_1px,transparent_1px)]",
+      "bg-[radial-gradient(rgba(15,118,110,0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(92,207,192,0.08)_1px,transparent_1px)]",
   },
-  /* Services — sky wash, diagonal hatch texture. */
+  /* Services — teal wash, diagonal hatch texture. */
   emerald: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-sky-500/60",
+      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
+    hairline: "via-secondary/60",
     eyebrow: "text-accent-foreground",
-    glowTop: "bg-sky-400/15 dark:bg-sky-400/10",
+    glowTop: "bg-secondary/15 dark:bg-secondary/10",
     glowBottom: "bg-primary/10",
     pattern:
-      "bg-[linear-gradient(135deg,rgba(29,78,216,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(56,189,248,0.06)_1px,transparent_1px)]",
+      "bg-[linear-gradient(135deg,rgba(15,118,110,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(92,207,192,0.06)_1px,transparent_1px)]",
   },
-  /* Process — sky wash, vertical stage columns texture. */
+  /* Process — teal wash, vertical stage columns texture. */
   violet: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
+      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
     hairline: "via-primary/60",
     eyebrow: "text-accent-foreground",
     glowTop: "bg-primary/10",
-    glowBottom: "bg-sky-400/10",
+    glowBottom: "bg-secondary/10",
     pattern:
-      "bg-[linear-gradient(90deg,rgba(37,99,235,0.06)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(56,189,248,0.06)_1px,transparent_1px)]",
+      "bg-[linear-gradient(90deg,rgba(15,118,110,0.06)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(92,207,192,0.06)_1px,transparent_1px)]",
   },
-  /* Contact — sky wash, calm glows, no texture (form page). */
+  /* Contact — teal wash, calm glows, no texture (form page). */
   rose: {
     section:
-      "bg-[linear-gradient(180deg,#F8FAFC_0%,#E0F2FE_100%)] dark:bg-none dark:bg-card/60",
-    hairline: "via-sky-500/60",
+      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
+    hairline: "via-secondary/60",
     eyebrow: "text-accent-foreground",
-    glowTop: "bg-sky-400/15 dark:bg-sky-400/10",
+    glowTop: "bg-secondary/15 dark:bg-secondary/10",
     glowBottom: "bg-primary/10",
   },
 };
@@ -110,7 +110,7 @@ export interface BannerImage {
    * "background": full-bleed banner backdrop behind the copy — the artwork
    * covers the whole banner and is faded out towards the left/bottom with a
    * CSS mask so the headline stays readable. Supply `lightSrc` so each
-   * theme gets artwork tuned for its surface (dark navy art over the light
+   * theme gets artwork tuned for its surface (dark artwork over the light
    * wash would read as a grey smudge).
    */
   variant?: "panel" | "background";

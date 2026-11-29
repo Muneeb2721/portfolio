@@ -107,7 +107,7 @@ export function ContactInformation() {
           {siteConfig.availability ? (
             <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
               <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="relative inline-flex size-2.5 rounded-full bg-sky-500" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
               </span>
               {siteConfig.availability}
             </p>

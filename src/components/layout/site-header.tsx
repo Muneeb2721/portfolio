@@ -31,7 +31,7 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       aria-label={`${siteConfig.name} — home`}
       className="flex items-center gap-3 rounded-md"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-navy font-display text-sm font-bold tracking-tight text-white dark:bg-primary dark:text-primary-foreground">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white dark:bg-primary dark:text-primary-foreground">
         {siteConfig.initials}
       </span>
       <span className="flex flex-col leading-tight">

@@ -12,7 +12,7 @@ const actionButtonVariants = cva(
         primary:
           "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover",
         secondary:
-          "border border-border/70 bg-secondary text-secondary-foreground hover:bg-secondary/70",
+          "border border-border/70 bg-secondary text-secondary-foreground hover:bg-secondary-hover",
         outline:
           "border border-input bg-transparent hover:border-primary/60 hover:bg-accent/50 hover:text-accent-foreground",
         text: "gap-1.5 px-0 text-primary hover:gap-3 hover:text-accent-foreground",

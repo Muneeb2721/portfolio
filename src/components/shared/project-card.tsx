@@ -43,10 +43,10 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
         ) : null}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-deep/50 via-transparent to-transparent"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <span className="rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-100 backdrop-blur dark:bg-navy/90">
+          <span className="rounded-full bg-deep/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-deep-foreground backdrop-blur dark:bg-deep/90">
             {projectKindLabels[project.kind]}
           </span>
           {project.isSample ? <SampleBadge /> : null}

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 
-type SectionBackground = "default" | "muted" | "card" | "navy";
+type SectionBackground = "default" | "muted" | "card" | "deep";
 type SectionSpacing = "sm" | "md" | "lg";
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
@@ -17,7 +17,7 @@ const backgroundClasses: Record<SectionBackground, string> = {
   default: "",
   muted: "bg-muted/45",
   card: "bg-card border-y",
-  navy: "bg-navy text-slate-100",
+  deep: "bg-deep text-deep-foreground",
 };
 
 /**

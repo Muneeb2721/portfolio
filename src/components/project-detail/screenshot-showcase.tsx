@@ -25,7 +25,7 @@ import type { ProjectImage } from "@/data/types";
 /* ------------------------------------------------------------------ */
 
 const ENLARGE_PILL_CLASS =
-  "pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-navy/80 px-2.5 py-1 text-[11px] font-semibold text-slate-100 opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100";
+  "pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-deep/80 px-2.5 py-1 text-[11px] font-semibold text-deep-foreground opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100";
 
 function objectPositionStyle(image: ProjectImage) {
   return image.objectPosition
