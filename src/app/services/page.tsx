@@ -28,7 +28,6 @@ export default function ServicesPage() {
         accent="emerald"
         image={{
           src: "/images/banners/banner-services.png",
-          lightSrc: "/images/banners/banner-services-light.png",
           variant: "background",
         }}
         eyebrow="Services"

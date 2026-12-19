@@ -59,19 +59,21 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         <div
           className="hero-enter flex flex-wrap items-center gap-2 text-sm [--reveal-delay:320ms]"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-muted-foreground">
-            <Calendar aria-hidden="true" className="size-3.5 text-primary" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-border/80 bg-white/5 px-3 py-1.5 text-petrol-muted">
+            <Calendar aria-hidden="true" className="size-3.5 text-petrol-accent" />
             {project.period}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-muted-foreground">
-            <Layers aria-hidden="true" className="size-3.5 text-primary" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-border/80 bg-white/5 px-3 py-1.5 text-petrol-muted">
+            <Layers aria-hidden="true" className="size-3.5 text-petrol-accent" />
             {project.projectType}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 font-medium text-foreground">
-            <ShieldCheck aria-hidden="true" className="size-3.5 text-primary" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-border/80 bg-white/5 px-3 py-1.5 font-medium text-petrol-foreground">
+            <ShieldCheck aria-hidden="true" className="size-3.5 text-petrol-accent" />
             {project.status}
           </span>
-          {project.isSample ? <SampleBadge className="px-3 py-1.5" /> : null}
+          {project.isSample ? (
+            <SampleBadge onDark className="px-3 py-1.5" />
+          ) : null}
         </div>
       </PageBanner>
 

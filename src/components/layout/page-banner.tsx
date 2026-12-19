@@ -10,13 +10,13 @@ export interface Crumb {
 }
 
 /**
- * Per-page banner identity. "neutral" keeps the plain translucent card
- * surface. The named accents share the single Deep Teal + Warm Gold
- * identity: each gets the same teal-tinted light wash and gold glows, and
- * is differentiated by its faint CSS-only texture (dot grid, diagonal
- * hatch, vertical columns or none) so pages stay distinguishable without
- * leaving the brand palette. In dark theme all banners share the deep
- * card surface and are differentiated by their glow and texture.
+ * Shared hero for every internal page. All banners sit on the one
+ * always-dark petrol-blue dot-grid surface (the same background as the
+ * home hero, the footer and the CTA band), so pages share a single hero
+ * identity. Differentiation comes only from low-contrast per-page glow
+ * washes and the top hairline colour — teal vs gold — layered over the
+ * shared dot texture; copy uses the petrol tokens and therefore renders
+ * identically in both themes.
  */
 export type BannerAccent =
   | "neutral"
@@ -27,77 +27,48 @@ export type BannerAccent =
   | "rose";
 
 interface AccentTheme {
-  /** Section background (light gradient + dark surface). */
-  section: string;
   /** Colour stop of the top hairline. */
   hairline: string;
-  /** Eyebrow text colour (light/dark). */
-  eyebrow: string;
-  /** Top-right glow wash. */
+  /** Top-right glow wash (above the dot texture). */
   glowTop: string;
   /** Optional bottom-left glow wash. */
   glowBottom?: string;
-  /** Optional decorative texture layer (faint, masked, aria-hidden). */
-  pattern?: string;
 }
 
 const ACCENTS: Record<BannerAccent, AccentTheme> = {
   neutral: {
-    section: "bg-card/60",
-    hairline: "via-primary/50",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-primary/10",
+    hairline: "via-petrol-accent/50",
+    glowTop: "bg-petrol-accent/10",
   },
-  /* About — teal-tinted wash with the plain brand glows. */
+  /* About — brand teal glows. */
   teal: {
-    section:
-      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
-    hairline: "via-primary/50",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-primary/10",
-    glowBottom: "bg-secondary/10",
+    hairline: "via-petrol-accent/50",
+    glowTop: "bg-petrol-accent/10",
+    glowBottom: "bg-petrol-gold/10",
   },
-  /* Projects — teal wash, gold glows, fading dot grid. */
+  /* Projects — gold top glow, teal bottom. */
   amber: {
-    section:
-      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
-    hairline: "via-primary/60",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-secondary/20 dark:bg-secondary/10",
-    glowBottom: "bg-primary/10",
-    pattern:
-      "bg-[radial-gradient(rgba(15,118,110,0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(120%_100%_at_100%_0%,black_25%,transparent_70%)] dark:bg-[radial-gradient(rgba(92,207,192,0.08)_1px,transparent_1px)]",
+    hairline: "via-petrol-accent/60",
+    glowTop: "bg-petrol-gold/15",
+    glowBottom: "bg-petrol-accent/10",
   },
-  /* Services — teal wash, diagonal hatch texture. */
+  /* Services — gold hairline and glows. */
   emerald: {
-    section:
-      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
-    hairline: "via-secondary/60",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-secondary/15 dark:bg-secondary/10",
-    glowBottom: "bg-primary/10",
-    pattern:
-      "bg-[linear-gradient(135deg,rgba(15,118,110,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(120%_100%_at_0%_0%,black_25%,transparent_70%)] dark:bg-[linear-gradient(135deg,rgba(92,207,192,0.06)_1px,transparent_1px)]",
+    hairline: "via-petrol-gold/60",
+    glowTop: "bg-petrol-gold/15",
+    glowBottom: "bg-petrol-accent/10",
   },
-  /* Process — teal wash, vertical stage columns texture. */
+  /* Process — teal top glow, gold bottom. */
   violet: {
-    section:
-      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
-    hairline: "via-primary/60",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-primary/10",
-    glowBottom: "bg-secondary/10",
-    pattern:
-      "bg-[linear-gradient(90deg,rgba(15,118,110,0.06)_1px,transparent_1px)] [background-size:56px_100%] [mask-image:linear-gradient(180deg,black_10%,transparent_85%)] dark:bg-[linear-gradient(90deg,rgba(92,207,192,0.06)_1px,transparent_1px)]",
+    hairline: "via-petrol-accent/60",
+    glowTop: "bg-petrol-accent/10",
+    glowBottom: "bg-petrol-gold/10",
   },
-  /* Contact — teal wash, calm glows, no texture (form page). */
+  /* Contact — calm gold glows. */
   rose: {
-    section:
-      "bg-gradient-to-b from-background to-accent dark:bg-none dark:bg-card/60",
-    hairline: "via-secondary/60",
-    eyebrow: "text-accent-foreground",
-    glowTop: "bg-secondary/15 dark:bg-secondary/10",
-    glowBottom: "bg-primary/10",
+    hairline: "via-petrol-gold/60",
+    glowTop: "bg-petrol-gold/15",
+    glowBottom: "bg-petrol-accent/10",
   },
 };
 
@@ -109,13 +80,10 @@ export interface BannerImage {
    * "panel" (default): small framed artwork beside the copy from `lg` up.
    * "background": full-bleed banner backdrop behind the copy — the artwork
    * covers the whole banner and is faded out towards the left/bottom with a
-   * CSS mask so the headline stays readable. Supply `lightSrc` so each
-   * theme gets artwork tuned for its surface (dark artwork over the light
-   * wash would read as a grey smudge).
+   * CSS mask so the headline stays readable over the dot-grid surface.
+   * Supply dark-tuned artwork (the surface is always dark).
    */
   variant?: "panel" | "background";
-  /** Light-theme artwork for the "background" variant. */
-  lightSrc?: string;
 }
 
 export interface PageBannerProps {
@@ -167,32 +135,24 @@ export function PageBanner({
   return (
     <section
       className={cn(
-        "relative overflow-hidden border-b",
-        theme.section,
+        "surface-petrol-dots relative overflow-hidden border-b border-petrol-border text-petrol-foreground",
         className
       )}
       aria-labelledby="page-banner-title"
     >
       {/* Full-bleed backdrop artwork ("background" variant only): sits
           beneath every other decorative layer and fades out towards the
-          left/bottom so the copy zone stays clean in both themes. */}
+          left/bottom so the copy zone stays clean on the dot-grid
+          surface. */}
       {isBackground && image ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <Image
-            src={image.lightSrc ?? image.src}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-70 [mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)] dark:hidden"
-          />
           <Image
             src={image.src}
             alt=""
             fill
             priority
             sizes="100vw"
-            className="hidden object-cover opacity-60 [mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)] dark:block"
+            className="object-cover opacity-60 [mask-image:radial-gradient(130%_170%_at_100%_0%,black_25%,transparent_72%)]"
           />
         </div>
       ) : null}
@@ -205,12 +165,6 @@ export function PageBanner({
           theme.hairline
         )}
       />
-      {theme.pattern ? (
-        <div
-          aria-hidden="true"
-          className={cn("pointer-events-none absolute inset-0", theme.pattern)}
-        />
-      ) : null}
       <div
         aria-hidden="true"
         className={cn(
@@ -242,7 +196,7 @@ export function PageBanner({
                 aria-label="Breadcrumb"
                 className="hero-enter mb-6 [--reveal-delay:0ms]"
               >
-                <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                <ol className="flex flex-wrap items-center gap-1.5 text-sm text-petrol-muted">
                   {crumbs.map((crumb, index) => {
                     const isLast = index === crumbs.length - 1;
                     return (
@@ -253,14 +207,14 @@ export function PageBanner({
                         {isLast || !crumb.href ? (
                           <span
                             aria-current={isLast ? "page" : undefined}
-                            className="font-medium text-foreground"
+                            className="font-medium text-petrol-foreground"
                           >
                             {crumb.label}
                           </span>
                         ) : (
                           <Link
                             href={crumb.href}
-                            className="transition-colors hover:text-foreground"
+                            className="transition-colors hover:text-petrol-foreground"
                           >
                             {crumb.label}
                           </Link>
@@ -268,7 +222,7 @@ export function PageBanner({
                         {!isLast ? (
                           <ChevronRight
                             aria-hidden="true"
-                            className="size-3.5 text-muted-foreground/70"
+                            className="size-3.5 text-petrol-muted/60"
                           />
                         ) : null}
                       </li>
@@ -281,8 +235,7 @@ export function PageBanner({
             {eyebrow ? (
               <p
                 className={cn(
-                  "hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] [--reveal-delay:80ms]",
-                  theme.eyebrow
+                  "hero-enter mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-petrol-accent [--reveal-delay:80ms]"
                 )}
               >
                 {eyebrow}
@@ -290,12 +243,12 @@ export function PageBanner({
             ) : null}
             <h1
               id="page-banner-title"
-              className="hero-enter font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl [--reveal-delay:160ms]"
+              className="hero-enter font-display text-4xl font-bold tracking-tight text-balance text-petrol-foreground sm:text-5xl [--reveal-delay:160ms]"
             >
               {title}
             </h1>
             {description ? (
-              <p className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground [--reveal-delay:240ms]">
+              <p className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-petrol-muted [--reveal-delay:240ms]">
                 {description}
               </p>
             ) : null}
@@ -303,7 +256,7 @@ export function PageBanner({
           </div>
 
           {image && !isBackground ? (
-            <div className="hero-enter relative hidden w-72 shrink-0 overflow-hidden rounded-xl border shadow-lg lg:block xl:w-80 [--reveal-delay:320ms]">
+            <div className="hero-enter relative hidden w-72 shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-lg lg:block xl:w-80 [--reveal-delay:320ms]">
               <div className="relative aspect-[4/3]">
                 <Image
                   src={image.src}

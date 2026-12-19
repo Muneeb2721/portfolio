@@ -43,14 +43,29 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   /* Static Deep Teal surfaces for theme-independent dark panels
-     (home hero, CTA band, screenshot badges, logo marks). Values
-     mirror the dark-theme tokens: --color-deep equals the dark
-     --background, --color-deep-border the dark --border, and the
-     foreground/muted pair the dark text tokens. */
+     (screenshot badges, logo marks). Values mirror the dark-theme
+     tokens: --color-deep equals the dark --background, --color-deep-border
+     the dark --border, and the foreground/muted pair the dark text tokens. */
   --color-deep: #101817;
   --color-deep-foreground: #f4f7f5;
   --color-deep-muted: #a5b3ae;
   --color-deep-border: #34433e;
+  /* Static petrol-blue surfaces (sampled from the user's reference
+     artwork) for the always-dark dotted panels: home hero, every page
+     banner (PageBanner), the site footer and the CTA band. Base #002e47
+     and glow #0d4e6f come straight from the reference; the remaining
+     values are petrol-tuned equivalents of the deep quartet so text,
+     hairlines and accents stay readable on the dotted surface in BOTH
+     themes (gold/accent mirror the dark-theme secondary/accent values,
+     which pass contrast on the petrol base unlike their light-theme
+     counterparts). */
+  --color-petrol: #002e47;
+  --color-petrol-bright: #0d4e6f;
+  --color-petrol-foreground: #f4f7f5;
+  --color-petrol-muted: #a9c6d6;
+  --color-petrol-border: #1d4c68;
+  --color-petrol-gold: #d6a84b;
+  --color-petrol-accent: #5ccfc0;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -225,6 +240,37 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* --- Petrol dot-grid surface ------------------------------------------
+     The shared background of the home hero, every page banner (hero of
+     all pages), the site footer and the CTA band — recreated from the
+     user's reference artwork:
+       base #002e47 · dot grid ~29px with ~3px light-petrol dots
+       · glow brightening the top-right corner to #0d4e6f
+       · faint lift in the bottom-left corner.
+     Always dark and theme-independent (light/dark render identically);
+     pair with the --color-petrol-* text/border/accent tokens. Values are
+     inlined (not var()) because Tailwind only emits theme variables that
+     appear in utility classes, and this custom utility is plain CSS. */
+  .surface-petrol-dots {
+    background-color: #002e47;
+    background-image:
+      /* dot grid (on top, so dots stay visible over both glows) */
+      radial-gradient(rgba(125, 205, 255, 0.19) 1.3px, transparent 1.7px),
+      /* top-right glow — the reference's lit corner */
+      radial-gradient(
+        115% 160% at 100% 0%,
+        #0d4e6f 0%,
+        rgba(13, 78, 111, 0.5) 32%,
+        transparent 64%
+      ),
+      /* faint bottom-left lift */
+      radial-gradient(55% 65% at 0% 100%, rgba(9, 82, 122, 0.4) 0%, transparent 70%);
+    background-size:
+      29px 29px,
+      100% 100%,
+      100% 100%;
   }
 }
 

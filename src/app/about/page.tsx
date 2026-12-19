@@ -28,7 +28,6 @@ export default function AboutPage() {
         accent="teal"
         image={{
           src: "/images/banners/banner-about-journey.png",
-          lightSrc: "/images/banners/banner-about-light-journey.png",
           variant: "background",
         }}
       />

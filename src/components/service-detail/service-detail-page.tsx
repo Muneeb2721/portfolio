@@ -49,7 +49,11 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           <ActionButton href="/contact" withArrow className="group/cta">
             Enquire about this service
           </ActionButton>
-          <ActionButton href="/projects" variant="outline">
+          <ActionButton
+            href="/projects"
+            variant="outline"
+            className="border-petrol-border bg-transparent text-petrol-foreground hover:border-petrol-accent/60 hover:bg-white/5 hover:text-white"
+          >
             See related work
           </ActionButton>
         </div>

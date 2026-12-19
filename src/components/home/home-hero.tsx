@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ActionButton } from "@/components/layout/action-button";
@@ -6,7 +5,8 @@ import { siteConfig } from "@/data/site";
 import { technologyGroups } from "@/data/expertise";
 
 /**
- * Image-led hero with a deep teal-charcoal overlay for guaranteed contrast.
+ * Hero on the shared petrol-blue dot-grid surface (the same always-dark
+ * background as every page banner, the footer and the CTA band).
  * Presents the professional identity and the two primary CTAs.
  *
  * Entrance: a restrained load sequence (fade + slight upward move) driven
@@ -17,34 +17,20 @@ export function HomeHero() {
   const coreTech = technologyGroups[0].items.slice(0, 5);
 
   return (
-    <section className="relative overflow-hidden bg-deep text-deep-foreground">
-      {/* Background visual + contrast overlay */}
-      <div aria-hidden="true" className="absolute inset-0">
-        <Image
-          src="/images/hero-bg.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-deep/85 via-deep/70 to-deep" />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep/80 via-transparent to-deep/40" />
-      </div>
-
+    <section className="surface-petrol-dots relative overflow-hidden text-petrol-foreground">
       <Container className="relative flex min-h-[72vh] flex-col justify-center py-20 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           {siteConfig.availability ? (
-            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-secondary/40 bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary backdrop-blur [--reveal-delay:0ms]">
+            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-petrol-gold/40 bg-petrol-gold/10 px-4 py-1.5 text-sm font-medium text-petrol-gold backdrop-blur [--reveal-delay:0ms]">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full bg-secondary"
+                className="size-2 rounded-full bg-petrol-gold"
               />
               {siteConfig.availability}
             </p>
           ) : null}
 
-          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-secondary [--reveal-delay:80ms]">
+          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-petrol-gold [--reveal-delay:80ms]">
             {siteConfig.name} · {siteConfig.role}
           </p>
 
@@ -53,16 +39,16 @@ export function HomeHero() {
             bookings.
           </h1>
 
-          <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-deep-muted [--reveal-delay:240ms]">
+          <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-petrol-muted [--reveal-delay:240ms]">
             I&apos;m a solo web developer in Lahore, so you work directly with
             me — no agency, no middlemen. Your website is built, launched and
             looked after by the same person you talk to from day one.
           </p>
 
-          <p className="hero-enter mt-5 flex items-center gap-2.5 text-sm font-medium text-deep-foreground/90 [--reveal-delay:300ms]">
+          <p className="hero-enter mt-5 flex items-center gap-2.5 text-sm font-medium text-petrol-foreground/90 [--reveal-delay:300ms]">
             <BadgeCheck
               aria-hidden="true"
-              className="size-4.5 shrink-0 text-secondary"
+              className="size-4.5 shrink-0 text-petrol-gold"
             />
             Associate Web Developer building full-stack products used by US
             companies.
@@ -80,19 +66,19 @@ export function HomeHero() {
             <ActionButton
               href="/contact"
               size="lg"
-              className="w-full border-deep-border bg-transparent text-deep-foreground hover:border-secondary/60 hover:bg-white/5 hover:text-white sm:w-auto"
+              className="w-full border-petrol-border bg-transparent text-petrol-foreground hover:border-petrol-gold/60 hover:bg-white/5 hover:text-white sm:w-auto"
             >
               Let&apos;s Discuss a Project
             </ActionButton>
           </div>
 
-          <div className="hero-enter mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-deep-muted [--reveal-delay:440ms]">
-            <span className="font-medium uppercase tracking-wider text-deep-muted/70">
+          <div className="hero-enter mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-petrol-muted [--reveal-delay:440ms]">
+            <span className="font-medium uppercase tracking-wider text-petrol-muted/70">
               Core toolkit
             </span>
             {coreTech.map((tech) => (
               <span key={tech} className="flex items-center gap-5">
-                <span aria-hidden="true" className="size-1 rounded-full bg-secondary/70" />
+                <span aria-hidden="true" className="size-1 rounded-full bg-petrol-gold/70" />
                 {tech}
               </span>
             ))}

@@ -7,15 +7,18 @@ import { siteConfig } from "@/data/site";
 import { getAllServices } from "@/data/services";
 
 /**
- * Global site footer: short introduction, navigation links, configured
- * social links, contact CTA and copyright. Sits at the bottom via `mt-auto`.
+ * Global site footer on the shared petrol-blue dot-grid surface (the same
+ * always-dark background as the heroes and CTA band — recreated from the
+ * user's reference artwork). Short introduction, navigation links,
+ * configured social links, contact CTA and copyright. Sits at the bottom
+ * via `mt-auto`.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const services = getAllServices();
 
   return (
-    <footer className="mt-auto border-t bg-card/50 pb-[env(safe-area-inset-bottom)]">
+    <footer className="surface-petrol-dots mt-auto border-t border-petrol-border pb-[env(safe-area-inset-bottom)] text-petrol-foreground">
       <Container className="py-12 lg:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Introduction */}
@@ -25,28 +28,28 @@ export function SiteFooter() {
               aria-label={`${siteConfig.name} — home`}
               className="inline-flex items-center gap-3 rounded-md"
             >
-              <span className="flex size-9 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white dark:bg-primary dark:text-primary-foreground">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-white/10 font-display text-sm font-bold tracking-tight text-white">
                 {siteConfig.initials}
               </span>
               <span className="font-display font-semibold tracking-tight">
                 {siteConfig.name}
               </span>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-sm text-sm leading-relaxed text-petrol-muted">
               {siteConfig.tagline}
             </p>
             {siteConfig.availability ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent/60 px-3 py-1 text-xs font-medium text-accent-foreground">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+              <p className="inline-flex items-center gap-2 rounded-full border border-petrol-gold/40 bg-petrol-gold/10 px-3 py-1 text-xs font-medium text-petrol-gold">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-petrol-gold" />
                 {siteConfig.availability}
               </p>
             ) : null}
-            <SocialLinks socials={siteConfig.socials} className="flex items-center gap-1 pt-1" />
+            <SocialLinks socials={siteConfig.socials} onDark className="flex items-center gap-1 pt-1" />
           </div>
 
           {/* Pages */}
           <nav aria-label="Footer — pages">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-petrol-foreground">
               Pages
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -54,7 +57,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-sm text-petrol-muted transition-colors hover:text-petrol-foreground"
                   >
                     {link.label}
                   </Link>
@@ -65,7 +68,7 @@ export function SiteFooter() {
 
           {/* Services */}
           <nav aria-label="Footer — services">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-petrol-foreground">
               Services
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -73,7 +76,7 @@ export function SiteFooter() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-sm text-petrol-muted transition-colors hover:text-petrol-foreground"
                   >
                     {service.title}
                   </Link>
@@ -84,21 +87,21 @@ export function SiteFooter() {
 
           {/* Contact */}
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-petrol-foreground">
               Get in touch
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <ul className="mt-4 space-y-3 text-sm text-petrol-muted">
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-petrol-foreground"
                 >
-                  <Mail aria-hidden="true" className="size-4 text-primary" />
+                  <Mail aria-hidden="true" className="size-4 text-petrol-accent" />
                   {siteConfig.email}
                 </a>
               </li>
               <li className="inline-flex items-center gap-2">
-                <MapPin aria-hidden="true" className="size-4 text-primary" />
+                <MapPin aria-hidden="true" className="size-4 text-petrol-accent" />
                 {siteConfig.location}
               </li>
             </ul>
@@ -108,7 +111,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-petrol-border pt-6 text-xs text-petrol-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteConfig.name}. All rights reserved.
           </p>
