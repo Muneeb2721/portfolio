@@ -15,9 +15,9 @@ export interface CTASectionProps {
  * Call-to-action band on the shared petrol-blue dot-grid surface (the same
  * always-dark background as the heroes and footer). The band is FULL WIDTH
  * on both sides — it spans the entire viewport edge to edge with no rounded
- * card inset — and it sits flush against the site footer below (no gap):
- * the footer's top hairline is the only separation between the two, so the
- * bottom of every page reads as one continuous dark band. Static petrol
+ * card inset. A deliberate 20–40px strip of page background separates the
+ * band from the site footer below (mb-5 sm:mb-10), so the two dark surfaces
+ * read as distinct blocks instead of one continuous band. Static petrol
  * tokens keep it readable in both themes.
  */
 export function CTASection({
@@ -31,7 +31,7 @@ export function CTASection({
   return (
     <section
       className={cn(
-        "surface-petrol-dots relative overflow-hidden text-petrol-foreground",
+        "surface-petrol-dots relative mb-5 overflow-hidden text-petrol-foreground sm:mb-10",
         className
       )}
       aria-labelledby="cta-heading"

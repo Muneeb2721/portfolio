@@ -41,13 +41,13 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
     <Link
       href="/"
       aria-label={`${siteConfig.name} — home`}
-      className="flex items-center gap-3 rounded-md"
+      className="flex min-w-0 items-center gap-2.5 rounded-md sm:gap-3"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white dark:bg-primary dark:text-primary-foreground">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white sm:size-9 dark:bg-primary dark:text-primary-foreground">
         {siteConfig.initials}
       </span>
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="whitespace-nowrap font-display font-semibold tracking-tight">
+        <span className="truncate whitespace-nowrap font-display text-[15px] font-semibold tracking-tight sm:text-base">
           {siteConfig.name}
         </span>
         {!compact ? (
@@ -123,13 +123,13 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <header className="sticky top-0 z-50 w-full -mb-[80px] pointer-events-none sm:-mb-[88px]">
-        <Container className="relative py-3">
+        <Container className="relative px-2.5 py-3 sm:px-6 lg:px-8">
           {/* Floating pill navbar — fully rounded on both sides, no dotted
               background band behind it. The negative margin on <header>
               lets the page hero/banner (with its petrol dot texture) flow
               up behind the transparent header, so at the top of every page
               the dots surround the pill exactly like the reference navbar. */}
-          <div className="pointer-events-auto flex h-14 items-center justify-between gap-2 rounded-full border border-border bg-card pr-2 pl-5 text-foreground shadow-lg shadow-black/10 sm:h-16 sm:pr-3 sm:pl-6">
+          <div className="pointer-events-auto flex h-14 items-center justify-between gap-1.5 rounded-full border border-border bg-card pl-4 pr-1.5 text-foreground shadow-lg shadow-black/10 sm:h-16 sm:gap-2 sm:pl-6 sm:pr-3">
             <Wordmark />
 
             {/* Desktop: inline links; Projects & Services open dropdowns */}
@@ -221,7 +221,7 @@ export function SiteHeader() {
             </nav>
 
             {/* Right cluster */}
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <div className="hidden items-center gap-1.5 lg:flex">
                 <ThemeToggle className="rounded-full" />
                 <ActionButton
@@ -239,7 +239,7 @@ export function SiteHeader() {
               <ActionButton
                 href="/contact"
                 size="sm"
-                className="rounded-full px-3.5 sm:px-4"
+                className="rounded-full px-3 sm:px-4"
               >
                 Start a Project
               </ActionButton>
@@ -247,7 +247,7 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-10 rounded-full lg:hidden"
+                className="size-9 rounded-full sm:size-10 lg:hidden"
                 aria-expanded={open}
                 aria-controls="mobile-nav-panel"
                 aria-label={
