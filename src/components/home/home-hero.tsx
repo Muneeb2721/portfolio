@@ -18,7 +18,9 @@ export function HomeHero() {
 
   return (
     <section className="surface-petrol-dots relative overflow-hidden text-petrol-foreground">
-      <Container className="relative flex min-h-[72vh] flex-col justify-center py-20 sm:py-24 lg:py-28">
+      {/* Extra top padding clears the floating pill navbar, which overlaps
+          the hero via the header's negative bottom margin. */}
+      <Container className="relative flex min-h-[72vh] flex-col justify-center py-24 sm:py-28 lg:py-32">
         <div className="max-w-3xl">
           {siteConfig.availability ? (
             <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-petrol-gold/40 bg-petrol-gold/10 px-4 py-1.5 text-sm font-medium text-petrol-gold backdrop-blur [--reveal-delay:0ms]">

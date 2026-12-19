@@ -23,7 +23,7 @@ export default function Error({
 
   return (
     <PageLayout>
-      <div className="flex min-h-[60vh] items-center justify-center px-4 py-20">
+      <div className="flex min-h-[60vh] items-center justify-center px-4 pt-28 pb-20">
         <div className="mx-auto max-w-md text-center">
           <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
             <TriangleAlert aria-hidden="true" className="size-7" />

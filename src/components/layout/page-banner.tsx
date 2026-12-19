@@ -181,7 +181,9 @@ export function PageBanner({
           )}
         />
       ) : null}
-      <Container className="relative py-14 sm:py-20">
+      {/* Extra top padding clears the floating pill navbar, which overlaps
+          the banner via the header's negative bottom margin. */}
+      <Container className="relative pb-14 pt-24 sm:pb-20 sm:pt-28">
         <div
           className={cn(
             "flex flex-col gap-10",

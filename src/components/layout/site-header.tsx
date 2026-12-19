@@ -61,8 +61,12 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
 }
 
 /**
- * Global site header — a floating rounded navbar card inside a slim
- * always-dark petrol strip (matching the heroes, CTA card and footer).
+ * Global site header — a floating pill navbar with fully rounded ends,
+ * floating directly on the page with no background band of its own. At the
+ * top of every page the petrol dot-grid hero/banner shows around it (the
+ * dots belong to the page, not the navbar — matching the reference
+ * navbar); when scrolled, the clean pill simply travels over the content
+ * on its card surface and shadow.
  * Desktop (lg+): inline centred links; "Projects" and "Services" open
  * hover/focus dropdowns with their sub-pages. Below lg: the brand CTA
  * button and a hamburger that opens a dropdown panel with accordion
@@ -118,275 +122,277 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <header className="sticky top-0 z-50 w-full">
-        <div className="surface-petrol-dots text-petrol-foreground">
-          <Container className="relative py-3">
-            {/* Floating navbar card */}
-            <div className="flex h-14 items-center justify-between gap-2 rounded-2xl border border-border bg-card pr-2 pl-4 text-foreground shadow-lg shadow-black/10 sm:h-16 sm:pr-2.5 sm:pl-5">
-              <Wordmark />
+      <header className="sticky top-0 z-50 w-full -mb-[80px] pointer-events-none sm:-mb-[88px]">
+        <Container className="relative py-3">
+          {/* Floating pill navbar — fully rounded on both sides, no dotted
+              background band behind it. The negative margin on <header>
+              lets the page hero/banner (with its petrol dot texture) flow
+              up behind the transparent header, so at the top of every page
+              the dots surround the pill exactly like the reference navbar. */}
+          <div className="pointer-events-auto flex h-14 items-center justify-between gap-2 rounded-full border border-border bg-card pr-2 pl-5 text-foreground shadow-lg shadow-black/10 sm:h-16 sm:pr-3 sm:pl-6">
+            <Wordmark />
 
-              {/* Desktop: inline links; Projects & Services open dropdowns */}
-              <nav
-                aria-label="Main navigation"
-                className="hidden min-w-0 flex-1 items-center justify-center lg:flex"
-              >
-                <ul className="flex items-center gap-0.5">
-                  {siteConfig.navLinks.map((link) => {
-                    const active = isActive(pathname, link.href);
-                    const subItems = getSubItems(link.href);
+            {/* Desktop: inline links; Projects & Services open dropdowns */}
+            <nav
+              aria-label="Main navigation"
+              className="hidden min-w-0 flex-1 items-center justify-center lg:flex"
+            >
+              <ul className="flex items-center gap-0.5">
+                {siteConfig.navLinks.map((link) => {
+                  const active = isActive(pathname, link.href);
+                  const subItems = getSubItems(link.href);
 
-                    if (!subItems) {
-                      return (
-                        <li key={link.href}>
-                          <Link
-                            href={link.href}
-                            aria-current={active ? "page" : undefined}
-                            className={cn(
-                              "inline-flex items-center rounded-full px-3 py-2 text-sm font-medium transition-colors",
-                              active
-                                ? "bg-primary/10 text-primary"
-                                : "text-foreground/75 hover:bg-muted/70 hover:text-foreground"
-                            )}
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      );
-                    }
-
+                  if (!subItems) {
                     return (
-                      <li key={link.href} className="group relative">
+                      <li key={link.href}>
                         <Link
                           href={link.href}
-                          aria-haspopup="true"
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                            "inline-flex items-center rounded-full px-3 py-2 text-sm font-medium transition-colors",
                             active
                               ? "bg-primary/10 text-primary"
                               : "text-foreground/75 hover:bg-muted/70 hover:text-foreground"
                           )}
                         >
                           {link.label}
-                          <ChevronDown
-                            aria-hidden="true"
-                            className="size-3.5 text-muted-foreground transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
-                          />
                         </Link>
-                        {/* Hover/focus dropdown; the pt-2 wrapper bridges the
-                            gap so the pointer can travel to the panel. */}
-                        <div
-                          className={cn(
-                            "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-2 opacity-0",
-                            "transition-all duration-200 ease-out",
-                            "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
-                            "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
-                          )}
-                        >
-                          <div className="w-64 rounded-2xl border border-border bg-popover p-2 shadow-xl shadow-black/10">
-                            <p className="px-3 pb-1.5 pt-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                              {link.label}
-                            </p>
-                            <ul className="grid gap-0.5">
-                              {subItems.map((item, index) => (
-                                <li key={item.href}>
-                                  <Link
-                                    href={item.href}
-                                    tabIndex={0}
-                                    className={cn(
-                                      "flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors hover:bg-muted hover:text-foreground",
-                                      index === 0
-                                        ? "font-semibold text-foreground"
-                                        : "text-muted-foreground"
-                                    )}
-                                  >
-                                    {item.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
                       </li>
                     );
-                  })}
-                </ul>
-              </nav>
-
-              {/* Right cluster */}
-              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                <div className="hidden items-center gap-1.5 lg:flex">
-                  <ThemeToggle className="rounded-full" />
-                  <ActionButton
-                    href={whatsapp.href}
-                    external
-                    variant="outline"
-                    size="icon"
-                    aria-label="Chat with me on WhatsApp"
-                    className="rounded-full"
-                  >
-                    <MessageCircle aria-hidden="true" className="size-5" />
-                  </ActionButton>
-                </div>
-
-                <ActionButton
-                  href="/contact"
-                  size="sm"
-                  className="rounded-full px-3.5 sm:px-4"
-                >
-                  Start a Project
-                </ActionButton>
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-10 rounded-full lg:hidden"
-                  aria-expanded={open}
-                  aria-controls="mobile-nav-panel"
-                  aria-label={
-                    open ? "Close navigation menu" : "Open navigation menu"
                   }
-                  onClick={() => setOpen((value) => !value)}
+
+                  return (
+                    <li key={link.href} className="group relative">
+                      <Link
+                        href={link.href}
+                        aria-haspopup="true"
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                          active
+                            ? "bg-primary/10 text-primary"
+                            : "text-foreground/75 hover:bg-muted/70 hover:text-foreground"
+                        )}
+                      >
+                        {link.label}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="size-3.5 text-muted-foreground transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
+                        />
+                      </Link>
+                      {/* Hover/focus dropdown; the pt-2 wrapper bridges the
+                          gap so the pointer can travel to the panel. */}
+                      <div
+                        className={cn(
+                          "invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-2 opacity-0",
+                          "transition-all duration-200 ease-out",
+                          "group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100",
+                          "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+                        )}
+                      >
+                        <div className="w-64 rounded-2xl border border-border bg-popover p-2 shadow-xl shadow-black/10">
+                          <p className="px-3 pb-1.5 pt-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            {link.label}
+                          </p>
+                          <ul className="grid gap-0.5">
+                            {subItems.map((item, index) => (
+                              <li key={item.href}>
+                                <Link
+                                  href={item.href}
+                                  tabIndex={0}
+                                  className={cn(
+                                    "flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors hover:bg-muted hover:text-foreground",
+                                    index === 0
+                                      ? "font-semibold text-foreground"
+                                      : "text-muted-foreground"
+                                  )}
+                                >
+                                  {item.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Right cluster */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="hidden items-center gap-1.5 lg:flex">
+                <ThemeToggle className="rounded-full" />
+                <ActionButton
+                  href={whatsapp.href}
+                  external
+                  variant="outline"
+                  size="icon"
+                  aria-label="Chat with me on WhatsApp"
+                  className="rounded-full"
                 >
-                  {open ? (
-                    <X aria-hidden="true" className="size-5" />
-                  ) : (
-                    <Menu aria-hidden="true" className="size-5" />
-                  )}
-                </Button>
+                  <MessageCircle aria-hidden="true" className="size-5" />
+                </ActionButton>
               </div>
-            </div>
 
-            {/* Mobile dropdown panel — absolutely positioned so it overlays
-                the page instead of pushing content down. */}
-            {open ? (
-              <div
-                id="mobile-nav-panel"
-                className="mobile-menu-panel absolute inset-x-4 top-full z-50 lg:hidden"
+              <ActionButton
+                href="/contact"
+                size="sm"
+                className="rounded-full px-3.5 sm:px-4"
               >
-                <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-border bg-card text-foreground shadow-xl shadow-black/10">
-                  <nav aria-label="Mobile navigation" className="px-2 py-2">
-                    <ul>
-                      {siteConfig.navLinks.map((link, index) => {
-                        const active = isActive(pathname, link.href);
-                        const subItems = getSubItems(link.href);
-                        const isLast = index === siteConfig.navLinks.length - 1;
+                Start a Project
+              </ActionButton>
 
-                        if (!subItems) {
-                          return (
-                            <li key={link.href}>
-                              <Link
-                                href={link.href}
-                                onClick={() => setOpen(false)}
-                                aria-current={active ? "page" : undefined}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-10 rounded-full lg:hidden"
+                aria-expanded={open}
+                aria-controls="mobile-nav-panel"
+                aria-label={
+                  open ? "Close navigation menu" : "Open navigation menu"
+                }
+                onClick={() => setOpen((value) => !value)}
+              >
+                {open ? (
+                  <X aria-hidden="true" className="size-5" />
+                ) : (
+                  <Menu aria-hidden="true" className="size-5" />
+                )}
+              </Button>
+            </div>
+          </div>
+
+          {/* Mobile dropdown panel — absolutely positioned so it overlays
+              the page instead of pushing content down. */}
+          {open ? (
+            <div
+              id="mobile-nav-panel"
+              className="mobile-menu-panel pointer-events-auto absolute inset-x-4 top-full z-50 lg:hidden"
+            >
+              <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-3xl border border-border bg-card text-foreground shadow-xl shadow-black/10">
+                <nav aria-label="Mobile navigation" className="px-2 py-2">
+                  <ul>
+                    {siteConfig.navLinks.map((link, index) => {
+                      const active = isActive(pathname, link.href);
+                      const subItems = getSubItems(link.href);
+                      const isLast = index === siteConfig.navLinks.length - 1;
+
+                      if (!subItems) {
+                        return (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={() => setOpen(false)}
+                              aria-current={active ? "page" : undefined}
+                              className={cn(
+                                "flex items-center justify-between border-b border-border/60 px-3 py-3.5 text-base font-semibold transition-colors hover:bg-muted/60",
+                                isLast && "border-b-0",
+                                active
+                                  ? "bg-primary/10 text-primary"
+                                  : "text-foreground/85 hover:text-foreground"
+                              )}
+                            >
+                              {link.label}
+                              {active ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="size-1.5 rounded-full bg-primary"
+                                />
+                              ) : null}
+                            </Link>
+                          </li>
+                        );
+                      }
+
+                      return (
+                        <li key={link.href}>
+                          <Accordion type="single" collapsible>
+                            <AccordionItem
+                              value={link.href}
+                              className="border-b border-border/60"
+                            >
+                              <AccordionTrigger
                                 className={cn(
-                                  "flex items-center justify-between border-b border-border/60 px-3 py-3.5 text-base font-semibold transition-colors hover:bg-muted/60",
-                                  isLast && "border-b-0",
+                                  "items-center rounded-none px-3 py-3.5 text-base font-semibold hover:bg-muted/60 hover:no-underline [&>svg]:size-4.5 [&>svg]:translate-y-0",
                                   active
                                     ? "bg-primary/10 text-primary"
-                                    : "text-foreground/85 hover:text-foreground"
+                                    : "text-foreground/85"
                                 )}
                               >
                                 {link.label}
-                                {active ? (
-                                  <span
-                                    aria-hidden="true"
-                                    className="size-1.5 rounded-full bg-primary"
-                                  />
-                                ) : null}
-                              </Link>
-                            </li>
-                          );
-                        }
+                              </AccordionTrigger>
+                              <AccordionContent className="pb-3">
+                                <ul className="grid gap-0.5">
+                                  {subItems.map((item, itemIndex) => (
+                                    <li key={item.href}>
+                                      <Link
+                                        href={item.href}
+                                        onClick={() => setOpen(false)}
+                                        className={cn(
+                                          "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted hover:text-foreground",
+                                          itemIndex === 0
+                                            ? "font-semibold text-foreground"
+                                            : "text-muted-foreground"
+                                        )}
+                                      >
+                                        <span
+                                          aria-hidden="true"
+                                          className="size-1 shrink-0 rounded-full bg-primary/60"
+                                        />
+                                        {item.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
 
-                        return (
-                          <li key={link.href}>
-                            <Accordion type="single" collapsible>
-                              <AccordionItem
-                                value={link.href}
-                                className="border-b border-border/60"
-                              >
-                                <AccordionTrigger
-                                  className={cn(
-                                    "items-center rounded-none px-3 py-3.5 text-base font-semibold hover:bg-muted/60 hover:no-underline [&>svg]:size-4.5 [&>svg]:translate-y-0",
-                                    active
-                                      ? "bg-primary/10 text-primary"
-                                      : "text-foreground/85"
-                                  )}
-                                >
-                                  {link.label}
-                                </AccordionTrigger>
-                                <AccordionContent className="pb-3">
-                                  <ul className="grid gap-0.5">
-                                    {subItems.map((item, itemIndex) => (
-                                      <li key={item.href}>
-                                        <Link
-                                          href={item.href}
-                                          onClick={() => setOpen(false)}
-                                          className={cn(
-                                            "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted hover:text-foreground",
-                                            itemIndex === 0
-                                              ? "font-semibold text-foreground"
-                                              : "text-muted-foreground"
-                                          )}
-                                        >
-                                          <span
-                                            aria-hidden="true"
-                                            className="size-1 shrink-0 rounded-full bg-primary/60"
-                                          />
-                                          {item.label}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </AccordionContent>
-                              </AccordionItem>
-                            </Accordion>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </nav>
-
-                  <div className="border-t border-border px-4 py-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Appearance</span>
-                      <ThemeToggle className="rounded-full" />
-                    </div>
-                    {siteConfig.availability ? (
-                      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                        <span
-                          aria-hidden="true"
-                          className="size-1.5 rounded-full bg-primary"
-                        />
-                        {siteConfig.availability}
-                      </p>
-                    ) : null}
-                    <div className="mt-4 flex items-center justify-between gap-3">
-                      <SocialLinks
-                        socials={siteConfig.socials}
-                        className="flex items-center gap-1"
-                      />
-                      <ActionButton
-                        href={whatsapp.href}
-                        external
-                        variant="outline"
-                        size="sm"
-                        className="rounded-full"
-                      >
-                        <MessageCircle aria-hidden="true" className="size-4" />
-                        WhatsApp
-                      </ActionButton>
-                    </div>
-                    <p className="mt-3 text-xs text-muted-foreground">
-                      {siteConfig.responseTime}
-                    </p>
+                <div className="border-t border-border px-4 py-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">Appearance</span>
+                    <ThemeToggle className="rounded-full" />
                   </div>
+                  {siteConfig.availability ? (
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-primary"
+                      />
+                      {siteConfig.availability}
+                    </p>
+                  ) : null}
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <SocialLinks
+                      socials={siteConfig.socials}
+                      className="flex items-center gap-1"
+                    />
+                    <ActionButton
+                      href={whatsapp.href}
+                      external
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full"
+                    >
+                      <MessageCircle aria-hidden="true" className="size-4" />
+                      WhatsApp
+                    </ActionButton>
+                  </div>
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {siteConfig.responseTime}
+                  </p>
                 </div>
               </div>
-            ) : null}
-          </Container>
-        </div>
+            </div>
+          ) : null}
+        </Container>
       </header>
     </>
   );
