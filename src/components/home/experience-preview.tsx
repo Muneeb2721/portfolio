@@ -12,11 +12,11 @@ export function ExperiencePreview() {
     <Section background="muted" spacing="lg">
       <div
         data-reveal
-        className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8"
+        className="rounded-2xl border bg-card p-6 shadow-card sm:p-8"
       >
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-foreground">
               Background
             </p>
             <ul className="mt-4 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3">
@@ -27,7 +27,7 @@ export function ExperiencePreview() {
                 >
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-primary"
+                    className="shrink-0 text-brand-deep"
                   >
                     {entry.kind === "education" ? (
                       <GraduationCap className="size-4" />

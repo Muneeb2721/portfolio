@@ -34,9 +34,9 @@ export function StatsGrid({
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-xl border bg-card p-5 shadow-sm"
+          className="rounded-2xl border bg-card p-5 shadow-card"
         >
-          <dd className="font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          <dd className="font-display text-3xl font-bold tracking-tight text-brand-deep sm:text-4xl">
             {animate ? <CountUpValue value={stat.value} /> : stat.value}
           </dd>
           <dt className="mt-2 text-sm font-semibold text-foreground">{stat.label}</dt>

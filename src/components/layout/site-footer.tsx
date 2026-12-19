@@ -7,18 +7,18 @@ import { siteConfig } from "@/data/site";
 import { getAllServices } from "@/data/services";
 
 /**
- * Global site footer on the shared petrol-blue dot-grid surface (the same
- * always-dark background as the heroes and CTA band — recreated from the
- * user's reference artwork). Short introduction, navigation links,
- * configured social links, contact CTA and copyright. Sits at the bottom
- * via `mt-auto`.
+ * Global site footer on the shared always-dark band (#002E47 with the soft
+ * #39B4EF radial glow in the top right — the same background as the heroes
+ * and CTA band). White headings, rgba(255,255,255,0.75) body text. Short
+ * introduction, navigation links, configured social links, contact CTA
+ * and copyright. Sits at the bottom via `mt-auto`.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const services = getAllServices();
 
   return (
-    <footer className="surface-petrol-dots mt-auto border-t border-petrol-border pb-[env(safe-area-inset-bottom)] text-petrol-foreground">
+    <footer className="surface-dark-band mt-auto border-t border-petrol-border pb-[env(safe-area-inset-bottom)] text-petrol-foreground">
       <Container className="py-12 lg:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Introduction */}

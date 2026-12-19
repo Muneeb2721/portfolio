@@ -14,7 +14,7 @@ export default function NotFound() {
           <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
             <Compass aria-hidden="true" className="size-7" />
           </span>
-          <p className="mt-6 font-display text-6xl font-bold tracking-tight text-primary">
+          <p className="mt-6 font-display text-6xl font-bold tracking-tight text-brand-deep">
             404
           </p>
           <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight">
@@ -27,14 +27,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
               Back to home
             </Link>
             <Link
               href="/projects"
-              className="inline-flex h-11 items-center rounded-lg border px-6 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex h-11 items-center rounded-full btn-outline px-6 text-sm font-medium transition-colors"
             >
               Browse projects
             </Link>

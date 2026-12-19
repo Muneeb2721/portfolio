@@ -50,11 +50,11 @@ export function WhyWorkWithMe() {
         {reasons.map((reason) => (
           <div
             key={reason.title}
-            className="rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+            className="rounded-2xl border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
           >
             <span
               aria-hidden="true"
-              className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary"
+              className="flex size-11 items-center justify-center rounded-lg bg-tint text-accent-foreground"
             >
               <reason.icon className="size-5" />
             </span>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Briefcase, Mail, MapPin } from "lucide-react";
 import { Section } from "@/components/layout/section";
+import { GradientTitle } from "@/components/shared/gradient-title";
 import { siteConfig } from "@/data/site";
 
 /**
@@ -10,7 +11,7 @@ import { siteConfig } from "@/data/site";
 export function AboutIntroduction() {
   return (
     <Section spacing="lg">
-      <h2 className="sr-only">Introduction</h2>
+      <GradientTitle as="h2" text="Introduction" className="sr-only" />
 
       {/* Coordinated pair entrance: the workstation image appears slightly
           before the biography column. The pair sits above the fold on every
@@ -19,7 +20,7 @@ export function AboutIntroduction() {
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Workspace photo — fixed aspect ratio keeps layout stable even
             before the generated image lands in /public. */}
-        <div className="hero-enter relative aspect-[4/3] overflow-hidden rounded-xl border bg-muted [--reveal-delay:320ms]">
+        <div className="hero-enter relative aspect-[4/3] overflow-hidden rounded-2xl border bg-muted shadow-card [--reveal-delay:320ms]">
           <Image
             src="/images/about-workspace.png"
             alt="Developer workspace at night with code editor glowing teal"
@@ -62,7 +63,7 @@ export function AboutIntroduction() {
             </p>
           </div>
 
-          <div className="mt-8 rounded-xl border bg-muted/40 p-5">
+          <div className="mt-8 rounded-2xl border bg-card p-5 shadow-card">
             <h3 className="text-sm font-semibold text-foreground">
               Quick facts
             </h3>
@@ -70,7 +71,7 @@ export function AboutIntroduction() {
               <li className="flex items-center gap-2.5">
                 <Briefcase
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-primary"
+                  className="size-4 shrink-0 text-brand-deep"
                 />
                 <span className="font-medium text-foreground">
                   {siteConfig.role}
@@ -79,7 +80,7 @@ export function AboutIntroduction() {
               <li className="flex items-center gap-2.5">
                 <MapPin
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-primary"
+                  className="size-4 shrink-0 text-brand-deep"
                 />
                 <span className="text-foreground">{siteConfig.location}</span>
               </li>
@@ -89,7 +90,7 @@ export function AboutIntroduction() {
                     aria-hidden="true"
                     className="flex size-4 shrink-0 items-center justify-center"
                   >
-                    <span className="relative inline-flex size-2 rounded-full bg-primary" />
+                    <span className="relative inline-flex size-2 rounded-full bg-success" />
                   </span>
                   <span className="text-foreground">
                     {siteConfig.availability}
@@ -99,11 +100,11 @@ export function AboutIntroduction() {
               <li className="flex items-center gap-2.5">
                 <Mail
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-primary"
+                  className="size-4 shrink-0 text-brand-deep"
                 />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
                 >
                   {siteConfig.email}
                 </a>

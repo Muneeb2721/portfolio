@@ -58,7 +58,7 @@ export function ProfessionalStrengths() {
         {strengths.map((strength) => (
           <article
             key={strength.title}
-            className="flex flex-col rounded-xl border bg-card p-6 transition-colors duration-300 focus-within:border-primary/40"
+            className="flex flex-col rounded-2xl border bg-card p-6 shadow-card transition-colors duration-300 focus-within:border-brand-deep/40"
           >
             <h3 className="font-display text-lg font-semibold text-foreground">
               {strength.title}

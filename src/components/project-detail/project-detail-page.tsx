@@ -56,6 +56,8 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         ]}
         currentPageLabel={project.title}
       >
+        {/* Meta chips: rendered inside the PageBanner dark band, where the
+            petrol-* dark-band tokens are valid. */}
         <div
           className="hero-enter flex flex-wrap items-center gap-2 text-sm [--reveal-delay:320ms]"
         >
@@ -83,7 +85,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
         <ScreenshotHero images={project.images} note={project.screenshotNote} />
       ) : heroImage ? (
         <Section spacing="sm">
-          <figure className="hero-enter overflow-hidden rounded-xl border shadow-sm [--reveal-delay:320ms]">
+          <figure className="hero-enter overflow-hidden rounded-2xl border shadow-card [--reveal-delay:320ms]">
             <div className="relative aspect-[21/9] bg-muted">
               <Image
                 src={heroImage.src}
@@ -126,14 +128,14 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             </p>
           </div>
 
-          <aside className="h-fit rounded-xl border bg-card p-6 shadow-sm lg:sticky lg:top-24">
+          <aside className="h-fit rounded-2xl border bg-card p-6 shadow-card lg:sticky lg:top-24">
             <h3 className="font-display text-lg font-semibold tracking-tight">
               Objectives
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
               {project.objectives.map((objective) => (
                 <li key={objective} className="flex items-start gap-2.5 text-sm text-foreground/85">
-                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-deep" />
                   <span>{objective}</span>
                 </li>
               ))}
@@ -184,9 +186,9 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
           {project.features.map((feature) => (
             <div
               key={feature.title}
-              className="rounded-xl border bg-card p-5 shadow-sm"
+              className="rounded-2xl border bg-card p-5 shadow-card"
             >
-              <Lightbulb aria-hidden="true" className="size-5 text-primary" />
+              <Lightbulb aria-hidden="true" className="size-5 text-brand-deep" />
               <h3 className="mt-3 font-display text-base font-semibold tracking-tight">
                 {feature.title}
               </h3>
@@ -211,7 +213,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             />
             <div className="mt-6 rounded-xl border bg-card p-5 text-sm">
               <p className="flex items-start gap-2.5 font-medium">
-                <UserRound aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                <UserRound aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-deep" />
                 {project.role}
               </p>
               <p className="mt-3 text-muted-foreground">
@@ -224,7 +226,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             {project.contribution.map((item, index) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-xl border bg-card p-4 text-sm text-foreground/85 shadow-sm"
+                className="flex items-start gap-3 rounded-2xl border bg-card p-4 text-sm text-foreground/85 shadow-card"
               >
                 <span
                   aria-hidden="true"
@@ -256,9 +258,9 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             {project.architecture.decisions.map((decision) => (
               <div
                 key={decision.title}
-                className="rounded-xl border bg-card p-5 shadow-sm"
+                className="rounded-2xl border bg-card p-5 shadow-card"
               >
-                <Cog aria-hidden="true" className="size-5 text-primary" />
+                <Cog aria-hidden="true" className="size-5 text-brand-deep" />
                 <h3 className="mt-3 font-display text-base font-semibold tracking-tight">
                   {decision.title}
                 </h3>
@@ -285,7 +287,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
               <div
                 key={entry.challenge}
                 data-reveal
-                className="grid gap-4 rounded-xl border bg-card p-6 shadow-sm md:grid-cols-2"
+                className="grid gap-4 rounded-2xl border bg-card p-6 shadow-card md:grid-cols-2"
               >
                 <div>
                   <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-warning">
@@ -330,7 +332,7 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
             {galleryImages.map((image) => (
               <figure
                 key={image.src}
-                className="overflow-hidden rounded-xl border shadow-sm"
+                className="overflow-hidden rounded-2xl border shadow-card"
               >
                 <div className="relative aspect-[16/10] bg-muted">
                   <Image
@@ -366,9 +368,9 @@ export function ProjectDetailPage({ project }: { project: ProjectRecord }) {
           {project.outcomes.map((outcome) => (
             <li
               key={outcome}
-              className="flex items-start gap-3 rounded-xl border bg-card p-5 text-sm text-foreground/85 shadow-sm"
+              className="flex items-start gap-3 rounded-2xl border bg-card p-5 text-sm text-foreground/85 shadow-card"
             >
-              <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-deep" />
               <span>{outcome}</span>
             </li>
           ))}

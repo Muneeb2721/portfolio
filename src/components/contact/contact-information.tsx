@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SocialLinks } from "@/components/shared/social-links";
 import { siteConfig, whatsapp } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 /** A single contact detail row (icon tile + label + value). */
 function ContactDetail({
@@ -11,22 +12,32 @@ function ContactDetail({
   label,
   value,
   href,
+  whatsappBrand = false,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href?: string;
+  /** Renders the icon tile in the WhatsApp brand colour. */
+  whatsappBrand?: boolean;
 }) {
   const body = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+      <span
+        className={cn(
+          "flex size-10 shrink-0 items-center justify-center rounded-md",
+          whatsappBrand
+            ? "bg-whatsapp/10 text-whatsapp"
+            : "bg-tint text-brand-deep"
+        )}
+      >
         {icon}
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
           {label}
         </span>
-        <span className="mt-0.5 block break-words text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+        <span className="mt-0.5 block break-words text-sm font-medium text-foreground transition-colors group-hover:text-link">
           {value}
         </span>
       </span>
@@ -37,7 +48,7 @@ function ContactDetail({
     return (
       <a
         href={href}
-        className="group flex items-start gap-4 rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/50"
+        className="group flex items-start gap-4 rounded-2xl border bg-card p-4 shadow-card transition-colors hover:border-brand-deep/50"
       >
         {body}
       </a>
@@ -45,7 +56,7 @@ function ContactDetail({
   }
 
   return (
-    <div className="flex items-start gap-4 rounded-xl border bg-card p-4 shadow-sm">
+    <div className="flex items-start gap-4 rounded-2xl border bg-card p-4 shadow-card">
       {body}
     </div>
   );
@@ -82,6 +93,7 @@ export function ContactInformation() {
             </li>
             <li>
               <ContactDetail
+                whatsappBrand
                 icon={<MessageCircle aria-hidden="true" className="size-5" />}
                 label="WhatsApp"
                 value={whatsapp.number}
@@ -107,7 +119,7 @@ export function ContactInformation() {
           {siteConfig.availability ? (
             <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
               <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="relative inline-flex size-2.5 rounded-full bg-secondary" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-success" />
               </span>
               {siteConfig.availability}
             </p>
@@ -115,7 +127,7 @@ export function ContactInformation() {
 
           {siteConfig.socials.length > 0 ? (
             <div className="mt-8 border-t pt-6">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
                 Elsewhere
               </h3>
               <SocialLinks socials={siteConfig.socials} className="mt-3 flex flex-wrap gap-2" />
@@ -124,7 +136,7 @@ export function ContactInformation() {
         </div>
 
         {/* Right column: the form */}
-        <div className="rounded-xl border bg-card p-6 shadow-sm">
+        <div className="rounded-2xl border bg-card p-6 shadow-card">
           <ContactForm />
         </div>
       </div>

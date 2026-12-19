@@ -25,7 +25,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-within:-translate-y-0.5 focus-within:border-primary/40 focus-within:shadow-md",
+        "group relative flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-deep/40 focus-within:-translate-y-0.5 focus-within:border-brand-deep/40",
         className
       )}
     >
@@ -46,7 +46,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
           className="absolute inset-0 bg-gradient-to-t from-deep/50 via-transparent to-transparent"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <span className="rounded-full bg-deep/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-deep-foreground backdrop-blur dark:bg-deep/90">
+          <span className="rounded-full bg-deep/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-deep-foreground backdrop-blur">
             {projectKindLabels[project.kind]}
           </span>
           {project.isSample ? <SampleBadge /> : null}
@@ -55,11 +55,11 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
 
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <span className="text-primary">{project.category}</span>
+          <span className="text-accent-foreground">{project.category}</span>
           <span aria-hidden="true">·</span>
           <span>{project.projectType}</span>
         </div>
-        <h3 className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary group-focus-within:text-primary">
+        <h3 className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-brand-deep group-focus-within:text-brand-deep">
           {project.title}
         </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -77,7 +77,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
           ) : null}
         </div>
 
-        <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+        <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-link">
           View case study
           <ArrowRight
             aria-hidden="true"
@@ -88,7 +88,7 @@ export function ProjectCard({ project, priority = false, className }: ProjectCar
 
       <Link
         href={`/projects/${project.slug}`}
-        className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+        className="absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-ring"
       >
         <span className="sr-only">View the {project.title} case study</span>
       </Link>

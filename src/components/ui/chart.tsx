@@ -5,8 +5,9 @@ import * as RechartsPrimitive from "recharts"
 
 import { cn } from "@/lib/utils"
 
-// Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: "", dark: ".dark" } as const
+// Format: { THEME_NAME: CSS_SELECTOR } — single light theme, so only the
+// unprefixed (light) selector is generated.
+const THEMES = { light: "" } as const
 
 export type ChartConfig = {
   [k in string]: {

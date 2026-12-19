@@ -71,8 +71,8 @@ export function WebsitePackagePanel({ className }: WebsitePackagePanelProps) {
   return (
     <div className={cn("grid gap-6 lg:grid-cols-[1.25fr_1fr]", className)}>
       {/* What's included */}
-      <div className="rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <div className="rounded-2xl border bg-card p-6 shadow-card sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-foreground">
           The Website Package — included
         </p>
         <ul className="mt-5 flex flex-col gap-4">
@@ -80,7 +80,7 @@ export function WebsitePackagePanel({ className }: WebsitePackagePanelProps) {
             <li key={item.title} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-tint text-accent-foreground"
               >
                 <Check className="size-4" />
               </span>
@@ -99,6 +99,7 @@ export function WebsitePackagePanel({ className }: WebsitePackagePanelProps) {
             href={whatsapp.href}
             external
             withArrow
+            variant="whatsapp"
             className="group/cta w-full sm:w-auto"
           >
             <MessageCircle aria-hidden="true" className="size-4" />
@@ -115,8 +116,8 @@ export function WebsitePackagePanel({ className }: WebsitePackagePanelProps) {
       </div>
 
       {/* Built for */}
-      <div className="rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <div className="rounded-2xl border bg-card p-6 shadow-card sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-foreground">
           Built for businesses like
         </p>
         <ul className="mt-5 flex flex-col gap-5">
@@ -124,7 +125,7 @@ export function WebsitePackagePanel({ className }: WebsitePackagePanelProps) {
             <li key={type.title} className="flex items-start gap-3.5">
               <span
                 aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground"
               >
                 <type.icon className="size-5" />
               </span>

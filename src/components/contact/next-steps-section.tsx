@@ -41,11 +41,11 @@ export function NextStepsSection() {
         {nextSteps.map((step, index) => (
           <li
             key={step.title}
-            className="flex flex-col rounded-xl border bg-card p-6 shadow-sm"
+            className="flex flex-col rounded-2xl border bg-card p-6 shadow-card"
           >
             <span
               aria-hidden="true"
-              className="font-display text-4xl font-bold text-primary"
+              className="font-display text-4xl font-bold text-brand-deep"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

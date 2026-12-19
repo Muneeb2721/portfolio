@@ -41,24 +41,24 @@ export function ExperienceTimeline() {
           >
             <span
               aria-hidden="true"
-              className="z-10 mt-7 flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-primary/60 bg-card"
+              className="z-10 mt-7 flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-brand-deep/60 bg-card"
             >
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  entry.current ? "bg-primary" : "bg-muted-foreground/40"
+                  entry.current ? "bg-brand-deep" : "bg-muted-foreground/40"
                 )}
               />
             </span>
 
-            <article className="flex-1 rounded-xl border bg-card p-6">
+            <article className="flex-1 rounded-2xl border bg-card p-6 shadow-card">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border bg-accent/50 px-3 py-1 text-xs font-medium text-accent-foreground">
+                <span className="rounded-full border-tint-border bg-tint px-3 py-1 text-xs font-medium text-accent-foreground">
                   {experienceKindLabels[entry.kind]}
                 </span>
                 {entry.isSample ? <SampleBadge /> : null}
                 {entry.current ? (
-                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  <span className="rounded-full bg-tint px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">
                     Current
                   </span>
                 ) : null}
@@ -70,7 +70,7 @@ export function ExperienceTimeline() {
               <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-foreground">
                 {entry.title}
               </h3>
-              <p className="mt-1 text-sm font-medium text-primary">
+              <p className="mt-1 text-sm font-medium text-accent-foreground">
                 {entry.organization}
                 {entry.location ? (
                   <span className="font-normal text-muted-foreground">
@@ -92,7 +92,7 @@ export function ExperienceTimeline() {
                   >
                     <Check
                       aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-primary"
+                      className="mt-0.5 size-4 shrink-0 text-brand-deep"
                     />
                     <span>{highlight}</span>
                   </li>

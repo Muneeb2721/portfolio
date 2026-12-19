@@ -16,15 +16,15 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-within:-translate-y-0.5 focus-within:border-primary/40 focus-within:shadow-md",
+        "group relative flex h-full flex-col rounded-2xl border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-deep/40 focus-within:-translate-y-0.5 focus-within:border-brand-deep/40",
         className
       )}
     >
-      <div className="flex size-11 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors duration-300 group-hover:text-primary group-focus-within:text-primary">
+      <div className="flex size-11 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors duration-300 group-hover:text-brand-deep group-focus-within:text-brand-deep">
         {getIconElement(service.icon, { className: "size-5" })}
       </div>
 
-      <h3 className="mt-4 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary group-focus-within:text-primary">
+      <h3 className="mt-4 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-brand-deep group-focus-within:text-brand-deep">
         {service.title}
       </h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -37,13 +37,13 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
             key={capability.title}
             className="flex items-start gap-2 text-xs text-foreground/80"
           >
-            <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-primary" />
+            <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-brand-deep" />
             <span>{capability.title}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
+      <div className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-link">
         Explore service
         <ArrowRight
           aria-hidden="true"
@@ -53,7 +53,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
 
       <Link
         href={`/services/${service.slug}`}
-        className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+        className="absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-ring"
       >
         <span className="sr-only">Learn more about the {service.title} service</span>
       </Link>

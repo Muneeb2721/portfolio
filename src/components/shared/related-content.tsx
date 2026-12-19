@@ -52,7 +52,7 @@ export function RelatedContent({
         return (
           <article
             key={item.href}
-            className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+            className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-deep/40"
           >
             {item.image ? (
               <div className="relative aspect-[16/9] overflow-hidden bg-muted">
@@ -72,11 +72,11 @@ export function RelatedContent({
             ) : null}
             <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
               {item.badge ? (
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">
                   {item.badge}
                 </span>
               ) : null}
-              <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">
+              <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-brand-deep">
                 {item.icon
                   ? getIconElement(item.icon, {
                       className:
@@ -88,7 +88,7 @@ export function RelatedContent({
               <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-primary">
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-link">
                 View
                 <ArrowRight
                   aria-hidden="true"
@@ -98,7 +98,7 @@ export function RelatedContent({
             </div>
             <Link
               href={item.href}
-              className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+              className="absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-ring"
             >
               <span className="sr-only">Go to {item.title}</span>
             </Link>

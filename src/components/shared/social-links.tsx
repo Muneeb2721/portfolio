@@ -7,7 +7,7 @@ export interface SocialLinksProps {
   className?: string;
   /**
    * "onDark" retunes the chips for the always-dark petrol panels (footer).
-   * Default suits light/dark theme surfaces.
+   * Default suits light-theme surfaces.
    */
   onDark?: boolean;
 }
@@ -51,7 +51,7 @@ export function SocialLinks({ socials, className, onDark }: SocialLinksProps) {
               rel="noopener noreferrer"
               aria-label={`${social.label} profile (opens in a new tab)`}
               className={cn(
-                "inline-flex size-10 items-center justify-center rounded-lg border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary",
+                "inline-flex size-10 items-center justify-center rounded-lg border text-muted-foreground transition-colors hover:border-brand-deep/50 hover:text-brand-deep",
                 onDark &&
                   "border-petrol-border text-petrol-muted hover:border-petrol-accent/60 hover:text-petrol-accent"
               )}

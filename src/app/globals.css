@@ -1,13 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -42,30 +40,41 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Static Deep Teal surfaces for theme-independent dark panels
-     (screenshot badges, logo marks). Values mirror the dark-theme
-     tokens: --color-deep equals the dark --background, --color-deep-border
-     the dark --border, and the foreground/muted pair the dark text tokens. */
-  --color-deep: #101817;
-  --color-deep-foreground: #f4f7f5;
-  --color-deep-muted: #a5b3ae;
-  --color-deep-border: #34433e;
-  /* Static petrol-blue surfaces (sampled from the user's reference
-     artwork) for the always-dark dotted panels: home hero, every page
-     banner (PageBanner), the site footer and the CTA band. Base #002e47
-     and glow #0d4e6f come straight from the reference; the remaining
-     values are petrol-tuned equivalents of the deep quartet so text,
-     hairlines and accents stay readable on the dotted surface in BOTH
-     themes (gold/accent mirror the dark-theme secondary/accent values,
-     which pass contrast on the petrol base unlike their light-theme
-     counterparts). */
+  /* --- Brand palette (single light theme) -----------------------------
+     page #FFFFFF · alt section #F3F8FF · tint #DCF8FF (border #C4E9FB)
+     card borders/dividers #E2EDFF · headings #111827 · body #374151
+     muted #6B7280 · links #006BB7 (hover #00588F) · icons/accents
+     #058FD1 · bright accent #39B4EF · dark band #002E47 · WhatsApp
+     #25D366. Exposed as static Tailwind colors for direct use. */
+  --color-ink: #002e47;
+  --color-band: #002e47;
+  --color-brand: #39b4ef;
+  --color-brand-deep: #058fd1;
+  --color-label: #006bb7;
+  --color-link: #006bb7;
+  --color-link-hover: #00588f;
+  --color-tint: #dcf8ff;
+  --color-tint-border: #c4e9fb;
+  --color-heading: var(--heading);
+  --color-whatsapp: #25d366;
+  /* Card elevation from the spec. */
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 0.07);
+  /* --- Always-dark band surfaces (hero, page banners, CTA, footer) ---
+     Remapped petrol/deep token names keep existing component classes
+     working while the values follow the new dark-band spec: #002E47
+     base, white headings, white/75 body, white hairlines and the
+     #39B4EF glow/accent family. */
+  --color-deep: #002e47;
+  --color-deep-foreground: #ffffff;
+  --color-deep-muted: rgb(255 255 255 / 0.75);
+  --color-deep-border: rgb(255 255 255 / 0.16);
   --color-petrol: #002e47;
-  --color-petrol-bright: #0d4e6f;
-  --color-petrol-foreground: #f4f7f5;
-  --color-petrol-muted: #a9c6d6;
-  --color-petrol-border: #1d4c68;
-  --color-petrol-gold: #d6a84b;
-  --color-petrol-accent: #5ccfc0;
+  --color-petrol-bright: #39b4ef;
+  --color-petrol-foreground: #ffffff;
+  --color-petrol-muted: rgb(255 255 255 / 0.75);
+  --color-petrol-border: rgb(255 255 255 / 0.16);
+  --color-petrol-gold: #39b4ef;
+  --color-petrol-accent: #39b4ef;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,103 +82,51 @@
 }
 
 /* ---------------------------------- */
-/* Light theme — spec: Light Theme tokens                           */
-/* background #F6F8F6 · surface #FFFFFF · primary #0B625B           */
-/* secondary #A87920 (Warm Gold) · ring #0F766E                     */
-/* --accent holds the teal-tinted label/hover surface;              */
-/* --accent-foreground is a contrast-tuned brand teal (#0D7268)     */
-/* that stays distinct from --primary for link/text hover states.   */
-/* --input keeps a border-duty value: shadcn consumes it as the     */
-/* form-control border (and dark bg at /30), and the spec's white   */
-/* input would be invisible on white cards, so #C7D4CE supplies     */
-/* the visible border shadcn's border-input expects.                */
+/* Single light theme — spec colors                                   */
+/* page #FFFFFF · headings #111827 · body #374151 · muted #6B7280     */
+/* links #006BB7 · bright accent #39B4EF (primary buttons, dark text) */
+/* tint #DCF8FF + #006BB7 labels via --accent / --accent-foreground   */
+/* --input keeps a border-duty value slightly deeper than #E2EDFF so  */
+/* form controls stay visible on white cards.                         */
 /* ---------------------------------- */
 :root {
   --radius: 0.75rem;
-  --background: #f6f8f6;
-  --foreground: #172522;
+  --background: #ffffff;
+  --foreground: #374151;
+  --heading: #111827;
   --card: #ffffff;
-  --card-foreground: #172522;
+  --card-foreground: #374151;
   --popover: #ffffff;
-  --popover-foreground: #172522;
-  --primary: #0b625b;
-  --primary-foreground: #ffffff;
-  --primary-hover: #084f49;
-  --secondary: #a87920;
-  --secondary-foreground: #ffffff;
-  --secondary-hover: #896317;
-  --muted: #edf2ee;
-  --muted-foreground: #64736d;
-  --accent: #d9e8e3;
-  --accent-foreground: #0d7268;
+  --popover-foreground: #374151;
+  --primary: #39b4ef;
+  --primary-foreground: #002e47;
+  --primary-hover: #1fa3e2;
+  --secondary: #eaf1fb;
+  --secondary-foreground: #002e47;
+  --secondary-hover: #dcf8ff;
+  --muted: #eaf1fb;
+  --muted-foreground: #6b7280;
+  --accent: #dcf8ff;
+  --accent-foreground: #006bb7;
   --success: #15803d;
   --warning: #a16207;
   --destructive: #be123c;
-  --border: #dce5e0;
-  --input: #c7d4ce;
-  --ring: #0f766e;
-  --chart-1: #0b625b;
-  --chart-2: #0f766e;
-  --chart-3: #a87920;
-  --chart-4: #d6a84b;
-  --chart-5: #64736d;
+  --border: #e2edff;
+  --input: #cfdef2;
+  --ring: #058fd1;
+  --chart-1: #058fd1;
+  --chart-2: #39b4ef;
+  --chart-3: #006bb7;
+  --chart-4: #002e47;
+  --chart-5: #6b7280;
   --sidebar: #ffffff;
-  --sidebar-foreground: #172522;
-  --sidebar-primary: #0b625b;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #edf2ee;
-  --sidebar-accent-foreground: #172522;
-  --sidebar-border: #dce5e0;
-  --sidebar-ring: #0f766e;
-}
-
-/* ---------------------------------- */
-/* Dark theme — spec: Dark Theme tokens                             */
-/* background #101817 · surface #192321 · primary #0F766E           */
-/* secondary #D6A84B (Warm Gold) · ring #5CCFC0                     */
-/* --accent holds the teal-tinted hover/label surface (#183832);    */
-/* --accent-foreground is the bright brand teal (#5CCFC0), safe     */
-/* for small text on dark surfaces.                                 */
-/* --input: border-duty value; the spec's #192321 equals the card   */
-/* surface and would vanish as a form-control border, so #3D4D46    */
-/* keeps shadcn's border-input visible.                             */
-/* ---------------------------------- */
-.dark {
-  --background: #101817;
-  --foreground: #f4f7f5;
-  --card: #192321;
-  --card-foreground: #f4f7f5;
-  --popover: #293733;
-  --popover-foreground: #f4f7f5;
-  --primary: #0f766e;
-  --primary-foreground: #ffffff;
-  --primary-hover: #16877e;
-  --secondary: #d6a84b;
-  --secondary-foreground: #172522;
-  --secondary-hover: #e4ba65;
-  --muted: #222e2b;
-  --muted-foreground: #a5b3ae;
-  --accent: #183832;
-  --accent-foreground: #5ccfc0;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --destructive: #fb7185;
-  --border: #34433e;
-  --input: #3d4d46;
-  --ring: #5ccfc0;
-  --chart-1: #0f766e;
-  --chart-2: #5ccfc0;
-  --chart-3: #d6a84b;
-  --chart-4: #e4ba65;
-  --chart-5: #a5b3ae;
-  --sidebar: #192321;
-  --sidebar-foreground: #f4f7f5;
-  --sidebar-primary: #0f766e;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #222e2b;
-  --sidebar-accent-foreground: #f4f7f5;
-  --sidebar-border: #34433e;
-  --sidebar-ring: #5ccfc0;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #39b4ef;
+  --sidebar-primary-foreground: #002e47;
+  --sidebar-accent: #eaf1fb;
+  --sidebar-accent-foreground: #374151;
+  --sidebar-border: #e2edff;
+  --sidebar-ring: #058fd1;
 }
 
 @layer base {
@@ -181,7 +138,23 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.5;
     text-rendering: optimizeLegibility;
+  }
+  /* Heading typography from the spec: weight 700, line-height 1.12,
+     letter-spacing -0.02em, heading colour #111827. Inside the
+     always-dark bands the inherited --heading flips to white. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--heading);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
   /* Visible, brand-consistent focus indicators */
   :focus-visible {
@@ -232,7 +205,7 @@
     transform: translateY(14px);
   }
 
-  /* Mobile navigation dropdown panel (below the floating navbar card):
+  /* Mobile navigation dropdown panel (below the floating pill navbar):
      quick fade + slide-down entrance. It overlays the page instead of
      pushing content, mirroring the reference mobile menu. */
   .mobile-menu-panel {
@@ -243,35 +216,67 @@
     text-wrap: balance;
   }
 
-  /* --- Petrol dot-grid surface ------------------------------------------
-     The shared background of the home hero, every page banner (hero of
-     all pages), the site footer and the CTA band — recreated from the
-     user's reference artwork:
-       base #002e47 · dot grid ~29px with ~3px light-petrol dots
-       · glow brightening the top-right corner to #0d4e6f
-       · faint lift in the bottom-left corner.
-     Always dark and theme-independent (light/dark render identically);
-     pair with the --color-petrol-* text/border/accent tokens. Values are
-     inlined (not var()) because Tailwind only emits theme variables that
-     appear in utility classes, and this custom utility is plain CSS. */
-  .surface-petrol-dots {
+  /* --- Always-dark band surface ----------------------------------------
+     The shared background of the home hero, every page banner, the CTA
+     band and the site footer: solid #002E47 with a soft radial glow of
+     rgba(57,180,239,0.35) in the top right corner. Always dark and
+     theme-independent. Inside the band, heading colour flips to white
+     (--heading) and the split-gradient text runs #39B4EF → #FFFFFF
+     (--grad-*), so child components adapt purely via inheritance. */
+  .surface-dark-band {
     background-color: #002e47;
-    background-image:
-      /* dot grid (on top, so dots stay visible over both glows) */
-      radial-gradient(rgba(125, 205, 255, 0.19) 1.3px, transparent 1.7px),
-      /* top-right glow — the reference's lit corner */
-      radial-gradient(
-        115% 160% at 100% 0%,
-        #0d4e6f 0%,
-        rgba(13, 78, 111, 0.5) 32%,
-        transparent 64%
-      ),
-      /* faint bottom-left lift */
-      radial-gradient(55% 65% at 0% 100%, rgba(9, 82, 122, 0.4) 0%, transparent 70%);
-    background-size:
-      29px 29px,
-      100% 100%,
-      100% 100%;
+    background-image: radial-gradient(
+      115% 160% at 100% 0%,
+      rgba(57, 180, 239, 0.35) 0%,
+      rgba(57, 180, 239, 0.14) 34%,
+      transparent 64%
+    );
+    --heading: #ffffff;
+    --grad-from: #39b4ef;
+    --grad-to: #ffffff;
+  }
+
+  /* --- Split gradient heading text -------------------------------------
+     The trailing words of a section heading render as a left-to-right
+     gradient. Light sections: #058FD1 → #111827. Dark bands override
+     the stops to #39B4EF → #FFFFFF (see .surface-dark-band). */
+  .text-gradient-split {
+    background-image: linear-gradient(
+      to right,
+      var(--grad-from, #058fd1),
+      var(--grad-to, #111827)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* --- Secondary (outline) buttons -------------------------------------
+     Transparent fill with a #002E47 border on light surfaces; inside a
+     dark band the border and text switch to white automatically. */
+  .btn-outline {
+    border: 1px solid #002e47;
+    color: #002e47;
+    background-color: transparent;
+  }
+  .btn-outline:hover {
+    background-color: rgb(0 46 71 / 0.06);
+  }
+  .surface-dark-band .btn-outline {
+    border-color: rgb(255 255 255 / 0.75);
+    color: #ffffff;
+  }
+  .surface-dark-band .btn-outline:hover {
+    background-color: rgb(255 255 255 / 0.12);
+  }
+
+  /* --- WhatsApp brand button ------------------------------------------- */
+  .btn-whatsapp {
+    background-color: #25d366;
+    color: #002e47;
+  }
+  .btn-whatsapp:hover {
+    background-color: #1fbd59;
   }
 }
 

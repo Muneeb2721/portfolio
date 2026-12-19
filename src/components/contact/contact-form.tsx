@@ -6,6 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { ActionButton } from "@/components/layout/action-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { GradientTitle } from "@/components/shared/gradient-title";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -171,7 +172,11 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <h2 className="font-display text-xl font-semibold tracking-tight">Send a message</h2>
+      <GradientTitle
+        as="h2"
+        text="Send a message"
+        className="font-display text-xl font-semibold tracking-tight"
+      />
       <p className="mt-1.5 text-sm text-muted-foreground">
         Fill in the form and I&apos;ll get back to you personally.
       </p>

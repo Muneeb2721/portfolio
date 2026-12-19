@@ -1,10 +1,13 @@
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout/container";
 import { ActionButton } from "@/components/layout/action-button";
+import { GradientTitle } from "@/components/shared/gradient-title";
 
 export interface CTASectionProps {
   eyebrow?: string;
   title: string;
+  /** How many leading title words stay solid white (default 1). */
+  solidWords?: number;
   description: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
@@ -12,17 +15,19 @@ export interface CTASectionProps {
 }
 
 /**
- * Call-to-action band on the shared petrol-blue dot-grid surface (the same
- * always-dark background as the heroes and footer). The band is FULL WIDTH
- * on both sides — it spans the entire viewport edge to edge with no rounded
- * card inset. A deliberate 20–40px strip of page background separates the
- * band from the site footer below (mb-5 sm:mb-10), so the two dark surfaces
- * read as distinct blocks instead of one continuous band. Static petrol
- * tokens keep it readable in both themes.
+ * Call-to-action band on the shared always-dark surface (#002E47 with the
+ * soft #39B4EF radial glow in the top right corner — the same background
+ * as the heroes and footer). The band is FULL WIDTH on both sides — it
+ * spans the entire viewport edge to edge with no rounded card inset. A
+ * deliberate 20–40px strip of page background separates the band from the
+ * site footer below (mb-5 sm:mb-10), so the two dark surfaces read as
+ * distinct blocks. Headings are white with the split gradient running
+ * #39B4EF → #FFFFFF; body text is rgba(255,255,255,0.75).
  */
 export function CTASection({
   eyebrow = "Let's work together",
   title,
+  solidWords = 1,
   description,
   primary = { label: "Start a Project", href: "/contact" },
   secondary,
@@ -31,7 +36,7 @@ export function CTASection({
   return (
     <section
       className={cn(
-        "surface-petrol-dots relative mb-5 overflow-hidden text-petrol-foreground sm:mb-10",
+        "surface-dark-band relative mb-5 overflow-hidden text-petrol-foreground sm:mb-10",
         className
       )}
       aria-labelledby="cta-heading"
@@ -52,15 +57,16 @@ export function CTASection({
       />
       <Container className="relative py-16 sm:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-petrol-gold">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
             {eyebrow}
           </p>
-          <h2
+          <GradientTitle
+            as="h2"
             id="cta-heading"
-            className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl"
-          >
-            {title}
-          </h2>
+            solidWords={solidWords}
+            text={title}
+            className="font-display text-3xl sm:text-4xl"
+          />
           <p className="mt-4 text-base leading-relaxed text-petrol-muted">
             {description}
           </p>
@@ -78,7 +84,8 @@ export function CTASection({
               <ActionButton
                 href={secondary.href}
                 size="lg"
-                className="w-full border-petrol-border bg-transparent text-petrol-foreground hover:border-petrol-gold/60 hover:bg-white/5 hover:text-white sm:w-auto"
+                variant="outline"
+                className="w-full sm:w-auto"
               >
                 {secondary.label}
               </ActionButton>

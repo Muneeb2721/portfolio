@@ -33,9 +33,9 @@ export function ExpertisePreview() {
 
           <div
             data-reveal
-            className="mt-10 w-full rounded-xl border bg-card p-5 [--reveal-delay:120ms] sm:p-6"
+            className="mt-10 w-full rounded-2xl border bg-card p-5 shadow-card [--reveal-delay:120ms] sm:p-6"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-foreground">
               Everyday toolkit
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -53,9 +53,9 @@ export function ExpertisePreview() {
           {coreCapabilities.map((capability) => (
             <div
               key={capability.title}
-              className="group flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className="group flex h-full flex-col rounded-2xl border bg-card p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
             >
-              <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors duration-300 group-hover:text-primary">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors duration-300 group-hover:text-brand-deep">
                 {getIconElement(capability.icon, { className: "size-4.5" })}
               </span>
               <h3 className="mt-4 font-display text-base font-semibold tracking-tight">

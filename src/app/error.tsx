@@ -28,7 +28,7 @@ export default function Error({
           <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
             <TriangleAlert aria-hidden="true" className="size-7" />
           </span>
-          <p className="mt-6 font-display text-6xl font-bold tracking-tight text-primary">
+          <p className="mt-6 font-display text-6xl font-bold tracking-tight text-brand-deep">
             Oops.
           </p>
           <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight">
@@ -47,14 +47,14 @@ export default function Error({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
               Try again
             </button>
             <Link
               href="/"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border px-6 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex h-11 items-center gap-2 rounded-full btn-outline px-6 text-sm font-medium transition-colors"
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
               Back to home

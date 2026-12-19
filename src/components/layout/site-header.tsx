@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/accordion";
 import { Container } from "./container";
 import { ActionButton } from "./action-button";
-import { ThemeToggle } from "./theme-toggle";
 import { SocialLinks } from "@/components/shared/social-links";
 import { siteConfig, whatsapp } from "@/data/site";
 import { getAllProjects } from "@/data/projects";
@@ -43,7 +42,7 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       aria-label={`${siteConfig.name} — home`}
       className="flex min-w-0 items-center gap-2.5 rounded-md sm:gap-3"
     >
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white sm:size-9 dark:bg-primary dark:text-primary-foreground">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-deep font-display text-sm font-bold tracking-tight text-white sm:size-9">
         {siteConfig.initials}
       </span>
       <span className="flex min-w-0 flex-col leading-tight">
@@ -151,7 +150,7 @@ export function SiteHeader() {
                           className={cn(
                             "inline-flex items-center rounded-full px-3 py-2 text-sm font-medium transition-colors",
                             active
-                              ? "bg-primary/10 text-primary"
+                              ? "bg-tint text-accent-foreground"
                               : "text-foreground/75 hover:bg-muted/70 hover:text-foreground"
                           )}
                         >
@@ -170,7 +169,7 @@ export function SiteHeader() {
                         className={cn(
                           "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
                           active
-                            ? "bg-primary/10 text-primary"
+                            ? "bg-tint text-accent-foreground"
                             : "text-foreground/75 hover:bg-muted/70 hover:text-foreground"
                         )}
                       >
@@ -223,11 +222,10 @@ export function SiteHeader() {
             {/* Right cluster */}
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <div className="hidden items-center gap-1.5 lg:flex">
-                <ThemeToggle className="rounded-full" />
                 <ActionButton
                   href={whatsapp.href}
                   external
-                  variant="outline"
+                  variant="whatsapp"
                   size="icon"
                   aria-label="Chat with me on WhatsApp"
                   className="rounded-full"
@@ -290,7 +288,7 @@ export function SiteHeader() {
                                 "flex items-center justify-between border-b border-border/60 px-3 py-3.5 text-base font-semibold transition-colors hover:bg-muted/60",
                                 isLast && "border-b-0",
                                 active
-                                  ? "bg-primary/10 text-primary"
+                                  ? "bg-tint text-accent-foreground"
                                   : "text-foreground/85 hover:text-foreground"
                               )}
                             >
@@ -298,7 +296,7 @@ export function SiteHeader() {
                               {active ? (
                                 <span
                                   aria-hidden="true"
-                                  className="size-1.5 rounded-full bg-primary"
+                                  className="size-1.5 rounded-full bg-accent-foreground"
                                 />
                               ) : null}
                             </Link>
@@ -317,7 +315,7 @@ export function SiteHeader() {
                                 className={cn(
                                   "items-center rounded-none px-3 py-3.5 text-base font-semibold hover:bg-muted/60 hover:no-underline [&>svg]:size-4.5 [&>svg]:translate-y-0",
                                   active
-                                    ? "bg-primary/10 text-primary"
+                                    ? "bg-tint text-accent-foreground"
                                     : "text-foreground/85"
                                 )}
                               >
@@ -356,15 +354,11 @@ export function SiteHeader() {
                 </nav>
 
                 <div className="border-t border-border px-4 py-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Appearance</span>
-                    <ThemeToggle className="rounded-full" />
-                  </div>
                   {siteConfig.availability ? (
-                    <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-tint-border bg-tint px-3 py-1 text-xs font-medium text-accent-foreground">
                       <span
                         aria-hidden="true"
-                        className="size-1.5 rounded-full bg-primary"
+                        className="size-1.5 rounded-full bg-accent-foreground"
                       />
                       {siteConfig.availability}
                     </p>
@@ -377,7 +371,7 @@ export function SiteHeader() {
                     <ActionButton
                       href={whatsapp.href}
                       external
-                      variant="outline"
+                      variant="whatsapp"
                       size="sm"
                       className="rounded-full"
                     >

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
+import { GradientTitle } from "@/components/shared/gradient-title";
 
 export interface Crumb {
   label: string;
@@ -11,12 +12,11 @@ export interface Crumb {
 
 /**
  * Shared hero for every internal page. All banners sit on the one
- * always-dark petrol-blue dot-grid surface (the same background as the
- * home hero, the footer and the CTA band), so pages share a single hero
- * identity. Differentiation comes only from low-contrast per-page glow
- * washes and the top hairline colour — teal vs gold — layered over the
- * shared dot texture; copy uses the petrol tokens and therefore renders
- * identically in both themes.
+ * always-dark band (#002E47 with the soft #39B4EF radial glow in the top
+ * right — the same background as the home hero, the footer and the CTA
+ * band), so pages share a single hero identity. Copy uses the petrol
+ * tokens (white headings, white/75 body); the title renders in the
+ * split-gradient style with #39B4EF → #FFFFFF on the trailing words.
  */
 export type BannerAccent =
   | "neutral"
@@ -135,7 +135,7 @@ export function PageBanner({
   return (
     <section
       className={cn(
-        "surface-petrol-dots relative overflow-hidden border-b border-petrol-border text-petrol-foreground",
+        "surface-dark-band relative overflow-hidden border-b border-petrol-border text-petrol-foreground",
         className
       )}
       aria-labelledby="page-banner-title"
@@ -243,12 +243,12 @@ export function PageBanner({
                 {eyebrow}
               </p>
             ) : null}
-            <h1
+            <GradientTitle
+              as="h1"
               id="page-banner-title"
-              className="hero-enter font-display text-4xl font-bold tracking-tight text-balance text-petrol-foreground sm:text-5xl [--reveal-delay:160ms]"
-            >
-              {title}
-            </h1>
+              text={title}
+              className="hero-enter font-display text-4xl text-balance sm:text-5xl [--reveal-delay:160ms]"
+            />
             {description ? (
               <p className="hero-enter mt-5 max-w-2xl text-lg leading-relaxed text-petrol-muted [--reveal-delay:240ms]">
                 {description}

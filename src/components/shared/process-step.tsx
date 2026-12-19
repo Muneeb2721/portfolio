@@ -23,7 +23,7 @@ export function ProcessStep({
     return (
       <div
         className={cn(
-          "flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm",
+          "flex h-full flex-col rounded-2xl border bg-card p-5 shadow-card",
           className
         )}
       >
@@ -51,7 +51,7 @@ export function ProcessStep({
   return (
     <div
       className={cn(
-        "flex-1 rounded-xl border bg-card p-5 shadow-sm sm:p-6",
+        "flex-1 rounded-2xl border bg-card p-5 shadow-card sm:p-6",
         className
       )}
     >
@@ -76,7 +76,7 @@ export function ProcessStep({
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {stage.activities.map((activity) => (
           <li key={activity} className="flex items-start gap-2.5 text-sm text-foreground/85">
-            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-deep" />
             <span>{activity}</span>
           </li>
         ))}
@@ -90,7 +90,7 @@ export function ProcessStep({
           {stage.deliverables.map((deliverable) => (
             <span
               key={deliverable}
-              className="rounded-full border border-primary/30 bg-accent/50 px-3 py-1 text-xs font-medium text-accent-foreground"
+              className="rounded-full border border-tint-border bg-tint px-3 py-1 text-xs font-medium text-accent-foreground"
             >
               {deliverable}
             </span>

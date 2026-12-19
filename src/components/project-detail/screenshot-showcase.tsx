@@ -48,7 +48,7 @@ export function ScreenshotHero({ images, note }: ScreenshotShowcaseProps) {
 
   return (
     <Section spacing="sm">
-      <figure className="hero-enter overflow-hidden rounded-xl border shadow-sm [--reveal-delay:320ms]">
+      <figure className="hero-enter overflow-hidden rounded-2xl border shadow-card [--reveal-delay:320ms]">
         <button
           type="button"
           onClick={() => setActiveIndex(0)}
@@ -120,7 +120,7 @@ export function ScreenshotGallery({ images, note }: ScreenshotShowcaseProps) {
         {galleryImages.map((image, index) => (
           <figure
             key={image.src}
-            className="overflow-hidden rounded-xl border shadow-sm"
+            className="overflow-hidden rounded-2xl border shadow-card"
           >
             <button
               type="button"

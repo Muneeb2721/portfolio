@@ -36,11 +36,11 @@ export function ExpertiseOverview() {
           {coreCapabilities.map((capability) => (
             <li
               key={capability.title}
-              className="flex gap-4 rounded-xl border bg-background/60 p-5"
+              className="flex gap-4 rounded-2xl border bg-card p-5 shadow-card"
             >
               <span
                 aria-hidden="true"
-                className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-tint text-brand-deep"
               >
                 {getIconElement(toIconKey(capability.icon), {
                   className: "size-5",
@@ -58,7 +58,7 @@ export function ExpertiseOverview() {
           ))}
         </ul>
 
-        <div className="h-fit rounded-xl border bg-background/60 p-6">
+        <div className="h-fit rounded-2xl border bg-card p-6 shadow-card">
           <TechnologyList groups={technologyGroups} />
         </div>
       </div>

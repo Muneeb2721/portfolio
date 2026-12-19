@@ -31,11 +31,11 @@ export function CareerJourney() {
         {experienceEntries.map((entry) => (
           <li
             key={entry.id}
-            className="rounded-xl border border-t-2 border-t-primary/50 bg-card p-5"
+            className="rounded-2xl border border-t-2 border-t-brand-deep/50 bg-card p-5 shadow-card"
           >
             <p
               aria-hidden="true"
-              className="font-display text-3xl font-bold text-primary"
+              className="font-display text-3xl font-bold text-brand-deep"
             >
               {startYear(entry.period)}
             </p>

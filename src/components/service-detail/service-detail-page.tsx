@@ -49,11 +49,9 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           <ActionButton href="/contact" withArrow className="group/cta">
             Enquire about this service
           </ActionButton>
-          <ActionButton
-            href="/projects"
-            variant="outline"
-            className="border-petrol-border bg-transparent text-petrol-foreground hover:border-petrol-accent/60 hover:bg-white/5 hover:text-white"
-          >
+          {/* Outline pill: .btn-outline auto-adapts (white border/text) inside
+              the PageBanner dark band — no manual petrol overrides needed. */}
+          <ActionButton href="/projects" variant="outline">
             See related work
           </ActionButton>
         </div>
@@ -74,29 +72,29 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border bg-card p-5 shadow-sm">
+              <div className="rounded-2xl border bg-card p-5 shadow-card">
                 <h3 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
-                  <Target aria-hidden="true" className="size-4.5 text-primary" />
+                  <Target aria-hidden="true" className="size-4.5 text-brand-deep" />
                   A good fit if you&apos;re…
                 </h3>
                 <ul className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground">
                   {service.audience.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-primary" />
+                      <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-brand-deep" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border bg-card p-5 shadow-sm">
+              <div className="rounded-2xl border bg-card p-5 shadow-card">
                 <h3 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
-                  <TriangleAlert aria-hidden="true" className="size-4.5 text-primary" />
+                  <TriangleAlert aria-hidden="true" className="size-4.5 text-brand-deep" />
                   Problems it addresses
                 </h3>
                 <ul className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground">
                   {service.problems.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-primary" />
+                      <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-brand-deep" />
                       {item}
                     </li>
                   ))}
@@ -106,9 +104,9 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           </div>
 
           {/* ServiceDeliverables */}
-          <aside className="h-fit rounded-xl border bg-card p-6 shadow-sm lg:sticky lg:top-24">
+          <aside className="h-fit rounded-2xl border bg-card p-6 shadow-card lg:sticky lg:top-24">
             <h3 className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
-              <PackageCheck aria-hidden="true" className="size-5 text-primary" />
+              <PackageCheck aria-hidden="true" className="size-5 text-brand-deep" />
               What you receive
             </h3>
             <ul className="mt-5 flex flex-col gap-3">
@@ -117,7 +115,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
                   key={deliverable}
                   className="flex items-start gap-2.5 text-sm text-foreground/85"
                 >
-                  <BadgeCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <BadgeCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-deep" />
                   <span>{deliverable}</span>
                 </li>
               ))}
@@ -142,7 +140,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           {service.capabilities.map((capability) => (
             <div
               key={capability.title}
-              className="rounded-xl border bg-card p-5 shadow-sm"
+              className="rounded-2xl border bg-card p-5 shadow-card"
             >
               <h3 className="font-display text-base font-semibold tracking-tight">
                 {capability.title}
@@ -186,7 +184,7 @@ export function ServiceDetailPage({ service }: { service: ServiceRecord }) {
           {service.workflow.map((step, index) => (
             <li
               key={step.title}
-              className="relative flex h-full flex-col rounded-xl border bg-card p-5 shadow-sm"
+              className="relative flex h-full flex-col rounded-2xl border bg-card p-5 shadow-card"
             >
               <span
                 aria-hidden="true"

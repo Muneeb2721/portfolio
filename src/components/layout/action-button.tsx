@@ -5,17 +5,16 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const actionButtonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
           "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover",
-        secondary:
-          "border border-border/70 bg-secondary text-secondary-foreground hover:bg-secondary-hover",
-        outline:
-          "border border-input bg-transparent hover:border-primary/60 hover:bg-accent/50 hover:text-accent-foreground",
-        text: "gap-1.5 px-0 text-primary hover:gap-3 hover:text-accent-foreground",
+        secondary: "btn-outline",
+        outline: "btn-outline",
+        whatsapp: "btn-whatsapp",
+        text: "gap-1.5 px-0 text-link hover:gap-3 hover:text-link-hover",
       },
       size: {
         sm: "h-9 px-4 text-sm",
@@ -45,8 +44,11 @@ export interface ActionButtonProps
 }
 
 /**
- * The single button/CTA primitive: primary, secondary, outline and text
- * variants, rendering an accessible <a>/<Link> when `href` is present.
+ * The single button/CTA primitive: primary, secondary/outline, whatsapp
+ * and text variants, rendering an accessible <a>/<Link> when `href` is
+ * present. Fully rounded pills; secondary/outline buttons adapt to dark
+ * bands via the context-driven `.btn-outline` utility (white border/text
+ * inside `.surface-dark-band`).
  */
 export function ActionButton({
   href,

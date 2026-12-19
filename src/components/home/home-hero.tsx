@@ -1,13 +1,15 @@
 import { BadgeCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ActionButton } from "@/components/layout/action-button";
+import { GradientTitle } from "@/components/shared/gradient-title";
 import { siteConfig } from "@/data/site";
 import { technologyGroups } from "@/data/expertise";
 
 /**
- * Hero on the shared petrol-blue dot-grid surface (the same always-dark
- * background as every page banner, the footer and the CTA band).
- * Presents the professional identity and the two primary CTAs.
+ * Hero on the shared always-dark band (#002E47 with the soft #39B4EF
+ * radial glow in the top right) — the same surface as every page banner,
+ * the footer and the CTA band. Presents the professional identity and
+ * the two primary CTAs.
  *
  * Entrance: a restrained load sequence (fade + slight upward move) driven
  * by pure CSS (`.hero-enter` + --reveal-delay), so it plays immediately
@@ -17,29 +19,31 @@ export function HomeHero() {
   const coreTech = technologyGroups[0].items.slice(0, 5);
 
   return (
-    <section className="surface-petrol-dots relative overflow-hidden text-petrol-foreground">
+    <section className="surface-dark-band relative overflow-hidden text-petrol-foreground">
       {/* Extra top padding clears the floating pill navbar, which overlaps
           the hero via the header's negative bottom margin. */}
       <Container className="relative flex min-h-[72vh] flex-col justify-center py-24 sm:py-28 lg:py-32">
         <div className="max-w-3xl">
           {siteConfig.availability ? (
-            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-petrol-gold/40 bg-petrol-gold/10 px-4 py-1.5 text-sm font-medium text-petrol-gold backdrop-blur [--reveal-delay:0ms]">
+            <p className="hero-enter mb-6 inline-flex items-center gap-2.5 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-sm font-medium text-brand backdrop-blur [--reveal-delay:0ms]">
               <span
                 aria-hidden="true"
-                className="size-2 rounded-full bg-petrol-gold"
+                className="size-2 rounded-full bg-brand"
               />
               {siteConfig.availability}
             </p>
           ) : null}
 
-          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-petrol-gold [--reveal-delay:80ms]">
+          <p className="hero-enter mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand [--reveal-delay:80ms]">
             {siteConfig.name} · {siteConfig.role}
           </p>
 
-          <h1 className="hero-enter font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance [--reveal-delay:160ms] sm:text-5xl lg:text-6xl">
-            I build websites that bring local businesses more orders and
-            bookings.
-          </h1>
+          <GradientTitle
+            as="h1"
+            solidWords={3}
+            text="I build websites that bring local businesses more orders and bookings."
+            className="hero-enter font-display text-4xl font-bold leading-[1.12] [--reveal-delay:160ms] sm:text-5xl lg:text-6xl"
+          />
 
           <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-petrol-muted [--reveal-delay:240ms]">
             I&apos;m a solo web developer in Lahore, so you work directly with
@@ -50,7 +54,7 @@ export function HomeHero() {
           <p className="hero-enter mt-5 flex items-center gap-2.5 text-sm font-medium text-petrol-foreground/90 [--reveal-delay:300ms]">
             <BadgeCheck
               aria-hidden="true"
-              className="size-4.5 shrink-0 text-petrol-gold"
+              className="size-4.5 shrink-0 text-brand"
             />
             Associate Web Developer building full-stack products used by US
             companies.
@@ -68,7 +72,8 @@ export function HomeHero() {
             <ActionButton
               href="/contact"
               size="lg"
-              className="w-full border-petrol-border bg-transparent text-petrol-foreground hover:border-petrol-gold/60 hover:bg-white/5 hover:text-white sm:w-auto"
+              variant="outline"
+              className="w-full sm:w-auto"
             >
               Let&apos;s Discuss a Project
             </ActionButton>
@@ -80,7 +85,7 @@ export function HomeHero() {
             </span>
             {coreTech.map((tech) => (
               <span key={tech} className="flex items-center gap-5">
-                <span aria-hidden="true" className="size-1 rounded-full bg-petrol-gold/70" />
+                <span aria-hidden="true" className="size-1 rounded-full bg-brand/70" />
                 {tech}
               </span>
             ))}

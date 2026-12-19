@@ -57,10 +57,10 @@ export function DevelopmentPhilosophy() {
         className="mt-10 grid gap-4 sm:grid-cols-2"
       >
         {principles.map((principle) => (
-          <article key={principle.title} className="rounded-xl border bg-card p-6">
+          <article key={principle.title} className="rounded-2xl border bg-card p-6 shadow-card">
             <span
               aria-hidden="true"
-              className="flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary"
+              className="flex size-11 items-center justify-center rounded-lg bg-tint text-brand-deep"
             >
               {principle.icon}
             </span>

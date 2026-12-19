@@ -51,7 +51,7 @@ export function ProcessTimeline({
         >
           <span
             aria-hidden="true"
-            className="z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-primary/50 bg-card font-display text-sm font-bold text-primary sm:size-12"
+            className="z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-deep/50 bg-card font-display text-sm font-bold text-brand-deep sm:size-12"
           >
             {stage.number}
           </span>

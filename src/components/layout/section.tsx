@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 
-type SectionBackground = "default" | "muted" | "card" | "deep";
+type SectionBackground = "default" | "alt" | "muted" | "card" | "deep";
 type SectionSpacing = "sm" | "md" | "lg";
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
@@ -15,20 +15,23 @@ export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 
 const backgroundClasses: Record<SectionBackground, string> = {
   default: "",
-  muted: "bg-muted/45",
+  /* Alternate light-section background from the spec. */
+  alt: "bg-[#f3f8ff]",
+  muted: "bg-[#f3f8ff]",
   card: "bg-card border-y",
-  deep: "bg-deep text-deep-foreground",
+  deep: "surface-dark-band text-petrol-foreground",
 };
 
 /**
  * Vertical rhythm applied INSIDE each section (top & bottom padding).
  * Between two adjacent sections the combined paddings form the visual gap,
  * so the spacing never depends on markup order or wrapping elements.
+ * Spec: 96px between sections on desktop, 64px on mobile.
  */
 const spacingClasses: Record<SectionSpacing, string> = {
   sm: "py-8 sm:py-10",
-  md: "py-12 sm:py-14 lg:py-20",
-  lg: "py-14 sm:py-20 lg:py-24",
+  md: "py-16 lg:py-24",
+  lg: "py-16 lg:py-24",
 };
 
 /**
