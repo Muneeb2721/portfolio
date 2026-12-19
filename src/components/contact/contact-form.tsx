@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { budgetOptions, serviceOptions } from "@/data/site";
+import { businessTypeOptions } from "@/data/site";
 import { contactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
 
 type FormStatus = "idle" | "success" | "error";
@@ -68,12 +68,8 @@ export function ContactForm() {
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       fullName: "",
-      email: "",
-      company: "",
-      // "" renders the Radix Select placeholder; the schema requires a real
-      // option before submission, so the cast is contained to this default.
-      service: "" as unknown as ContactFormValues["service"],
-      budget: "",
+      whatsapp: "",
+      businessType: "" as unknown as ContactFormValues["businessType"],
       message: "",
       website: "",
       startedAt: "",
@@ -93,14 +89,10 @@ export function ContactForm() {
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
 
-    // "" means "not selected" for the optional select — send undefined so the
-    // shared schema treats it as omitted.
     const payload = {
       fullName: values.fullName,
-      email: values.email,
-      company: values.company ? values.company : undefined,
-      service: values.service,
-      budget: values.budget ? values.budget : undefined,
+      whatsapp: values.whatsapp,
+      businessType: values.businessType,
       message: values.message,
       website: values.website,
       startedAt: values.startedAt,
@@ -184,7 +176,7 @@ export function ContactForm() {
         Fill in the form and I&apos;ll get back to you personally.
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4">
         {/* Full name */}
         <div className="space-y-2">
           <Label htmlFor="fullName">
@@ -194,7 +186,7 @@ export function ContactForm() {
             id="fullName"
             type="text"
             autoComplete="name"
-            placeholder="Jane Smith"
+            placeholder="Your name"
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
             {...register("fullName")}
@@ -202,67 +194,51 @@ export function ContactForm() {
           <FieldError id="fullName-error" message={errors.fullName?.message} />
         </div>
 
-        {/* Email */}
+        {/* WhatsApp number */}
         <div className="space-y-2">
-          <Label htmlFor="email">
-            Email Address <span className="text-destructive">*</span>
+          <Label htmlFor="whatsapp">
+            WhatsApp Number <span className="text-destructive">*</span>
           </Label>
           <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            placeholder="jane@company.com"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            {...register("email")}
+            id="whatsapp"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+92 3XX XXXXXXX"
+            aria-invalid={Boolean(errors.whatsapp)}
+            aria-describedby={errors.whatsapp ? "whatsapp-error" : undefined}
+            {...register("whatsapp")}
           />
-          <FieldError id="email-error" message={errors.email?.message} />
+          <FieldError id="whatsapp-error" message={errors.whatsapp?.message} />
         </div>
 
-        {/* Company (optional) */}
+        {/* Business type */}
         <div className="space-y-2">
-          <Label htmlFor="company">
-            Company or business <span className="text-muted-foreground">(optional)</span>
-          </Label>
-          <Input
-            id="company"
-            type="text"
-            autoComplete="organization"
-            placeholder="Acme Inc."
-            aria-invalid={Boolean(errors.company)}
-            aria-describedby={errors.company ? "company-error" : undefined}
-            {...register("company")}
-          />
-          <FieldError id="company-error" message={errors.company?.message} />
-        </div>
-
-        {/* Service needed */}
-        <div className="space-y-2">
-          <Label htmlFor="service">
-            Service needed <span className="text-destructive">*</span>
+          <Label htmlFor="businessType">
+            Business Type <span className="text-destructive">*</span>
           </Label>
           <Controller
             control={control}
-            name="service"
+            name="businessType"
             render={({ field }) => (
               <Select
                 value={field.value}
                 onValueChange={(value) => {
                   field.onChange(value);
-                  if (errors.service) clearErrors("service");
+                  if (errors.businessType) clearErrors("businessType");
                 }}
                 disabled={isSubmitting}
               >
                 <SelectTrigger
-                  id="service"
+                  id="businessType"
                   className="w-full"
-                  aria-invalid={Boolean(errors.service)}
-                  aria-describedby={errors.service ? "service-error" : undefined}
+                  aria-invalid={Boolean(errors.businessType)}
+                  aria-describedby={errors.businessType ? "businessType-error" : undefined}
                 >
-                  <SelectValue placeholder="Select a service" />
+                  <SelectValue placeholder="Select your business type" />
                 </SelectTrigger>
                 <SelectContent>
-                  {serviceOptions.map((option) => (
+                  {businessTypeOptions.map((option) => (
                     <SelectItem key={option} value={option}>
                       {option}
                     </SelectItem>
@@ -271,57 +247,19 @@ export function ContactForm() {
               </Select>
             )}
           />
-          <FieldError id="service-error" message={errors.service?.message} />
+          <FieldError id="businessType-error" message={errors.businessType?.message} />
         </div>
 
-        {/* Estimated budget (optional) */}
-        <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="budget">
-            Estimated budget <span className="text-muted-foreground">(optional)</span>
-          </Label>
-          <Controller
-            control={control}
-            name="budget"
-            render={({ field }) => (
-              <Select
-                value={field.value}
-                onValueChange={(value) => {
-                  field.onChange(value);
-                  if (errors.budget) clearErrors("budget");
-                }}
-                disabled={isSubmitting}
-              >
-                <SelectTrigger
-                  id="budget"
-                  className="w-full sm:max-w-xs"
-                  aria-invalid={Boolean(errors.budget)}
-                  aria-describedby={errors.budget ? "budget-error" : undefined}
-                >
-                  <SelectValue placeholder="Not sure yet? That's fine" />
-                </SelectTrigger>
-                <SelectContent>
-                  {budgetOptions.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-          <FieldError id="budget-error" message={errors.budget?.message} />
-        </div>
-
-        {/* Project details */}
-        <div className="space-y-2 sm:col-span-2">
+        {/* Message */}
+        <div className="space-y-2">
           <Label htmlFor="message">
-            Project details <span className="text-destructive">*</span>
+            Message <span className="text-destructive">*</span>
           </Label>
           <Textarea
             id="message"
             rows={6}
             className="min-h-36"
-            placeholder="Tell me a little about what you need, who it's for and any deadlines I should know about…"
+            placeholder="Tell me a little about your business and what you need…"
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : undefined}
             {...register("message")}

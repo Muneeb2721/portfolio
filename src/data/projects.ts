@@ -21,7 +21,7 @@ export const projects: ProjectRecord[] = [
     kind: "professional",
     status: "Professional work · Internal product (authentication required)",
     category: "Web Development",
-    serviceSlugs: ["web-development"],
+    serviceSlugs: ["ai-automation"],
     projectType: "Full-Stack Web Application (Internal)",
     period: "August 2026 — Present · Ongoing",
     role: "Associate Web Developer — built the Amazon Exclusives module and related platform features",
@@ -254,13 +254,13 @@ export const projects: ProjectRecord[] = [
     slug: "vantage",
     title: "Vantage — Internal Real-Estate Acquisitions Platform",
     description:
-      "Internal real-estate acquisitions platform for Ridgehill Holdings — one workspace for finding, researching and evaluating New York City properties, combining listings, public records, investment numbers and AI research reports.",
+      "Internal real-estate acquisitions platform for a US real-estate investment company — one workspace for finding, researching and evaluating New York City properties, combining listings, public records, investment numbers and AI research reports.",
     overview:
-      "Vantage is an internal real-estate acquisitions platform for Ridgehill Holdings: the company's single workspace for finding, researching and evaluating New York City properties to buy. It collects listings and public records — tax, ownership, building permits, violations and neighborhood trends — runs the investment numbers, and uses AI to produce research reports, so the team can decide faster and with better information. My work took place inside this larger, existing product: reworking the neighborhood research section, restoring access to the listing-review screen, reshaping data safely, unblocking releases and carrying client requests from ticket to release. Vantage is private and confidential — this case study stays deliberately high-level, and the interface screenshots it includes are shown with synthetic demonstration data rather than real records.",
+      "Vantage is an internal real-estate acquisitions platform for a US real-estate investment company: their single workspace for finding, researching and evaluating New York City properties to buy. It collects listings and public records — tax, ownership, building permits, violations and neighborhood trends — runs the investment numbers, and uses AI to produce research reports, so the team can decide faster and with better information. My work took place inside this larger, existing product: reworking the neighborhood research section, restoring access to the listing-review screen, reshaping data safely, unblocking releases and carrying client requests from ticket to release. Vantage is private and confidential — this case study stays deliberately high-level, and the interface screenshots it includes are shown with synthetic demonstration data rather than real records.",
     kind: "professional",
     status: "Professional work · Private product (confidential — no public demo)",
     category: "Web Development",
-    serviceSlugs: ["web-development"],
+    serviceSlugs: [],
     projectType: "Full-Stack Web Application (Private)",
     period: "Professional engagement",
     role: "Software Engineer — feature work, fixes and delivery within the existing platform",
@@ -325,7 +325,7 @@ export const projects: ProjectRecord[] = [
     ],
     architecture: {
       summary:
-        "A private full-stack product: a React/Next.js frontend with TypeScript over a Python/FastAPI backend with PostgreSQL, deployed with Docker and GitHub Actions, with AI-produced research reports among its capabilities. Architecture is described at a high level only — the platform and its data belong to Ridgehill Holdings.",
+        "A private full-stack product: a React/Next.js frontend with TypeScript over a Python/FastAPI backend with PostgreSQL, deployed with Docker and GitHub Actions, with AI-produced research reports among its capabilities. Architecture is described at a high level only — the platform and its data belong to the client.",
       decisions: [
         {
           title: "Improvements inside the existing product",
@@ -425,7 +425,7 @@ export const projects: ProjectRecord[] = [
     kind: "professional",
     status: "Professional work · Delivered independently",
     category: "Web Development",
-    serviceSlugs: ["web-development"],
+    serviceSlugs: ["website-package"],
     projectType: "Agency Website (Design to Code)",
     period: "Delivered in 10 working days",
     role: "Solo developer — design interpretation, frontend implementation, API integration and delivery",

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -16,7 +16,7 @@ import { Container } from "./container";
 import { ActionButton } from "./action-button";
 import { ThemeToggle } from "./theme-toggle";
 import { SocialLinks } from "@/components/shared/social-links";
-import { siteConfig } from "@/data/site";
+import { siteConfig, whatsapp } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
@@ -71,11 +71,22 @@ export function SiteHeader() {
 
             <div className="flex items-center gap-2 sm:gap-3">
               <ActionButton
-                href="/contact"
+                href={whatsapp.href}
+                external
                 size="sm"
                 className="hidden sm:inline-flex"
               >
-                Let&apos;s Talk
+                <MessageCircle aria-hidden="true" className="size-4" />
+                WhatsApp Me
+              </ActionButton>
+              <ActionButton
+                href={whatsapp.href}
+                external
+                size="icon"
+                aria-label="Chat with me on WhatsApp"
+                className="sm:hidden"
+              >
+                <MessageCircle aria-hidden="true" className="size-5" />
               </ActionButton>
 
               <Sheet open={open} onOpenChange={setOpen}>

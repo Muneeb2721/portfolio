@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { PageLayout } from "@/components/layout/page-layout";
 import { HomeHero } from "@/components/home/home-hero";
+import { OffersSection } from "@/components/home/offers-section";
+import { WhyWorkWithMe } from "@/components/home/why-work-with-me";
 import { ExpertisePreview } from "@/components/home/expertise-preview";
 import { FeaturedProjectsSection } from "@/components/home/featured-projects-section";
-import { ServicesPreview } from "@/components/home/services-preview";
 import { ProcessPreview } from "@/components/home/process-preview";
 import { ExperiencePreview } from "@/components/home/experience-preview";
 import { CTASection } from "@/components/shared/cta-section";
@@ -11,7 +12,7 @@ import { CTASection } from "@/components/shared/cta-section";
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Muneeb Nadeem — software engineer focused on full-stack web applications and product development. Case studies for HL Central, Vantage and SSGMindForge, plus services and a transparent 7-stage process.",
+    "Solo web developer in Lahore building websites for local businesses — restaurants, car wash services, fashion brands and clinics. Website, hosting, domain and WhatsApp ordering in one package.",
   alternates: { canonical: "/" },
 };
 
@@ -19,9 +20,10 @@ export default function HomePage() {
   return (
     <PageLayout>
       <HomeHero />
-      <ExpertisePreview />
+      <OffersSection />
+      <WhyWorkWithMe />
       <FeaturedProjectsSection />
-      <ServicesPreview />
+      <ExpertisePreview />
       <ProcessPreview />
       <ExperiencePreview />
       <div data-reveal>

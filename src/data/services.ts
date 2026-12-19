@@ -1,484 +1,205 @@
 import type { ServiceRecord } from "./types";
 
 /* ================================================================== */
-/* Services — the four offering categories.                            */
+/* Services — the offer for local businesses in Lahore.                */
 /*                                                                     */
-/* Services describe what is offered; projects describe what has been  */
-/* done. Where no genuine project evidence exists yet (e.g. digital    */
-/* marketing), the related-projects section is honestly omitted.       */
+/* One lead offer: the Website Package for restaurants, car wash      */
+/* services, fashion brands and clinics. No prices are shown anywhere  */
+/* — every engagement gets one clear, fixed quote in writing after a  */
+/* short chat. AI Automation exists only as a small optional add-on   */
+/* to the Website Package, not a standalone service.                   */
 /* ================================================================== */
 
 export const services: ServiceRecord[] = [
   {
-    slug: "web-development",
-    title: "Web Development",
-    icon: "Code2",
+    slug: "website-package",
+    title: "Website Package",
+    icon: "Package",
     summary:
-      "Modern, responsive websites and web applications — from business sites and landing pages to full-stack apps with APIs, databases and integrations.",
+      "A complete website for your local business: the site itself, 1 year of hosting, domain setup, WhatsApp ordering or booking, and 3 months of free changes.",
     description: [
-      "I build web products with the stack I use in professional product work every day: Next.js, TypeScript and Tailwind CSS on the frontend, Node.js on the backend. That means fast pages, clean code and interfaces that work properly on every device — not a theme pushed live and forgotten.",
-      "Whether you need a first professional presence for your business, a landing page that converts, or a custom application with accounts, data and integrations, the approach is the same: agree the scope precisely, build in reviewable increments, and hand over something you fully own.",
+      "The Website Package is one clear offer for local businesses in Lahore: everything you need to be online and taking orders or bookings, delivered by one developer you deal with directly. It includes the website itself, a year of hosting, your domain setup, WhatsApp ordering or booking built in, and 3 months of free changes after launch.",
+      "There are no agency layers and no middlemen. After a short chat about your business you receive one clear, fixed quote in writing — the price isn't listed here because it depends on what your business actually needs, and you never get surprise invoices mid-project.",
     ],
     audience: [
-      "Small businesses that need a professional, fast website",
-      "Founders validating an idea with a landing page or MVP",
-      "Teams that need custom features, dashboards or integrations built",
-      "Anyone tired of a slow, broken or outdated site",
+      "Restaurants that want customers browsing the menu and sending orders straight to WhatsApp",
+      "Car wash services that want time-slot booking without phone tag",
+      "Fashion brands that want a catalog customers can browse and order from",
+      "Clinics that want service info, timings and appointment requests in one place",
+      "Any small local business that needs a professional, fast website",
     ],
     problems: [
-      "A website that looks dated or breaks on mobile",
-      "Manual work that a web app or integration could automate",
-      "No way for customers to find, contact or buy from you online",
-      "An existing project that needs features built properly",
+      "Customers can't find reliable information about your business online",
+      "Orders and bookings arrive only when someone answers the phone",
+      "An old website that looks unprofessional on mobile",
+      "No way for customers to reach you outside working hours",
     ],
     capabilities: [
       {
-        title: "Business websites & landing pages",
+        title: "Your business website",
         description:
-          "Fast, responsive, SEO-aware sites built to present your business clearly and convert visitors into enquiries.",
+          "A fast, mobile-first website with your menu, services or catalog — built around how your customers actually use it.",
       },
       {
-        title: "Full-stack web applications",
+        title: "1 year of hosting included",
         description:
-          "Applications with authentication, roles, dashboards and business logic — scoped and built end-to-end.",
+          "Your site stays online for a full year — setup, deployment and renewals are handled for you.",
       },
       {
-        title: "Frontend engineering",
+        title: "Domain setup",
         description:
-          "Component-driven interfaces with React and Next.js: accessible, responsive and maintainable.",
+          "A professional address like yourbusiness.com, registered and connected for you.",
       },
       {
-        title: "Backend, APIs & databases",
+        title: "WhatsApp ordering or booking",
         description:
-          "REST APIs, data modelling with Prisma, and databases sized honestly for your stage — no over-engineering.",
+          "Customers browse and send orders — or book a time slot — straight to your WhatsApp. No app for them to install, no commission per order.",
       },
       {
-        title: "Authentication & user management",
+        title: "3 months of free changes",
         description:
-          "Secure sign-in, role-based access and user flows implemented with proven libraries.",
-      },
-      {
-        title: "Third-party integrations",
-        description:
-          "External services connected cleanly into your product — from marketplace and listing APIs to email systems and file storage.",
+          "Menu prices, photos, opening hours — small updates are made for you, free, for the first 3 months after launch.",
       },
     ],
     deliverables: [
-      "A responsive, accessible website or application built to the agreed scope",
-      "Deployed to your hosting (e.g. Vercel or Render) — you own the account and the code",
-      "Source code in a Git repository with sensible commit history",
-      "Environment and setup documentation",
-      "A handover walkthrough so you can manage content confidently",
+      "Your website, live on your own domain",
+      "Hosting for a full year, set up and managed",
+      "WhatsApp ordering or booking working end to end",
+      "Source code and accounts you fully own",
+      "A short walkthrough so you know how to request changes",
     ],
     technologies: [
       {
-        group: "Frontend",
-        items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+        group: "Website",
+        items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       },
       {
-        group: "Backend & Data",
-        items: ["Node.js", "Express", "REST APIs", "Prisma", "PostgreSQL", "MongoDB"],
+        group: "Hosting & domain",
+        items: ["Vercel hosting", "Domain registration & DNS"],
       },
       {
-        group: "Platform",
-        items: ["Git", "GitHub", "Docker", "GitHub Actions", "Vercel", "Render"],
+        group: "Ordering & booking",
+        items: ["WhatsApp deep links", "Order & booking flows"],
       },
     ],
     workflow: [
       {
-        title: "Discovery & scoping",
+        title: "Free chat",
         description:
-          "We define goals, pages/features and acceptance criteria, then fix the scope in writing.",
+          "A short call or WhatsApp conversation about your business and what you need — no obligation.",
       },
       {
-        title: "Structure & design direction",
+        title: "Fixed quote in writing",
         description:
-          "Sitemap, wireframe-level structure and a visual direction that fits your brand.",
+          "One clear quote for the agreed scope. Nothing starts until you approve it.",
       },
       {
-        title: "Implementation",
+        title: "Build & preview",
         description:
-          "Iterative builds with preview links so you see real progress, not promises.",
+          "Your site is built in increments, with a preview link you can open and react to.",
       },
       {
-        title: "Review & refinement",
+        title: "Launch",
         description:
-          "Structured feedback rounds covering content, responsive behaviour and accessibility.",
+          "Domain, hosting and WhatsApp ordering set up — your site goes live.",
       },
       {
-        title: "Launch & handover",
+        title: "3 months of free changes",
         description:
-          "Deployment, documentation and a walkthrough — plus an agreed support window.",
+          "Small updates are made for you at no cost while your business settles in.",
       },
     ],
     faqs: [
       {
-        question: "Can you redesign or extend my existing website?",
+        question: "What does it cost?",
         answer:
-          "Usually, yes. It starts with a short review of the current site and stack. Sometimes the honest recommendation is to rebuild; often we can extend what exists. You'll get a straight answer either way.",
+          "It depends on what your business needs, which is why no price is listed here. After a short free chat you get one fixed quote in writing — and that's what you pay, no surprise invoices mid-project.",
       },
       {
-        question: "Do you build WordPress sites?",
+        question: "What happens after the 3 free months?",
         answer:
-          "Yes — I have professional experience building websites with WordPress. When the project suits it, I recommend the modern stack (Next.js and TypeScript) for speed and maintainability, and I'll be upfront about which option fits your case better.",
+          "Small changes after that are handled with a simple, agreed per-change arrangement — or you can make them yourself using the walkthrough you receive. Either way, the site, domain and hosting are yours.",
       },
       {
-        question: "Who owns and hosts the website afterwards?",
+        question: "Who owns the website, domain and hosting?",
         answer:
-          "You do — fully. I deploy to hosting accounts in your name (typically Vercel), and the repository, domain and data are all yours. No lock-in.",
-      },
-    ],
-    relatedProjects: ["hl-central", "ssgmindforge", "vantage"],
-    relatedServices: ["crm-solutions", "ai-automation"],
-  },
-  {
-    slug: "digital-marketing",
-    title: "Digital Marketing",
-    icon: "Megaphone",
-    summary:
-      "Practical digital presence support: social media management, Google Business Profile optimisation and SEO fundamentals — with honest expectations, never guaranteed results.",
-    description: [
-      "A good website is only useful if people can find it, and a business that shows up consistently online earns trust before the first conversation. I offer grounded digital marketing support: keeping your profiles active and consistent, making your Google Business Profile work properly, and applying SEO fundamentals that compound over time.",
-      "To be direct about expectations: no one can honestly guarantee rankings, leads or revenue — anyone who does is selling you something. What I provide is consistent execution, transparent reporting of what was done and what the data shows, and recommendations based on evidence rather than hype.",
-    ],
-    audience: [
-      "Local businesses that want to be found in their area",
-      "Service providers building a consistent online presence",
-      "Teams without the time to post, update and check profiles regularly",
-    ],
-    problems: [
-      "Social profiles that go quiet for weeks at a time",
-      "A Google Business Profile that's incomplete or gathering stale reviews",
-      "Uncertainty about why the site gets so little traffic",
-      "Marketing activity that stops whenever things get busy",
-    ],
-    capabilities: [
-      {
-        title: "Social media management",
-        description:
-          "Content planning, simple calendars and consistent publishing on the platforms that matter to your audience.",
+          "You do, fully. Accounts are created in your name and handed over with a walkthrough. No lock-in.",
       },
       {
-        title: "Google Business Profile optimisation",
-        description:
-          "Complete, accurate profiles: categories, services, photos, posts and review response workflows.",
-      },
-      {
-        title: "SEO fundamentals",
-        description:
-          "Technical basics, on-page structure and keyword-informed content decisions — the unglamorous work that compounds.",
-      },
-      {
-        title: "Campaign support",
-        description:
-          "Setup, tracking and honest post-campaign summaries for simple promotional campaigns.",
-      },
-      {
-        title: "Digital presence audit",
-        description:
-          "A prioritised report of what's broken or missing across your profiles and site, with a practical action list.",
-      },
-    ],
-    deliverables: [
-      "An agreed content calendar you can see and approve",
-      "Consistently published posts and updated profiles",
-      "An optimised, verified Google Business Profile",
-      "An audit report with prioritised, plain-language recommendations",
-      "A monthly summary of activity and observable metrics (for ongoing engagements)",
-    ],
-    technologies: [
-      {
-        group: "Profiles & Publishing",
-        items: ["Google Business Profile", "Meta Business Suite", "Scheduling tools"],
-      },
-      {
-        group: "Measurement",
-        items: ["Google Analytics", "Google Search Console"],
-      },
-      {
-        group: "Content",
-        items: ["Keyword research tools", "Canva basics"],
-      },
-    ],
-    workflow: [
-      {
-        title: "Audit & goals",
-        description:
-          "Review your current presence, agree what success looks like and what platforms actually fit your audience.",
-      },
-      {
-        title: "Planning",
-        description:
-          "Build the content calendar, keyword focus and profile checklist for the coming period.",
-      },
-      {
-        title: "Execution",
-        description:
-          "Publish, optimise and update on the agreed rhythm — visible in a shared tracker.",
-      },
-      {
-        title: "Review",
-        description:
-          "Monthly review of activity and metrics: what worked, what didn't, what to adjust.",
-      },
-      {
-        title: "Iterate",
-        description:
-          "Double down on what the evidence supports and drop what it doesn't.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Can you guarantee first-page rankings on Google?",
+        question: "Can we meet in person first?",
         answer:
-          "No — and I'd be sceptical of anyone who does. Search rankings depend on competition, content quality, domain history and factors outside anyone's control. I follow established best practices, measure honestly and report what actually happens.",
-      },
-      {
-        question: "Which platforms do you manage?",
-        answer:
-          "Whatever genuinely fits your audience — that's decided in the audit, not assumed. For most small local businesses, a well-maintained Google Business Profile plus one or two active social platforms beats being half-present everywhere.",
-      },
-      {
-        question: "Do you run paid ad campaigns?",
-        answer:
-          "I support setup and tracking for simple campaigns. Full media-buying management isn't something I currently offer — and I'd rather tell you that than stretch beyond what I can do well.",
+          "Yes — I'm based in Lahore and happy to meet before we start. Otherwise WhatsApp works just as well.",
       },
     ],
-    relatedProjects: [],
-    relatedServices: ["web-development", "ai-automation"],
-  },
-  {
-    slug: "crm-solutions",
-    title: "CRM Solutions",
-    icon: "Users",
-    summary:
-      "CRM setup, configuration and customisation that matches how your team actually sells — pipelines, workflows and integrations without the bloat.",
-    description: [
-      "Most CRM projects fail for unglamorous reasons: the tool is more complex than the team, the pipeline doesn't match how deals really progress, and data arrives dirty. I set up and configure CRMs the other way around — starting from your actual sales process and configuring the system to fit it.",
-      "That includes choosing an appropriate tool for your size and budget, configuring pipelines and fields, importing and cleaning your existing data, and documenting everything so your team actually uses what was built.",
-    ],
-    audience: [
-      "Small teams tracking customers and leads in spreadsheets",
-      "Businesses adopting a CRM for the first time",
-      "Teams with a CRM that nobody maintains or trusts",
-    ],
-    problems: [
-      "Leads buried in inboxes, chats and spreadsheets",
-      "No shared visibility of which deals are where and who owns them",
-      "Follow-ups that depend on someone remembering",
-      "Duplicate, outdated customer data nobody dares clean up",
-    ],
-    capabilities: [
-      {
-        title: "CRM selection & setup",
-        description:
-          "Honest advice on which tool fits your size and budget, followed by a clean initial setup.",
-      },
-      {
-        title: "Pipeline & stage configuration",
-        description:
-          "Pipelines modelled on how your deals actually progress, with stages your team will keep updated.",
-      },
-      {
-        title: "Customer & lead workflows",
-        description:
-          "Automations for assignment, reminders and follow-ups so nothing falls through the cracks.",
-      },
-      {
-        title: "Data import & cleanup",
-        description:
-          "Your spreadsheets migrated with validation, deduplication and a review report.",
-      },
-      {
-        title: "Integrations",
-        description:
-          "Connections to email, website forms and other tools so records stay current automatically.",
-      },
-      {
-        title: "Team onboarding",
-        description:
-          "A short live walkthrough plus written guides that survive staff changes.",
-      },
-    ],
-    deliverables: [
-      "A configured CRM with pipelines, fields and workflows agreed in advance",
-      "Imported, deduplicated data with a validation report",
-      "Working automations for reminders and follow-ups",
-      "Integrations with your website forms and email where applicable",
-      "Team training session and written documentation",
-    ],
-    technologies: [
-      {
-        group: "CRMs",
-        items: ["HubSpot", "Zoho CRM", "Pipedrive (basics)"],
-      },
-      {
-        group: "Lightweight alternatives",
-        items: ["Notion", "Airtable"],
-      },
-      {
-        group: "Connections",
-        items: ["Website forms & APIs", "Email integrations", "Zapier / n8n"],
-      },
-    ],
-    workflow: [
-      {
-        title: "Process audit",
-        description:
-          "Map how leads and customers actually move through your business today.",
-      },
-      {
-        title: "Setup & configuration",
-        description:
-          "Configure the CRM to match that process — not the other way around.",
-      },
-      {
-        title: "Import & customisation",
-        description:
-          "Migrate and clean existing data; add the fields and views your team needs.",
-      },
-      {
-        title: "Training & handover",
-        description:
-          "Walk the team through daily use with documentation they can return to.",
-      },
-      {
-        title: "Review & iteration",
-        description:
-          "Check adoption after a few weeks and adjust stages or automations based on reality.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Which CRM should we use?",
-        answer:
-          "It depends on your team size, budget and sales process. After a short audit I'll recommend one option with reasoning — and if a spreadsheet-plus-automation setup is genuinely enough for now, I'll tell you that too.",
-      },
-      {
-        question: "Can you migrate our existing spreadsheet data?",
-        answer:
-          "Yes. Data is cleaned and mapped to the new structure, duplicates are flagged for review, and you receive a validation report before anything is committed.",
-      },
-      {
-        question: "Will the team actually use it?",
-        answer:
-          "Adoption is a design problem. I keep the configuration as simple as the process allows, train the team directly, and check in after a few weeks to adjust anything that isn't sticking.",
-      },
-    ],
-    relatedProjects: [],
-    relatedServices: ["web-development", "ai-automation"],
+    relatedProjects: ["ssgmindforge"],
+    relatedServices: ["ai-automation"],
   },
   {
     slug: "ai-automation",
     title: "AI Automation",
     icon: "Bot",
     summary:
-      "AI chatbots and workflow automations that remove repetitive work — from customer-facing assistants grounded in your own content to integrations between your tools. Built pragmatically, scoped honestly.",
+      "An optional add-on to the Website Package: a chatbot that answers your customers' common questions automatically — and hands over to you when it's unsure.",
     description: [
-      "AI is genuinely useful for a specific class of problems: repetitive questions, routine drafting and moving data between tools that were never designed to talk to each other. I build focused solutions for exactly those problems — a support assistant that answers from your documented knowledge, an automation that turns form submissions into CRM records, a workflow that stops someone copy-pasting between tabs every morning.",
-      "I don't oversell this. Every engagement starts with identifying whether the task actually suits automation, prototyping small, and being clear about what the system can and cannot do. The best automation is the one you stop noticing because it just works.",
+      "This is a small, optional add-on to the Website Package — not a standalone service. It exists for one situation: your business gets the same questions again and again (opening hours, location, prices, availability), and answering each one by hand eats your day.",
+      "The add-on gives your website an assistant that answers those common questions automatically, using only the information you provide. When it isn't sure, it says so and hands the conversation over to you — it never invents answers.",
     ],
     audience: [
-      "Businesses answering the same customer questions every day",
-      "Teams moving data manually between tools",
-      "Operations that want faster first responses without losing accuracy",
+      "Businesses answering the same questions repeatedly on WhatsApp",
+      "Owners who can't always reply within minutes during busy hours",
     ],
     problems: [
-      "Support staff repeatedly answering identical questions",
-      "Copy-paste data entry between your website, CRM and spreadsheets",
-      "Slow response times outside working hours",
-      "AI tools adopted with hype and abandoned without guardrails",
+      "The same questions about hours, prices and availability arrive every day",
+      "Replies get slow during busy hours and customers go elsewhere",
     ],
     capabilities: [
       {
-        title: "AI chatbots",
+        title: "FAQ answering",
         description:
-          "Customer-facing assistants grounded strictly in your own content, with sources shown and honest escalation when unsure.",
+          "Answers to your most common questions, grounded strictly in the information you provide.",
       },
       {
-        title: "Workflow automation",
+        title: "Handover when unsure",
         description:
-          "Connecting your existing tools so repetitive multi-step tasks happen automatically and reliably.",
-      },
-      {
-        title: "Lead capture & qualification",
-        description:
-          "Structured intake flows that turn enquiries into complete, usable records in the system you already use.",
-      },
-      {
-        title: "Content drafting assistance",
-        description:
-          "Templates and AI-assisted first drafts for routine communications — always with human review.",
-      },
-      {
-        title: "Internal tool integrations",
-        description:
-          "APIs, webhooks and scripts that make your current stack behave like one system.",
+          "The assistant admits when it doesn't know and hands the conversation to you instead of guessing.",
       },
     ],
     deliverables: [
-      "A working chatbot or automation, prototyped before full build",
-      "Knowledge base structure and content guidance (for assistants)",
-      "Documentation of what the system does, its limits and its escalation paths",
-      "Monitoring and review setup so quality is observable",
-      "A handover walkthrough for your team",
+      "A working assistant for your common questions",
+      "A documented list of what it can and cannot answer",
     ],
     technologies: [
       {
         group: "AI",
-        items: ["OpenAI-compatible LLM APIs", "Claude-assisted implementation workflows", "Prompt engineering"],
-      },
-      {
-        group: "Integration",
-        items: ["REST APIs", "Webhooks", "Node.js scripts", "Queues (Redis / BullMQ)"],
+        items: ["OpenAI-compatible LLM APIs", "Prompt engineering"],
       },
     ],
     workflow: [
       {
-        title: "Identify & prioritise",
+        title: "Collect questions",
         description:
-          "Find the tasks that genuinely suit automation and rank them by time saved and risk.",
+          "We list the questions your customers actually ask.",
       },
       {
-        title: "Prototype",
+        title: "Small pilot",
         description:
-          "Build a small pilot on one real use case before committing to the full build.",
+          "The assistant is prototyped against the real list before anything is committed.",
       },
       {
-        title: "Build & integrate",
+        title: "Live with handover",
         description:
-          "Implement the automation and connect it to your tools with proper error handling.",
-      },
-      {
-        title: "Test with real cases",
-        description:
-          "Validate against real scenarios, with explicit failure modes and escalation paths.",
-      },
-      {
-        title: "Launch, monitor, refine",
-        description:
-          "Go live with monitoring; review quality regularly and tighten as needed.",
+          "It goes live answering common questions, handing anything unusual to you.",
       },
     ],
     faqs: [
       {
-        question: "Will the chatbot make things up?",
+        question: "Will it make things up?",
         answer:
-          "Not by design. Assistants I build are grounded in your own content: they answer only from your curated material, show sources, and explicitly say when they don't know — offering a human handoff instead of a guess.",
-      },
-      {
-        question: "Which AI model do you use?",
-        answer:
-          "Whichever fits the task and budget at build time — providers change frequently. What stays stable is the architecture: grounded retrieval, clear escalation and monitoring.",
-      },
-      {
-        question: "What happens to my data?",
-        answer:
-          "We clarify exactly what content is sent to which provider before anything is built. Sensitive data stays out of prompts by design, and the data flow is documented in your handover.",
+          "Not by design. It answers only from information you give it, and hands over to you when it's unsure.",
       },
     ],
-    relatedProjects: [],
-    relatedServices: ["web-development", "crm-solutions"],
+    relatedProjects: ["hl-central"],
+    relatedServices: ["website-package"],
   },
 ];
 

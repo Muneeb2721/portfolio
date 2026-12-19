@@ -25,19 +25,14 @@ export interface DeliveryResult {
 
 /** Human-readable plain-text summary used as the Resend email body. */
 function formatInquiryText(data: ContactFormValues, receivedAt: string): string {
-  const company = data.company?.trim() ? data.company.trim() : "—";
-  const budget = data.budget ? data.budget : "Not specified";
-
   return [
     "New project inquiry from the portfolio contact form",
     "------------------------------------------------------------",
-    `Name:     ${data.fullName}`,
-    `Email:    ${data.email}`,
-    `Company:  ${company}`,
-    `Service:  ${data.service}`,
-    `Budget:   ${budget}`,
+    `Name:          ${data.fullName}`,
+    `WhatsApp:      ${data.whatsapp}`,
+    `Business type: ${data.businessType}`,
     "",
-    "Project details:",
+    "Message:",
     data.message,
     "",
     `Received: ${receivedAt}`,
@@ -119,7 +114,7 @@ async function deliverToLocalDevLog(
     const line = `${JSON.stringify({ ...data, receivedAt, channel: "local-dev-log" })}\n`;
     await appendFile(filePath, line, "utf8");
     console.log(
-      `[contact-delivery] Inquiry from ${data.email} appended to ${filePath}`
+      `[contact-delivery] Inquiry from ${data.whatsapp} appended to ${filePath}`
     );
     return { delivered: true, channel: "local-dev-log" };
   } catch (error) {

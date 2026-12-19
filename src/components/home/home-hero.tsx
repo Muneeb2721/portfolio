@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BadgeCheck } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ActionButton } from "@/components/layout/action-button";
 import { siteConfig } from "@/data/site";
@@ -48,17 +49,26 @@ export function HomeHero() {
           </p>
 
           <h1 className="hero-enter font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance [--reveal-delay:160ms] sm:text-5xl lg:text-6xl">
-            Building full-stack web applications, from interface to database.
+            I build websites that bring local businesses more orders and
+            bookings.
           </h1>
 
           <p className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-deep-muted [--reveal-delay:240ms]">
-            I&apos;m a software engineer focused on full-stack web applications
-            and product development — frontend interfaces, backend
-            functionality, API integrations and data-driven features, taken
-            from requirements through testing and release.
+            I&apos;m a solo web developer in Lahore, so you work directly with
+            me — no agency, no middlemen. Your website is built, launched and
+            looked after by the same person you talk to from day one.
           </p>
 
-          <div className="hero-enter mt-9 flex flex-col gap-3 [--reveal-delay:320ms] sm:flex-row">
+          <p className="hero-enter mt-5 flex items-center gap-2.5 text-sm font-medium text-deep-foreground/90 [--reveal-delay:300ms]">
+            <BadgeCheck
+              aria-hidden="true"
+              className="size-4.5 shrink-0 text-secondary"
+            />
+            Associate Web Developer building full-stack products used by US
+            companies.
+          </p>
+
+          <div className="hero-enter mt-9 flex flex-col gap-3 [--reveal-delay:360ms] sm:flex-row">
             <ActionButton
               href="/projects"
               size="lg"
@@ -76,7 +86,7 @@ export function HomeHero() {
             </ActionButton>
           </div>
 
-          <div className="hero-enter mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-deep-muted [--reveal-delay:400ms]">
+          <div className="hero-enter mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-deep-muted [--reveal-delay:440ms]">
             <span className="font-medium uppercase tracking-wider text-deep-muted/70">
               Core toolkit
             </span>

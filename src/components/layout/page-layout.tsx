@@ -1,12 +1,14 @@
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { RevealController } from "@/components/motion/reveal-controller";
+import { FloatingWhatsApp } from "@/components/shared/floating-whatsapp";
 
 /**
  * Shared page shell: sticky header, flexible main (keeps the footer pinned
  * to the bottom on short pages via min-h-screen flex) and the global footer.
  * Mounts the one-shot scroll-reveal driver once so every page gets the same
- * entrance system without per-page wiring.
+ * entrance system without per-page wiring. The floating WhatsApp shortcut is
+ * mounted here so it appears on every page on mobile-width screens.
  */
 export function PageLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +19,7 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <FloatingWhatsApp />
     </div>
   );
 }

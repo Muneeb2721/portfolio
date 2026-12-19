@@ -71,19 +71,11 @@ export const whatsapp = {
   href: "https://wa.me/923020450118",
 };
 
-export const serviceOptions = [
-  "Web Development",
-  "Digital Marketing",
-  "CRM Solutions",
-  "AI Automation",
-  "Multiple Services",
-  "Other / Not Sure Yet",
-] as const;
-
-export const budgetOptions = [
-  "Not sure yet",
-  "Under $1,000",
-  "$1,000 – $5,000",
-  "$5,000 – $10,000",
-  "$10,000+",
+/** Business types served by the Website Package (contact form select). */
+export const businessTypeOptions = [
+  "Restaurant",
+  "Car Wash Service",
+  "Fashion Brand",
+  "Clinic",
+  "Other",
 ] as const;

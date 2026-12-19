@@ -1,65 +1,63 @@
+import { Briefcase, GraduationCap } from "lucide-react";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { StatsGrid } from "@/components/shared/stats-grid";
-import { SampleBadge } from "@/components/shared/sample-badge";
 import { ActionButton } from "@/components/layout/action-button";
-import { experienceEntries, experienceKindLabels } from "@/data/experience";
-import { getPortfolioStats } from "@/data/expertise";
+import { experienceEntries } from "@/data/experience";
 
 /**
- * Verified career milestones with explicit attribution: employment,
- * internships, education and personal projects are always distinguishable.
- * Only countable facts appear in the stats (no invented metrics).
- *
- * Reveal behavior (RevealController): heading first, then the stat cards
- * (digits count up once), the experience cards and the timeline link.
+ * Compact background strip for the homepage: one line per verified role or
+ * degree. The full experience timeline and education live on the About page.
  */
 export function ExperiencePreview() {
-  const stats = getPortfolioStats();
-
   return (
     <Section background="muted" spacing="lg">
-      <div data-reveal>
-        <SectionHeading
-          eyebrow="Background"
-          title="Experience you can inspect."
-          description="Verified roles and education — and every case study shows exactly what I contributed."
-        />
-      </div>
-
-      <StatsGrid stats={stats} animate revealGroup className="mt-10" />
-
-      <ul data-reveal-group className="mt-10 grid gap-4 sm:grid-cols-2">
-        {experienceEntries.map((entry) => (
-          <li
-            key={entry.id}
-            className="rounded-xl border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-primary/30 bg-accent/50 px-3 py-1 text-xs font-medium text-accent-foreground">
-                {experienceKindLabels[entry.kind]}
-              </span>
-              {entry.current ? (
-                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  Current
-                </span>
-              ) : null}
-              {entry.isSample ? <SampleBadge /> : null}
-            </div>
-            <h3 className="mt-3 font-display text-base font-semibold tracking-tight">
-              {entry.title}
-            </h3>
-            <p className="mt-0.5 text-sm text-primary">
-              {entry.organization} · {entry.period}
+      <div
+        data-reveal
+        className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8"
+      >
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Background
             </p>
-          </li>
-        ))}
-      </ul>
-
-      <div data-reveal className="mt-8 [--reveal-delay:200ms]">
-        <ActionButton href="/about" variant="text" withArrow className="group/cta">
-          See the full timeline
-        </ActionButton>
+            <ul className="mt-4 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3">
+              {experienceEntries.map((entry) => (
+                <li
+                  key={entry.id}
+                  className="flex items-center gap-2.5 text-foreground/85"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-primary"
+                  >
+                    {entry.kind === "education" ? (
+                      <GraduationCap className="size-4" />
+                    ) : (
+                      <Briefcase className="size-4" />
+                    )}
+                  </span>
+                  <span>
+                    <span className="font-medium text-foreground">
+                      {entry.title}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {" "}
+                      · {entry.organization}
+                      {entry.current ? " (current)" : ""}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ActionButton
+            href="/about"
+            variant="outline"
+            withArrow
+            className="group/cta shrink-0"
+          >
+            Full background
+          </ActionButton>
+        </div>
       </div>
     </Section>
   );
