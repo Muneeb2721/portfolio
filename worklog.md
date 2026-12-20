@@ -548,3 +548,18 @@ Verification (all executed): eslint exit 0; dev.log all 200s incl. recompiles. B
 
 Stage Summary:
 - The offers/Website-Package section no longer exists on the home page; its component file is removed. The page opens hero → why-work-with-me with no layout or spacing regressions, and the identical WebsitePackagePanel continues to serve /services. Lint clean, zero console errors, no horizontal overflow on desktop or mobile.
+
+---
+Task ID: 35 (Home page — removed section restored as the Services section)
+Agent: main (Z.ai Code)
+Task: User: "Add the services section in home page that were deleted or removed" — bring back the section removed in Task 34 (the Website-Package offer panel). The home page never had any other services section (verified via worklog + current page), so this is a restore, relabelled "Services" to match the user's wording.
+
+Work Log:
+- Created src/components/home/services-section.tsx exporting ServicesSection — identical structure to the deleted offers-section (Section spacing="lg" → SectionHeading → WebsitePackagePanel in a data-reveal-group), with the eyebrow changed "Offers" → "Services" and the title/description kept exactly as before ("One package, everything included." + the one-clear-offer description). Doc comment records the restore lineage.
+- src/app/page.tsx: <ServicesSection /> inserted in the section's original position — HomeHero → ServicesSection → WhyWorkWithMe → FeaturedProjects → Expertise → Process → Experience → CTA.
+- WebsitePackagePanel remains the shared component (also on /services); no shared files touched.
+
+Verification (all executed): eslint exit 0; dev.log all 200s. Browser @1440: DOM order of main = hero, "One package, everything included.", "One person from first call to launch.", "What your website could do.", expertise, process, experience, CTA — restored section sits directly after the hero; eyebrow "Services", package title, panel content ("WhatsApp ordering or booking", "Restaurants") all present; scrollWidth 1440 (no overflow). @375 mobile: eyebrow + title present, panel confirmed via case-insensitive check (title is CSS-uppercased, so the literal "THE WEBSITE PACKAGE" string is not in textContent), scrollWidth 375 (no overflow). agent-browser errors = empty; console = dev info only. Screenshots: /tmp/services-restored-desktop.png (both panels + WhatsApp Me / See full details CTAs), /tmp/services-restored-heading.png (SERVICES eyebrow + gradient title after the hero), /tmp/services-restored-mobile.png (hero flows into the section at 375px).
+
+Stage Summary:
+- The previously removed Website-Package section is back on the home page in its original spot after the hero, now labelled SERVICES with unchanged copy and the same shared panel /services uses. Lint clean, zero errors, no overflow on desktop or mobile.
