@@ -236,6 +236,24 @@
     --grad-to: #ffffff;
   }
 
+  /* --- Dot-grid overlay for the dark band ------------------------------
+     The dot texture previously shipped as .surface-petrol-dots (1.3px
+     dots of rgba(125,205,255,0.19) on a 29px grid), restored ON TOP of
+     the existing #002E47 base + top-right glow. Pair with
+     .surface-dark-band; only the texture is added — the band colours
+     stay exactly as the spec defines them. */
+  .surface-dark-band.with-dots {
+    background-image:
+      radial-gradient(rgba(125, 205, 255, 0.19) 1.3px, transparent 1.7px),
+      radial-gradient(
+        115% 160% at 100% 0%,
+        rgba(57, 180, 239, 0.35) 0%,
+        rgba(57, 180, 239, 0.14) 34%,
+        transparent 64%
+      );
+    background-size: 29px 29px, 100% 100%;
+  }
+
   /* --- Split gradient heading text -------------------------------------
      The trailing words of a section heading render as a left-to-right
      gradient. Light sections: #058FD1 → #111827. Dark bands override

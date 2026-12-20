@@ -135,7 +135,7 @@ export function PageBanner({
   return (
     <section
       className={cn(
-        "surface-dark-band relative overflow-hidden border-b border-petrol-border text-petrol-foreground",
+        "surface-dark-band with-dots relative overflow-hidden border-b border-petrol-border text-petrol-foreground",
         className
       )}
       aria-labelledby="page-banner-title"

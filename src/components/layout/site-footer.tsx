@@ -18,7 +18,7 @@ export function SiteFooter() {
   const services = getAllServices();
 
   return (
-    <footer className="surface-dark-band mt-auto border-t border-petrol-border pb-[env(safe-area-inset-bottom)] text-petrol-foreground">
+    <footer className="surface-dark-band with-dots mt-auto border-t border-petrol-border pb-[env(safe-area-inset-bottom)] text-petrol-foreground">
       <Container className="py-12 lg:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Introduction */}

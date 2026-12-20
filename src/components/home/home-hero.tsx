@@ -19,7 +19,7 @@ export function HomeHero() {
   const coreTech = technologyGroups[0].items.slice(0, 5);
 
   return (
-    <section className="surface-dark-band relative overflow-hidden text-petrol-foreground">
+    <section className="surface-dark-band with-dots relative overflow-hidden text-petrol-foreground">
       {/* Extra top padding clears the floating pill navbar, which overlaps
           the hero via the header's negative bottom margin. */}
       <Container className="relative flex min-h-[72vh] flex-col justify-center py-24 sm:py-28 lg:py-32">

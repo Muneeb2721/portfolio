@@ -17,12 +17,14 @@ export interface CTASectionProps {
 /**
  * Call-to-action band on the shared always-dark surface (#002E47 with the
  * soft #39B4EF radial glow in the top right corner — the same background
- * as the heroes and footer). The band is FULL WIDTH on both sides — it
- * spans the entire viewport edge to edge with no rounded card inset. A
- * deliberate 20–40px strip of page background separates the band from the
- * site footer below (mb-5 sm:mb-10), so the two dark surfaces read as
- * distinct blocks. Headings are white with the split gradient running
- * #39B4EF → #FFFFFF; body text is rgba(255,255,255,0.75).
+ * as the heroes and footer). The band is INSET from the page edges —
+ * 32px on mobile (mx-8) and 40px from `sm` up (sm:mx-10), with rounded
+ * corners so it reads as a floating dark card — while heroes and the
+ * footer stay full-bleed. A deliberate 20–40px strip of page background
+ * separates the band from the site footer below (mb-5 sm:mb-10), so the
+ * two dark surfaces read as distinct blocks. Headings are white with the
+ * split gradient running #39B4EF → #FFFFFF; body text is
+ * rgba(255,255,255,0.75).
  */
 export function CTASection({
   eyebrow = "Let's work together",
@@ -36,7 +38,7 @@ export function CTASection({
   return (
     <section
       className={cn(
-        "surface-dark-band relative mb-5 overflow-hidden text-petrol-foreground sm:mb-10",
+        "surface-dark-band relative mx-8 mb-5 overflow-hidden rounded-3xl text-petrol-foreground sm:mx-10 sm:mb-10",
         className
       )}
       aria-labelledby="cta-heading"
