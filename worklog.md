@@ -533,3 +533,18 @@ Verification (all executed): eslint exit 0; served CSS confirmed fresh (wa-bob/w
 
 Stage Summary:
 - WhatsApp entry point is now a single always-visible floating button bottom-right on every page at every width, bearing the real official WhatsApp logo, gently bobbing with a soft green pulse ring, in the spec colours (#25D366/#002E47). The navbar pill (desktop and mobile menu) no longer carries any WhatsApp control. Lint clean, zero errors, no overflow.
+
+---
+Task ID: 34 (Home page — offers section removed)
+Agent: main (Z.ai Code)
+Task: User: "Remove the offers section from the home page" — drop the Offers section (SectionHeading "Offers / One package, everything included." + the WebsitePackagePanel) from /.
+
+Work Log:
+- src/app/page.tsx: removed the OffersSection import and its <OffersSection /> render; home flow is now HomeHero → WhyWorkWithMe → FeaturedProjectsSection → ExpertisePreview → ProcessPreview → ExperiencePreview → CTASection.
+- Deleted src/components/home/offers-section.tsx — it was the component's ONLY consumer (grep: just page.tsx + itself), so leaving it would be dead code. WebsitePackagePanel itself is untouched: it stays a shared component, still rendered on /services (its other consumer).
+- No other page or shared file touched; section rhythm is unaffected because both neighbours are self-padding Section components (hero dark band → WhyWorkWithMe card band spacing="lg").
+
+Verification (all executed): eslint exit 0; dev.log all 200s incl. recompiles. Browser @1440: "One package, everything included." / "Offers" eyebrow / "WhatsApp ordering or booking" panel text all absent from body, hero h1 + WhyWorkWithMe + floating WhatsApp fab present, scrollWidth 1440 (no overflow); @375 mobile: offers absent, WhyWorkWithMe + fab present, scrollWidth 375 (no overflow). /services sanity check: WebsitePackagePanel text still present (shared panel intact), scrollWidth 1440. agent-browser errors = empty; console = dev info only. Screenshots: /tmp/offers-removed-hero-desktop.png (hero flows straight into WHY WORK WITH ME), /tmp/offers-removed-after-hero.png (trust cards → FEATURED WORK demos), /tmp/offers-removed-mobile.png.
+
+Stage Summary:
+- The offers/Website-Package section no longer exists on the home page; its component file is removed. The page opens hero → why-work-with-me with no layout or spacing regressions, and the identical WebsitePackagePanel continues to serve /services. Lint clean, zero console errors, no horizontal overflow on desktop or mobile.
