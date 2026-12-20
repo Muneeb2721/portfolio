@@ -26,10 +26,6 @@ export default function AboutPage() {
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="About"
         accent="teal"
-        image={{
-          src: "/images/banners/banner-about-journey.png",
-          variant: "background",
-        }}
       />
 
       <AboutIntroduction />

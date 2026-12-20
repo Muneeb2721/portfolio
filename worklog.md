@@ -490,3 +490,16 @@ Verification (all executed): eslint exit 0; dev.log 200s. Computed style on home
 
 Stage Summary:
 - Every dark band now carries the same identity: home hero, all page banners, the CTA card and the footer all render the dot grid + top-right glow on #002E47; the CTA keeps its 32/40px inset and rounded corners. Lint clean, zero errors.
+
+---
+Task ID: 31 (About page — remove banner right-side image)
+Agent: main (Z.ai Code)
+Task: User: "In About page, on the banner remove the right side image" — the map-pin/journey artwork rendered by PageBanner's image prop (variant "background", masked to the banner's top-right) had to go.
+
+Work Log:
+- src/app/about/page.tsx: removed the image={{ src: "/images/banners/banner-about-journey.png", variant: "background" }} prop from the About PageBanner call. No other page affected — the prop stays optional in page-banner.tsx (other banners keep their own artwork). Banner keeps breadcrumb, eyebrow, gradient title, description, teal accent glows and the dot texture.
+
+Verification (all executed): eslint exit 0; GET /about 200. Browser @1440: banner contains 0 <img> elements, dot texture still applied (background-image includes rgba(125,205,255)), h1 intact; screenshot /tmp/about-banner-no-image.png; agent-browser errors = empty. AboutIntroduction's laptop photo below the banner is section content, deliberately untouched.
+
+Stage Summary:
+- The About banner is now the plain dotted dark band (breadcrumb + eyebrow + gradient title + description) with no artwork; every other page banner is unchanged.
