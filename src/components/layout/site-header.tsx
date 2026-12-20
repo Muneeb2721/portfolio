@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -14,7 +14,7 @@ import {
 import { Container } from "./container";
 import { ActionButton } from "./action-button";
 import { SocialLinks } from "@/components/shared/social-links";
-import { siteConfig, whatsapp } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { getAllProjects } from "@/data/projects";
 import { getAllServices } from "@/data/services";
 import { cn } from "@/lib/utils";
@@ -221,19 +221,6 @@ export function SiteHeader() {
 
             {/* Right cluster */}
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-              <div className="hidden items-center gap-1.5 lg:flex">
-                <ActionButton
-                  href={whatsapp.href}
-                  external
-                  variant="whatsapp"
-                  size="icon"
-                  aria-label="Chat with me on WhatsApp"
-                  className="rounded-full"
-                >
-                  <MessageCircle aria-hidden="true" className="size-5" />
-                </ActionButton>
-              </div>
-
               <ActionButton
                 href="/contact"
                 size="sm"
@@ -363,21 +350,11 @@ export function SiteHeader() {
                       {siteConfig.availability}
                     </p>
                   ) : null}
-                  <div className="mt-4 flex items-center justify-between gap-3">
+                  <div className="mt-4">
                     <SocialLinks
                       socials={siteConfig.socials}
                       className="flex items-center gap-1"
                     />
-                    <ActionButton
-                      href={whatsapp.href}
-                      external
-                      variant="whatsapp"
-                      size="sm"
-                      className="rounded-full"
-                    >
-                      <MessageCircle aria-hidden="true" className="size-4" />
-                      WhatsApp
-                    </ActionButton>
                   </div>
                   <p className="mt-3 text-xs text-muted-foreground">
                     {siteConfig.responseTime}

@@ -517,3 +517,19 @@ Verification (all executed): eslint exit 0. Measured banner heights @1440 BEFORE
 
 Stage Summary:
 - Process banner is now the plain dotted band (no artwork) and all five main-page banners (about, process, projects, services, contact) are 20–30px taller; project/service detail banners and the home hero are unchanged. Lint clean, zero errors.
+
+---
+Task ID: 33 (Navbar WhatsApp removed; official floating WhatsApp on every page, all widths)
+Agent: main (Z.ai Code)
+Task: User: "Remove the whatsapp button from the navbar and made a floating whatsapp button on the right bottom side of the pages that floating and a little bit animated with the real official whatsapp icon".
+
+Work Log:
+- site-header.tsx: removed the desktop WhatsApp icon button (variant="whatsapp" size="icon" with the generic MessageCircle lucide glyph) from the pill's right cluster — desktop right side is now just "Start a Project"; also removed the WhatsApp row button from the mobile dropdown panel footer (SocialLinks remain). Unused imports dropped (MessageCircle, whatsapp).
+- floating-whatsapp.tsx rebuilt: was mobile-only (md:hidden) with a generic MessageCircle icon — now rendered on EVERY page at EVERY viewport width (mount point page-layout.tsx unchanged). Icon replaced with the REAL official WhatsApp glyph: the simple-icons v13 brand path (1104-char path incl. speech-bubble-with-tail + handset), fetched live from cdn.jsdelivr.net (unpkg/simpleicons CDN Cloudflare-blocked), drawn as an inline <svg fill="currentColor"> so it inherits the spec colour. Button: .btn-whatsapp (#25D366 fill, #002E47 glyph per the theme spec), size-12 mobile / sm:size-14 desktop, right-4/sm:right-6, bottom-[calc(1.25rem+env(safe-area-inset-bottom))], z-40, shadow-lg.
+- Animation ("a little bit animated", subtle): .wa-float = wa-bob 3.2s ease-in-out infinite (translateY 0 → -6px → 0 gentle bob on the <a>); .wa-ring = wa-ring 2.4s on an absolute inset-0 child (box-shadow 0→14px spread fade of rgb(37 211 102/0.45) — soft brand-green pulse, no layout impact). Hover: glyph group-hover:scale-110 (scale lives on the glyph, not the bobbing <a>, so the two transforms don't fight). Both die under the existing global prefers-reduced-motion rule (0.01ms/1 iteration).
+- globals.css: .wa-float/.wa-ring utilities + wa-bob/wa-ring keyframes added next to the reveal keyframes. page-layout.tsx doc comment updated (every width, replaced the navbar button).
+
+Verification (all executed): eslint exit 0; served CSS confirmed fresh (wa-bob/wa-ring present — checked after the Task 29 stale-watcher lesson). Desktop 1440: header WhatsApp buttons = 0; fab computed bg rgb(37,211,102)=#25D366, glyph color rgb(0,46,71)=#002E47, radius full, animationName wa-bob + ring wa-ring, glyph path length 1104 (official mark), href https://wa.me/923020450118, pos right 24 / 56x56. Bob live-sampled: transform translateY changed -0.000007px → -2.35px over 700ms (motion actually running). Mobile 375: fab visible, right 16, 48px, scrollWidth 375 (no overflow); mobile menu panel: 0 wa.me links, socials intact. Screenshots: /tmp/wa-fab-desktop.png, /tmp/wa-fab-mobile.png, /tmp/wa-mobile-menu.png. agent-browser errors = empty; console clean.
+
+Stage Summary:
+- WhatsApp entry point is now a single always-visible floating button bottom-right on every page at every width, bearing the real official WhatsApp logo, gently bobbing with a soft green pulse ring, in the spec colours (#25D366/#002E47). The navbar pill (desktop and mobile menu) no longer carries any WhatsApp control. Lint clean, zero errors, no overflow.
