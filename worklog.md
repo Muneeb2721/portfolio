@@ -477,3 +477,16 @@ Verification (all executed): eslint exit 0; dev.log all 200s. NOTE: Turbopack's 
 
 Stage Summary:
 - The CTA is now a rounded floating dark card inset 32px (mobile) / 40px (desktop) from each page edge, with the 20–40px page-background strip before the full-bleed footer preserved. Every page hero (home + all internal banners) and the site footer carry the original rgba(125,205,255,0.19) 29px dot grid layered over the #002E47 + rgba(57,180,239,0.35) glow, with zero change to the band colours from the light-theme spec. Lint clean, zero console errors, no horizontal overflow.
+
+---
+Task ID: 30 (Addendum to Task 29 — dots on the CTA band too)
+Agent: main (Z.ai Code)
+Task: User: "need dots on the cta as well" — extend the Task 29 dot texture to the CTA band (previously intentionally excluded).
+
+Work Log:
+- cta-section.tsx: section className gains `with-dots` (same .surface-dark-band.with-dots modifier — rgba(125,205,255,0.19) 1.3px dots on a 29px grid layered over the #002E47 + rgba(57,180,239,0.35) glow; no colour change). Doc comment updated (band now described as sharing the heroes'/footer's dot texture). All 8 CTASection usages inherit. Inset geometry and footer separation untouched.
+
+Verification (all executed): eslint exit 0; dev.log 200s. Computed style on home: CTA background-image = 2 radial-gradient layers (dots + glow), background-size 29px 29px, bg rgb(0,46,71), still inset left 40 / width 1360 / radius 24px @1440; mobile 375 ctaDots:true, scrollWidth 375 (no overflow). Screenshots: /tmp/dots-cta-desktop.png, /tmp/dots-cta-mobile.png. agent-browser errors = empty.
+
+Stage Summary:
+- Every dark band now carries the same identity: home hero, all page banners, the CTA card and the footer all render the dot grid + top-right glow on #002E47; the CTA keeps its 32/40px inset and rounded corners. Lint clean, zero errors.

@@ -16,8 +16,9 @@ export interface CTASectionProps {
 
 /**
  * Call-to-action band on the shared always-dark surface (#002E47 with the
- * soft #39B4EF radial glow in the top right corner — the same background
- * as the heroes and footer). The band is INSET from the page edges —
+ * soft #39B4EF radial glow in the top right corner and the 29px dot-grid
+ * texture — the same background as the heroes and footer). The band is
+ * INSET from the page edges —
  * 32px on mobile (mx-8) and 40px from `sm` up (sm:mx-10), with rounded
  * corners so it reads as a floating dark card — while heroes and the
  * footer stay full-bleed. A deliberate 20–40px strip of page background
@@ -38,7 +39,7 @@ export function CTASection({
   return (
     <section
       className={cn(
-        "surface-dark-band relative mx-8 mb-5 overflow-hidden rounded-3xl text-petrol-foreground sm:mx-10 sm:mb-10",
+        "surface-dark-band with-dots relative mx-8 mb-5 overflow-hidden rounded-3xl text-petrol-foreground sm:mx-10 sm:mb-10",
         className
       )}
       aria-labelledby="cta-heading"
