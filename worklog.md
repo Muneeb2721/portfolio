@@ -503,3 +503,17 @@ Verification (all executed): eslint exit 0; GET /about 200. Browser @1440: banne
 
 Stage Summary:
 - The About banner is now the plain dotted dark band (breadcrumb + eyebrow + gradient title + description) with no artwork; every other page banner is unchanged.
+
+---
+Task ID: 32 (Process banner image removed + 20–30px taller banners on the 5 main pages)
+Agent: main (Z.ai Code)
+Task: User, two items: (1) "Remove the image from the banner of Process page."; (2) "Increase the height of banners around 20-30 px on about, process, projects, services, contact pages".
+
+Work Log:
+- src/app/process/page.tsx: removed image={{ src: "/images/banners/banner-process.png" }} (panel variant) from the Process PageBanner call — banner keeps breadcrumb, eyebrow, gradient title, description, violet accent glows and dot texture.
+- Height: PageBanner accepts a className passthrough on the section, so the 5 listed pages get extra vertical padding without touching the shared component (project/service detail banners stay as-is): about/services/projects-hero/contact +className="py-3" (+24px: 12 top + 12 bottom); process gets "py-4" (+32px) because removing its panel image shrank the banner 9px (434→425) — py-3 would have ended the banner SHORTER than the user currently sees, so py-4 lands it at +23px net. Home hero untouched.
+
+Verification (all executed): eslint exit 0. Measured banner heights @1440 BEFORE → AFTER: /about 425→449 (+24), /process 434→457 (+23, imgs:0 — image gone), /projects 454→478 (+24, image kept), /services 425→449 (+24, image kept), /contact 434→458 (+24, image kept) — every listed banner ends 20–30px taller than before; process banner contains 0 <img>. Screenshots: /tmp/process-banner-final.png (clean dotted band, no artwork), /tmp/process-banner-no-image.png (accidentally captured /contact — contact banner taller with paper-plane panel kept). agent-browser errors = empty.
+
+Stage Summary:
+- Process banner is now the plain dotted band (no artwork) and all five main-page banners (about, process, projects, services, contact) are 20–30px taller; project/service detail banners and the home hero are unchanged. Lint clean, zero errors.

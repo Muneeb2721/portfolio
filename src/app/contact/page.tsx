@@ -29,6 +29,7 @@ export default function ContactPage() {
         description="Tell me a little about what you need and I'll come back with a straight answer about fit, scope and timing — no guarantees, no sales pitch."
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="Contact"
+        className="py-3"
       />
 
       {/* 2 + 3. Contact details and the form */}

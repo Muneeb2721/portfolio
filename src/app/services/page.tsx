@@ -35,6 +35,7 @@ export default function ServicesPage() {
         description="One Website Package for local businesses in Lahore — everything included, nothing hidden. Plus a small optional AI add-on for businesses that answer the same questions all day."
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="Services"
+        className="py-3"
       />
 
       {/* ServicesOverview */}

@@ -26,6 +26,7 @@ export default function AboutPage() {
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="About"
         accent="teal"
+        className="py-3"
       />
 
       <AboutIntroduction />

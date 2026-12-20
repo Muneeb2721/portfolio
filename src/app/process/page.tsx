@@ -84,12 +84,12 @@ export default function ProcessPage() {
       {/* ProcessHero */}
       <PageBanner
         accent="violet"
-        image={{ src: "/images/banners/banner-process.png" }}
         eyebrow="Process"
         title="A process you can hold me to."
         description="Seven stages from first conversation to ongoing support. It's deliberately boring in the best way: nothing depends on heroics, and you always know what happens next."
         breadcrumb={[{ label: "Home", href: "/" }]}
         currentPageLabel="Process"
+        className="py-4"
       />
 
       {/* ProcessOverview */}

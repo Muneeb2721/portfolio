@@ -11,6 +11,7 @@ export function ProjectsHero() {
       description="Three genuine projects with accurate case studies: HL Central, Vantage and SSGMindForge — each one states exactly what I contributed. Professional work is clearly distinguished, and internal products are described without exposing confidential detail."
       breadcrumb={[{ label: "Home", href: "/" }]}
       currentPageLabel="Projects"
+      className="py-3"
     />
   );
 }
