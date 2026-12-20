@@ -563,3 +563,19 @@ Verification (all executed): eslint exit 0; dev.log all 200s. Browser @1440: DOM
 
 Stage Summary:
 - The previously removed Website-Package section is back on the home page in its original spot after the hero, now labelled SERVICES with unchanged copy and the same shared panel /services uses. Lint clean, zero errors, no overflow on desktop or mobile.
+
+---
+Task ID: 36 (Home page — services section, projects section and "Experience projects — real production work" removed)
+Agent: main (Z.ai Code)
+Task: User: "remove services section, projects section and Experience projects — real production work". Mapping: (1) services section = the ServicesSection restored in Task 35; (2) projects section = the demo-builds half of FeaturedProjectsSection ("Featured work / What your website could do."); (3) "Experience projects — real production work" = the literal uppercase sub-label + real ProjectCards + "See all case studies" inside the SAME FeaturedProjectsSection (lines 109–135). Items 2+3 together = the whole FeaturedProjectsSection. Home page only — /services, /projects and their pages untouched.
+
+Work Log:
+- src/app/page.tsx: removed the ServicesSection and FeaturedProjectsSection imports and renders. Home flow is now HomeHero → WhyWorkWithMe → ExpertisePreview → ProcessPreview → ExperiencePreview (Background strip) → CTASection.
+- Deleted src/components/home/services-section.tsx (Task 35 artifact) and src/components/home/featured-projects-section.tsx — grep confirmed the home page was the ONLY consumer of each.
+- src/data/demos.ts deliberately kept: its only importer was the deleted section, but it's a content artifact for the demo builds (cards already say "demo link coming soon"), so it stays available for future reuse. /services keeps its own WebsitePackagePanel (separate usage).
+- ExperiencePreview ("Background" strip with roles + "Full background" button) intentionally kept — the user named the projects sub-heading, not this strip.
+
+Verification (all executed): eslint exit 0; dev.log all 200s. Browser @1440: "One package, everything included." / "What your website could do." / "Experience projects — real production work" / "Restaurant Ordering Demo" / "See all case studies" ALL absent; remaining DOM order = hero → "One person from first call to launch." → "From first idea to deployed product." → "A clear, repeatable process." → Background strip → "Have a project in mind?" CTA; scrollWidth 1440 (no overflow). @375 mobile: all three targets absent, scrollWidth 375 (no overflow). agent-browser errors = empty. Screenshots: /tmp/trimmed-home-hero.png (hero → WHY WORK WITH ME directly), /tmp/trimmed-home-mid.png (trust cards → WHAT I DO expertise), /tmp/trimmed-home-mobile.png.
+
+Stage Summary:
+- The home page now runs hero → why-work-with-me → expertise → process → background strip → CTA with no services, no demo builds and no experience-project cards (the projects/services content still lives on their own pages via the navbar). Deleted both now-unused home section components; demos data retained for potential reuse. Lint clean, zero errors, no overflow on desktop or mobile.

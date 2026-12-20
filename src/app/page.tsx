@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { PageLayout } from "@/components/layout/page-layout";
 import { HomeHero } from "@/components/home/home-hero";
-import { ServicesSection } from "@/components/home/services-section";
 import { WhyWorkWithMe } from "@/components/home/why-work-with-me";
 import { ExpertisePreview } from "@/components/home/expertise-preview";
-import { FeaturedProjectsSection } from "@/components/home/featured-projects-section";
 import { ProcessPreview } from "@/components/home/process-preview";
 import { ExperiencePreview } from "@/components/home/experience-preview";
 import { CTASection } from "@/components/shared/cta-section";
@@ -20,9 +18,7 @@ export default function HomePage() {
   return (
     <PageLayout>
       <HomeHero />
-      <ServicesSection />
       <WhyWorkWithMe />
-      <FeaturedProjectsSection />
       <ExpertisePreview />
       <ProcessPreview />
       <ExperiencePreview />
