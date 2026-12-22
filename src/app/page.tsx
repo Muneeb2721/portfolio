@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { PageLayout } from "@/components/layout/page-layout";
 import { HomeHero } from "@/components/home/home-hero";
-import { WhyWorkWithMe } from "@/components/home/why-work-with-me";
+import { WhoIHelp } from "@/components/home/who-i-help";
 import { ExpertisePreview } from "@/components/home/expertise-preview";
+import { BusinessChallenges } from "@/components/home/business-challenges";
+import { WhyWorkWithMe } from "@/components/home/why-work-with-me";
 import { ProcessPreview } from "@/components/home/process-preview";
 import { ExperiencePreview } from "@/components/home/experience-preview";
 import { CTASection } from "@/components/shared/cta-section";
@@ -14,12 +16,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/**
+ * Homepage sequence (Task 37 spec): Hero → Who I Help → What I Do →
+ * Business Challenges → Why Work With Me → My Process → [project content
+ * if present — none currently] → Contact CTA → Footer (via PageLayout).
+ */
 export default function HomePage() {
   return (
     <PageLayout>
       <HomeHero />
-      <WhyWorkWithMe />
+      <WhoIHelp />
       <ExpertisePreview />
+      <BusinessChallenges />
+      <WhyWorkWithMe />
       <ProcessPreview />
       <ExperiencePreview />
       <div data-reveal>
