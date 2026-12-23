@@ -19,6 +19,7 @@ import {
   SearchCheck,
   Sparkles,
   Users,
+  Workflow,
 } from "lucide-react";
 
 /**
@@ -47,6 +48,7 @@ const iconMap: Record<string, typeof Sparkles> = {
   searchcheck: SearchCheck,
   sparkles: Sparkles,
   users: Users,
+  workflow: Workflow,
 };
 
 const socialIconMap: Record<string, typeof Sparkles> = {

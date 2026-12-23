@@ -425,7 +425,7 @@ export const projects: ProjectRecord[] = [
     kind: "professional",
     status: "Professional work · Delivered independently",
     category: "Web Development",
-    serviceSlugs: ["website-package"],
+    serviceSlugs: ["web-development"],
     projectType: "Agency Website (Design to Code)",
     period: "Delivered in 10 working days",
     role: "Solo developer — design interpretation, frontend implementation, API integration and delivery",
