@@ -90,11 +90,16 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api || !setApi) return
+    // Syncing the embla instance up to the parent is external-system state
+    // mirroring, which legitimately requires an effect.
     setApi(api)
   }, [api, setApi])
 
   React.useEffect(() => {
     if (!api) return
+    // Syncing React state with the embla instance (external system) is
+    // legitimately effect-driven; the initial sync happens on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     onSelect(api)
     api.on("reInit", onSelect)
     api.on("select", onSelect)

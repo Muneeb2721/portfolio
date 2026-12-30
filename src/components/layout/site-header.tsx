@@ -78,6 +78,9 @@ export function SiteHeader() {
 
   /* Close the mobile panel when navigating (it overlays the page). */
   React.useEffect(() => {
+    // Resetting UI state on route change must happen after the navigation
+    // commits; a reset here is the standard way to avoid a stale overlay.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false);
   }, [pathname]);
 

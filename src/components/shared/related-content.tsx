@@ -77,12 +77,11 @@ export function RelatedContent({
                 </span>
               ) : null}
               <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-brand-deep">
-                {item.icon
-                  ? getIconElement(item.icon, {
-                      className:
-                        "flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground [&-svg]:size-4.5",
-                    })
-                  : null}
+                {item.icon ? (
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                    {getIconElement(item.icon, { className: "size-4.5" })}
+                  </span>
+                ) : null}
                 {item.title}
               </h3>
               <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
